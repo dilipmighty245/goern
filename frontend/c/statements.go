@@ -75,7 +75,10 @@ func (creator *creator) statement(node *ts.Node, parent graph.Handle, current *s
 		case "try_statement":
 			creator.tryStatement(node, parent, current)
 			return
-		case "using_declaration", "alias_declaration", "namespace_alias_definition", "static_assert_declaration",
+		case "alias_declaration":
+			creator.aliasDeclaration(node, parent)
+			return
+		case "using_declaration", "namespace_alias_definition", "static_assert_declaration",
 			"attribute_declaration":
 			return
 		case "class_specifier", "struct_specifier", "union_specifier":
@@ -198,7 +201,9 @@ func (creator *creator) statement(node *ts.Node, parent graph.Handle, current *s
 	case "preproc_ifdef", "preproc_if", "preproc_else", "preproc_elif", "preproc_elifdef":
 		// Every branch is lowered: no macro is evaluated.
 		creator.statements(node, parent, current)
-	case "type_definition", "struct_specifier", "union_specifier", "enum_specifier":
+	case "type_definition":
+		creator.typedef(node, parent)
+	case "struct_specifier", "union_specifier", "enum_specifier":
 	default:
 		creator.expression(node, parent, current)
 	}

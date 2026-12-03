@@ -226,7 +226,7 @@ func (creator *creator) declarations(node *ts.Node, namespace graph.Handle) {
 		case "declaration", "type_definition":
 			creator.typeDeclarations(child, namespace)
 		case "struct_specifier", "union_specifier", "enum_specifier":
-			creator.typeSpecifier(child, namespace)
+			creator.declarationSpecifier(child, child, namespace)
 		case "preproc_ifdef", "preproc_if", "preproc_else", "preproc_elif", "preproc_elifdef", "linkage_specification", "declaration_list":
 			creator.declarations(child, namespace)
 		case "comment", "preproc_include", "preproc_def", "preproc_function_def", "preproc_call", "string_literal":
@@ -263,14 +263,16 @@ func (creator *creator) cppDeclaration(node *ts.Node, namespace graph.Handle) bo
 		}
 		creator.qualifier = saved
 	case "class_specifier":
-		creator.typeSpecifier(node, namespace)
+		creator.declarationSpecifier(node, node, namespace)
 	case "template_declaration":
 		for i := uint(0); i < node.NamedChildCount(); i++ {
 			if child := node.NamedChild(i); child.Kind() != "template_parameter_list" {
 				creator.declarationsOf(child, namespace)
 			}
 		}
-	case "alias_declaration", "using_declaration", "namespace_alias_definition", "static_assert_declaration",
+	case "alias_declaration":
+		creator.aliasDeclaration(node, namespace)
+	case "using_declaration", "namespace_alias_definition", "static_assert_declaration",
 		"access_specifier", "friend_declaration", "template_parameter_list", "concept_definition",
 		"explicit_instantiation", "attribute_declaration", "empty_declaration":
 	default:
@@ -287,7 +289,7 @@ func (creator *creator) declarationsOf(child *ts.Node, namespace graph.Handle) {
 	case "declaration", "type_definition":
 		creator.typeDeclarations(child, namespace)
 	case "struct_specifier", "union_specifier", "enum_specifier":
-		creator.typeSpecifier(child, namespace)
+		creator.declarationSpecifier(child, child, namespace)
 	default:
 		if !creator.cppDeclaration(child, namespace) {
 			creator.unknown(child, namespace, nil)

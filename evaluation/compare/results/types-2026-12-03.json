@@ -1,0 +1,4904 @@
+{
+ "date": "2026-12-03",
+ "goern": "bin/goern",
+ "joern": "v4.0.690 (joern-cli-macos-arm64.zip, sha512 verified)",
+ "joernDist": "/private/tmp/goern-joern-v4.0.690/joern-cli",
+ "projects": {
+  "c": {
+   "cases": {
+    "enum_plain.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "level"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "level"
+      ],
+      "joernOnly": []
+     }
+    },
+    "forward_declaration.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "fwd"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "fwd"
+      ],
+      "joernOnly": []
+     }
+    },
+    "struct_plain.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "node"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "node"
+      ],
+      "joernOnly": []
+     }
+    },
+    "struct_with_variable.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "point>origin"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "point>origin"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "point = origin"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "point = origin"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_after_attribute.c": {
+     "ALIAS_OF": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "attr_t>int"
+      ],
+      "joernOnly": [
+       "attr_t>int"
+      ]
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "attr_t = int"
+      ],
+      "joernOnly": [
+       "attr_t = int"
+      ]
+     }
+    },
+    "typedef_anonymous_enum.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "Kind"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Kind"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_anonymous_struct.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "t"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "t"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_anonymous_struct_behind_pointer.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "PT"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "PT"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_anonymous_struct_pointer.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "T"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "T"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_array.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "row>int[4]"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "row>int[4]"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "row = int[4]"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "row = int[4]"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_function_pointer.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     }
+    },
+    "typedef_in_function.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "local_t>int"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "local_t>int"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "local_t = int"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "f",
+       "local_t = int"
+      ],
+      "joernOnly": [
+       "f"
+      ]
+     }
+    },
+    "typedef_named_enum.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "C>color",
+       "color>C"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "C>color",
+       "color>C"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "C = color",
+       "color = C"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "C = color",
+       "color = C"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_named_struct.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "abc>foo",
+       "foo>abc"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "abc>foo",
+       "foo>abc"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "abc = foo",
+       "foo = abc"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "abc = foo",
+       "foo = abc"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_of_typedef_declared.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "node_t>node"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "node_t>node"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "node",
+       "node_t = node"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "node",
+       "node_t = node"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_plain.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "mytype>int"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "mytype>int"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "mytype = int"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "mytype = int"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_pointer_first_named.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "foo>foo_p",
+       "foo_p>foo*"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "foo>foo_p",
+       "foo_p>foo*"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "foo = foo_p",
+       "foo_p = foo*"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "foo = foo_p",
+       "foo_p = foo*"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_qualifiers_chain.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "bar>char**",
+       "foo>char*"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "bar>char**",
+       "foo>char*"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "bar = char**",
+       "foo = char*"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "bar = char**",
+       "foo = char*"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_same_name_forward.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "foo>foo"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "foo>foo"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "foo",
+       "foo",
+       "foo = foo"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "foo",
+       "foo",
+       "foo = foo"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_same_name_struct.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "foo>foo"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "foo>foo"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "foo",
+       "foo = foo"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "foo",
+       "foo = foo"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_several_declarators.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "a>int",
+       "b>int*",
+       "c>int"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "a>int",
+       "b>int*",
+       "c>int"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "a = int",
+       "b = int*",
+       "c = int"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "a = int",
+       "b = int*",
+       "c = int"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_struct_keyword.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "foo_t>foo"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "foo_t>foo"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "foo_t = foo"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "foo_t = foo"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_undeclared_struct.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "FILE>_IO_FILE"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "FILE>_IO_FILE"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "FILE = _IO_FILE"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "FILE = _IO_FILE"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_union_enum_keyword.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "e_t>e",
+       "u_t>u"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "e_t>e",
+       "u_t>u"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "e_t = e",
+       "u_t = u"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "e_t = e",
+       "u_t = u"
+      ],
+      "joernOnly": []
+     }
+    },
+    "typedef_unsigned.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "plain_unsigned>unsigned int",
+       "ulong_t>unsigned long"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "plain_unsigned>unsigned int",
+       "ulong_t>unsigned long"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "plain_unsigned = unsigned int",
+       "ulong_t = unsigned long"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "plain_unsigned = unsigned int",
+       "ulong_t = unsigned long"
+      ],
+      "joernOnly": []
+     }
+    }
+   },
+   "counts": {
+    "goern": {
+     "ALIAS_OF": 24,
+     "DOMINATE": 28,
+     "EVAL_TYPE": 14,
+     "POST_DOMINATE": 28
+    },
+    "joern": {
+     "ALIAS_OF": 25,
+     "DOMINATE": 48,
+     "EVAL_TYPE": 106,
+     "INHERITS_FROM": 0,
+     "POST_DOMINATE": 48,
+     "REF": 48
+    }
+   },
+   "evalTypeBySource": {
+    "goern": {
+     "LITERAL": 1,
+     "LOCAL": 4,
+     "MEMBER": 8,
+     "METHOD_RETURN": 1
+    },
+    "joern": {
+     "BLOCK": 29,
+     "CALL": 2,
+     "IDENTIFIER": 1,
+     "LITERAL": 2,
+     "LOCAL": 8,
+     "MEMBER": 14,
+     "METHOD_PARAMETER_IN": 4,
+     "METHOD_PARAMETER_OUT": 4,
+     "METHOD_REF": 1,
+     "METHOD_RETURN": 29,
+     "TYPE_REF": 12
+    }
+   },
+   "externals": {
+    "agree": false,
+    "goernOnly": [],
+    "joernOnly": [
+     "ANY",
+     "enum",
+     "head",
+     "node*",
+     "struct",
+     "struct*",
+     "void"
+    ]
+   },
+   "goernError": null,
+   "joernError": null,
+   "language": "c",
+   "typeNodes": {
+    "goern": 6,
+    "joern": 48
+   }
+  },
+  "cpp": {
+   "cases": {
+    "cpp_friend.cpp": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "Foo.Bar>Bar"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Foo.Bar>Bar"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "Bar",
+       "Foo",
+       "Foo.Bar = Bar"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Bar",
+       "Foo",
+       "Foo.Bar = Bar"
+      ],
+      "joernOnly": []
+     }
+    },
+    "cpp_member_typedef.cpp": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "S.plain_t>int"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "S.plain_t>int"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "S",
+       "S.plain_t = int"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "S",
+       "S.plain_t = int"
+      ],
+      "joernOnly": []
+     }
+    },
+    "cpp_multiple_inheritance.cpp": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [
+       "C>A",
+       "C>B"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "C>A",
+       "C>B"
+      ],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "A",
+       "B",
+       "C"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "A",
+       "B",
+       "C"
+      ],
+      "joernOnly": []
+     }
+    },
+    "cpp_namespace_typedef.cpp": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "n.wide_t>long"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "n.wide_t>long"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "n.wide_t = long"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "n.wide_t = long"
+      ],
+      "joernOnly": []
+     }
+    },
+    "cpp_namespaced_inheritance.cpp": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [
+       "D>n.Base"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "D>n.Base"
+      ],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "D",
+       "n.Base"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "D",
+       "n.Base"
+      ],
+      "joernOnly": []
+     }
+    },
+    "cpp_scoped_base.cpp": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "alias_t>n.S"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "alias_t>n.S"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "alias_t = n.S",
+       "n.S"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "alias_t = n.S",
+       "n.S"
+      ],
+      "joernOnly": []
+     }
+    },
+    "cpp_single_inheritance.cpp": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [
+       "Foo>Bar"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Foo>Bar"
+      ],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "Bar",
+       "Foo"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Bar",
+       "Foo"
+      ],
+      "joernOnly": []
+     }
+    },
+    "cpp_template_inheritance.cpp": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [
+       "IntBox>Box"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "IntBox>Box"
+      ],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "Box",
+       "IntBox"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Box",
+       "IntBox"
+      ],
+      "joernOnly": []
+     }
+    },
+    "cpp_typedef_plain.cpp": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "plain_t>int"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "plain_t>int"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "plain_t = int"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "plain_t = int"
+      ],
+      "joernOnly": []
+     }
+    },
+    "cpp_using_alias.cpp": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "A>B"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "A>B"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "A = B",
+       "B"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "A = B",
+       "B"
+      ],
+      "joernOnly": []
+     }
+    }
+   },
+   "counts": {
+    "goern": {
+     "ALIAS_OF": 6,
+     "DOMINATE": 10,
+     "EVAL_TYPE": 1,
+     "INHERITS_FROM": 5,
+     "POST_DOMINATE": 10
+    },
+    "joern": {
+     "ALIAS_OF": 6,
+     "DOMINATE": 42,
+     "EVAL_TYPE": 70,
+     "INHERITS_FROM": 5,
+     "POST_DOMINATE": 42,
+     "REF": 20
+    }
+   },
+   "evalTypeBySource": {
+    "goern": {
+     "MEMBER": 1
+    },
+    "joern": {
+     "BLOCK": 19,
+     "CALL": 5,
+     "IDENTIFIER": 4,
+     "LOCAL": 2,
+     "MEMBER": 1,
+     "METHOD_PARAMETER_IN": 5,
+     "METHOD_PARAMETER_OUT": 5,
+     "METHOD_RETURN": 15,
+     "TYPE_REF": 14
+    }
+   },
+   "externals": {
+    "agree": false,
+    "goernOnly": [],
+    "joernOnly": [
+     "ANY",
+     "void"
+    ]
+   },
+   "goernError": null,
+   "joernError": null,
+   "language": "cpp",
+   "typeNodes": {
+    "goern": 1,
+    "joern": 20
+   }
+  },
+  "go": {
+   "cases": {
+    "go_alias.go": {
+     "ALIAS_OF": {
+      "agree": false,
+      "goern": [
+       "p.Alias>Target"
+      ],
+      "goernOnly": [
+       "p.Alias>Target"
+      ],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "p.Alias",
+       "p.Target"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "p.Alias",
+       "p.Target"
+      ],
+      "joernOnly": []
+     }
+    },
+    "go_alias_of_builtin.go": {
+     "ALIAS_OF": {
+      "agree": false,
+      "goern": [
+       "p.Number>int"
+      ],
+      "goernOnly": [
+       "p.Number>int"
+      ],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "p.Number"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "p.Number"
+      ],
+      "joernOnly": []
+     }
+    },
+    "go_defined_type.go": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "p.Celsius"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "p.Celsius"
+      ],
+      "joernOnly": []
+     }
+    },
+    "go_interface_embedding.go": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "p.ReadCloser",
+       "p.Reader"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "p.ReadCloser",
+       "p.Reader"
+      ],
+      "joernOnly": []
+     }
+    },
+    "go_struct_embedding.go": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "p.Base",
+       "p.Derived"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "p.Base",
+       "p.Derived"
+      ],
+      "joernOnly": []
+     }
+    }
+   },
+   "counts": {
+    "goern": {
+     "ALIAS_OF": 2,
+     "DOMINATE": 5,
+     "EVAL_TYPE": 9,
+     "POST_DOMINATE": 5
+    },
+    "joern": {
+     "ALIAS_OF": 0,
+     "DOMINATE": 5,
+     "EVAL_TYPE": 0,
+     "INHERITS_FROM": 0,
+     "POST_DOMINATE": 5,
+     "REF": 0
+    }
+   },
+   "evalTypeBySource": {
+    "goern": {
+     "MEMBER": 4,
+     "METHOD_RETURN": 5
+    },
+    "joern": {}
+   },
+   "externals": {
+    "agree": false,
+    "goernOnly": [
+     "Target",
+     "int"
+    ],
+    "joernOnly": []
+   },
+   "goernError": null,
+   "joernError": null,
+   "language": "go",
+   "typeNodes": {
+    "goern": 4,
+    "joern": 0
+   }
+  },
+  "java": {
+   "cases": {
+    "java_extends.java": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": false,
+      "goern": [
+       "Derived>Base"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Base>java.lang.Object",
+       "Derived>Base"
+      ],
+      "joernOnly": [
+       "Base>java.lang.Object"
+      ]
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "Base",
+       "Derived"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Base",
+       "Derived"
+      ],
+      "joernOnly": []
+     }
+    },
+    "java_extends_and_implements.java": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": false,
+      "goern": [
+       "C>A",
+       "C>B",
+       "C>Base"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "A>java.lang.Object",
+       "B>java.lang.Object",
+       "Base>java.lang.Object",
+       "C>A",
+       "C>B",
+       "C>Base"
+      ],
+      "joernOnly": [
+       "A>java.lang.Object",
+       "B>java.lang.Object",
+       "Base>java.lang.Object"
+      ]
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "A",
+       "B",
+       "Base",
+       "C"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "A",
+       "B",
+       "Base",
+       "C"
+      ],
+      "joernOnly": []
+     }
+    },
+    "java_implements.java": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": false,
+      "goern": [
+       "Circle>Shape"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Circle>Shape",
+       "Circle>java.lang.Object",
+       "Shape>java.lang.Object"
+      ],
+      "joernOnly": [
+       "Circle>java.lang.Object",
+       "Shape>java.lang.Object"
+      ]
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "Circle",
+       "Shape"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Circle",
+       "Shape"
+      ],
+      "joernOnly": []
+     }
+    },
+    "java_interface_extends.java": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": false,
+      "goern": [
+       "B>A"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "A>java.lang.Object",
+       "B>A"
+      ],
+      "joernOnly": [
+       "A>java.lang.Object"
+      ]
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "A",
+       "B"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "A",
+       "B"
+      ],
+      "joernOnly": []
+     }
+    },
+    "java_library_base.java": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "MyList>java.util.ArrayList"
+      ],
+      "joernOnly": [
+       "MyList>java.util.ArrayList"
+      ]
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "MyList"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "MyList"
+      ],
+      "joernOnly": []
+     }
+    }
+   },
+   "counts": {
+    "goern": {
+     "DOMINATE": 18,
+     "EVAL_TYPE": 18,
+     "INHERITS_FROM": 6,
+     "POST_DOMINATE": 18
+    },
+    "joern": {
+     "ALIAS_OF": 0,
+     "DOMINATE": 6,
+     "EVAL_TYPE": 24,
+     "INHERITS_FROM": 14,
+     "POST_DOMINATE": 6,
+     "REF": 31
+    }
+   },
+   "evalTypeBySource": {
+    "goern": {
+     "METHOD_PARAMETER_IN": 6,
+     "METHOD_PARAMETER_OUT": 6,
+     "METHOD_RETURN": 6
+    },
+    "joern": {
+     "BLOCK": 6,
+     "METHOD_PARAMETER_IN": 6,
+     "METHOD_PARAMETER_OUT": 6,
+     "METHOD_RETURN": 6
+    }
+   },
+   "externals": {
+    "agree": false,
+    "goernOnly": [],
+    "joernOnly": [
+     "ANY",
+     "boolean",
+     "int",
+     "java.io.ObjectInputStream",
+     "java.io.ObjectOutputStream",
+     "java.lang.Class",
+     "java.lang.Object[]",
+     "java.lang.String",
+     "java.util.Collection",
+     "java.util.Comparator",
+     "java.util.Iterator",
+     "java.util.List",
+     "java.util.ListIterator",
+     "java.util.Spliterator",
+     "java.util.function.Consumer",
+     "java.util.function.IntFunction",
+     "java.util.function.Predicate",
+     "java.util.function.UnaryOperator",
+     "java.util.stream.Stream",
+     "long",
+     "void"
+    ]
+   },
+   "goernError": null,
+   "joernError": null,
+   "language": "java",
+   "typeNodes": {
+    "goern": 6,
+    "joern": 31
+   }
+  },
+  "javascript": {
+   "cases": {
+    "js_class_extends.js": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "js_class_extends.js::program:Base:<init>>ANY",
+       "js_class_extends.js::program:Derived:<init>>ANY",
+       "js_class_extends.js::program:Derived>Base",
+       "js_class_extends.js::program:Derived>Base",
+       "js_class_extends.js::program:Derived>js_class_extends.js::program:Base",
+       "js_class_extends.js::program>ANY"
+      ],
+      "joernOnly": [
+       "js_class_extends.js::program:Base:<init>>ANY",
+       "js_class_extends.js::program:Derived:<init>>ANY",
+       "js_class_extends.js::program:Derived>Base",
+       "js_class_extends.js::program:Derived>Base",
+       "js_class_extends.js::program:Derived>js_class_extends.js::program:Base",
+       "js_class_extends.js::program>ANY"
+      ]
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "js_class_extends.js::program",
+       "js_class_extends.js::program:Base",
+       "js_class_extends.js::program:Base:<init>",
+       "js_class_extends.js::program:Derived",
+       "js_class_extends.js::program:Derived:<init>"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "js_class_extends.js::program",
+       "js_class_extends.js::program:Base",
+       "js_class_extends.js::program:Base:<init>",
+       "js_class_extends.js::program:Derived",
+       "js_class_extends.js::program:Derived:<init>"
+      ],
+      "joernOnly": []
+     }
+    },
+    "js_class_plain.js": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "js_class_plain.js::program:Plain:<init>>ANY",
+       "js_class_plain.js::program:Plain:run>ANY",
+       "js_class_plain.js::program>ANY"
+      ],
+      "joernOnly": [
+       "js_class_plain.js::program:Plain:<init>>ANY",
+       "js_class_plain.js::program:Plain:run>ANY",
+       "js_class_plain.js::program>ANY"
+      ]
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "js_class_plain.js::program",
+       "js_class_plain.js::program:Plain",
+       "js_class_plain.js::program:Plain:<init>",
+       "js_class_plain.js::program:Plain:run"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "js_class_plain.js::program",
+       "js_class_plain.js::program:Plain",
+       "js_class_plain.js::program:Plain:<init>",
+       "js_class_plain.js::program:Plain:run"
+      ],
+      "joernOnly": []
+     }
+    }
+   },
+   "counts": {
+    "goern": {
+     "DOMINATE": 21,
+     "POST_DOMINATE": 21
+    },
+    "joern": {
+     "ALIAS_OF": 0,
+     "DOMINATE": 19,
+     "EVAL_TYPE": 46,
+     "INHERITS_FROM": 9,
+     "POST_DOMINATE": 19,
+     "REF": 14
+    }
+   },
+   "evalTypeBySource": {
+    "goern": {},
+    "joern": {
+     "BLOCK": 10,
+     "CALL": 3,
+     "IDENTIFIER": 3,
+     "LOCAL": 3,
+     "MEMBER": 1,
+     "METHOD_PARAMETER_IN": 8,
+     "METHOD_PARAMETER_OUT": 8,
+     "METHOD_RETURN": 7,
+     "TYPE_REF": 3
+    }
+   },
+   "externals": {
+    "agree": false,
+    "goernOnly": [],
+    "joernOnly": [
+     "ANY",
+     "Derived",
+     "Plain",
+     "void"
+    ]
+   },
+   "goernError": null,
+   "joernError": null,
+   "language": "javascript",
+   "typeNodes": {
+    "goern": 0,
+    "joern": 14
+   }
+  },
+  "python": {
+   "cases": {
+    "py_library_base.py": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "py_library_base.py:<module>.Mine.<body>>ANY",
+       "py_library_base.py:<module>.Mine.<fakeNew>>ANY",
+       "py_library_base.py:<module>.Mine.<metaClassCallHandler>>ANY",
+       "py_library_base.py:<module>.Mine<meta>>ANY",
+       "py_library_base.py:<module>>ANY"
+      ],
+      "joernOnly": [
+       "py_library_base.py:<module>.Mine.<body>>ANY",
+       "py_library_base.py:<module>.Mine.<fakeNew>>ANY",
+       "py_library_base.py:<module>.Mine.<metaClassCallHandler>>ANY",
+       "py_library_base.py:<module>.Mine<meta>>ANY",
+       "py_library_base.py:<module>>ANY"
+      ]
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "py_library_base.py:<module>.Mine"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "py_library_base.py:<module>",
+       "py_library_base.py:<module>.Mine",
+       "py_library_base.py:<module>.Mine.<body>",
+       "py_library_base.py:<module>.Mine.<fakeNew>",
+       "py_library_base.py:<module>.Mine.<metaClassCallHandler>",
+       "py_library_base.py:<module>.Mine<meta>"
+      ],
+      "joernOnly": [
+       "py_library_base.py:<module>",
+       "py_library_base.py:<module>.Mine.<body>",
+       "py_library_base.py:<module>.Mine.<fakeNew>",
+       "py_library_base.py:<module>.Mine.<metaClassCallHandler>",
+       "py_library_base.py:<module>.Mine<meta>"
+      ]
+     }
+    },
+    "py_multiple_inheritance.py": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": false,
+      "goern": [
+       "py_multiple_inheritance.py:<module>.C>py_multiple_inheritance.py:<module>.A",
+       "py_multiple_inheritance.py:<module>.C>py_multiple_inheritance.py:<module>.B"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "py_multiple_inheritance.py:<module>.A.<body>>ANY",
+       "py_multiple_inheritance.py:<module>.A.<fakeNew>>ANY",
+       "py_multiple_inheritance.py:<module>.A.<metaClassCallHandler>>ANY",
+       "py_multiple_inheritance.py:<module>.A<meta>>ANY",
+       "py_multiple_inheritance.py:<module>.B.<body>>ANY",
+       "py_multiple_inheritance.py:<module>.B.<fakeNew>>ANY",
+       "py_multiple_inheritance.py:<module>.B.<metaClassCallHandler>>ANY",
+       "py_multiple_inheritance.py:<module>.B<meta>>ANY",
+       "py_multiple_inheritance.py:<module>.C.<body>>ANY",
+       "py_multiple_inheritance.py:<module>.C.<fakeNew>>ANY",
+       "py_multiple_inheritance.py:<module>.C.<metaClassCallHandler>>ANY",
+       "py_multiple_inheritance.py:<module>.C<meta>>ANY",
+       "py_multiple_inheritance.py:<module>.C>py_multiple_inheritance.py:<module>.A",
+       "py_multiple_inheritance.py:<module>.C>py_multiple_inheritance.py:<module>.B",
+       "py_multiple_inheritance.py:<module>>ANY"
+      ],
+      "joernOnly": [
+       "py_multiple_inheritance.py:<module>.A.<body>>ANY",
+       "py_multiple_inheritance.py:<module>.A.<fakeNew>>ANY",
+       "py_multiple_inheritance.py:<module>.A.<metaClassCallHandler>>ANY",
+       "py_multiple_inheritance.py:<module>.A<meta>>ANY",
+       "py_multiple_inheritance.py:<module>.B.<body>>ANY",
+       "py_multiple_inheritance.py:<module>.B.<fakeNew>>ANY",
+       "py_multiple_inheritance.py:<module>.B.<metaClassCallHandler>>ANY",
+       "py_multiple_inheritance.py:<module>.B<meta>>ANY",
+       "py_multiple_inheritance.py:<module>.C.<body>>ANY",
+       "py_multiple_inheritance.py:<module>.C.<fakeNew>>ANY",
+       "py_multiple_inheritance.py:<module>.C.<metaClassCallHandler>>ANY",
+       "py_multiple_inheritance.py:<module>.C<meta>>ANY",
+       "py_multiple_inheritance.py:<module>>ANY"
+      ]
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "py_multiple_inheritance.py:<module>.A",
+       "py_multiple_inheritance.py:<module>.B",
+       "py_multiple_inheritance.py:<module>.C"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "py_multiple_inheritance.py:<module>",
+       "py_multiple_inheritance.py:<module>.A",
+       "py_multiple_inheritance.py:<module>.A.<body>",
+       "py_multiple_inheritance.py:<module>.A.<fakeNew>",
+       "py_multiple_inheritance.py:<module>.A.<metaClassCallHandler>",
+       "py_multiple_inheritance.py:<module>.A<meta>",
+       "py_multiple_inheritance.py:<module>.B",
+       "py_multiple_inheritance.py:<module>.B.<body>",
+       "py_multiple_inheritance.py:<module>.B.<fakeNew>",
+       "py_multiple_inheritance.py:<module>.B.<metaClassCallHandler>",
+       "py_multiple_inheritance.py:<module>.B<meta>",
+       "py_multiple_inheritance.py:<module>.C",
+       "py_multiple_inheritance.py:<module>.C.<body>",
+       "py_multiple_inheritance.py:<module>.C.<fakeNew>",
+       "py_multiple_inheritance.py:<module>.C.<metaClassCallHandler>",
+       "py_multiple_inheritance.py:<module>.C<meta>"
+      ],
+      "joernOnly": [
+       "py_multiple_inheritance.py:<module>",
+       "py_multiple_inheritance.py:<module>.A.<body>",
+       "py_multiple_inheritance.py:<module>.A.<fakeNew>",
+       "py_multiple_inheritance.py:<module>.A.<metaClassCallHandler>",
+       "py_multiple_inheritance.py:<module>.A<meta>",
+       "py_multiple_inheritance.py:<module>.B.<body>",
+       "py_multiple_inheritance.py:<module>.B.<fakeNew>",
+       "py_multiple_inheritance.py:<module>.B.<metaClassCallHandler>",
+       "py_multiple_inheritance.py:<module>.B<meta>",
+       "py_multiple_inheritance.py:<module>.C.<body>",
+       "py_multiple_inheritance.py:<module>.C.<fakeNew>",
+       "py_multiple_inheritance.py:<module>.C.<metaClassCallHandler>",
+       "py_multiple_inheritance.py:<module>.C<meta>"
+      ]
+     }
+    },
+    "py_single_inheritance.py": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": false,
+      "goern": [
+       "py_single_inheritance.py:<module>.Derived>py_single_inheritance.py:<module>.Base"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "py_single_inheritance.py:<module>.Base.<body>>ANY",
+       "py_single_inheritance.py:<module>.Base.<fakeNew>>ANY",
+       "py_single_inheritance.py:<module>.Base.<metaClassCallHandler>>ANY",
+       "py_single_inheritance.py:<module>.Base<meta>>ANY",
+       "py_single_inheritance.py:<module>.Derived.<body>>ANY",
+       "py_single_inheritance.py:<module>.Derived.<fakeNew>>ANY",
+       "py_single_inheritance.py:<module>.Derived.<metaClassCallHandler>>ANY",
+       "py_single_inheritance.py:<module>.Derived<meta>>ANY",
+       "py_single_inheritance.py:<module>.Derived>py_single_inheritance.py:<module>.Base",
+       "py_single_inheritance.py:<module>>ANY"
+      ],
+      "joernOnly": [
+       "py_single_inheritance.py:<module>.Base.<body>>ANY",
+       "py_single_inheritance.py:<module>.Base.<fakeNew>>ANY",
+       "py_single_inheritance.py:<module>.Base.<metaClassCallHandler>>ANY",
+       "py_single_inheritance.py:<module>.Base<meta>>ANY",
+       "py_single_inheritance.py:<module>.Derived.<body>>ANY",
+       "py_single_inheritance.py:<module>.Derived.<fakeNew>>ANY",
+       "py_single_inheritance.py:<module>.Derived.<metaClassCallHandler>>ANY",
+       "py_single_inheritance.py:<module>.Derived<meta>>ANY",
+       "py_single_inheritance.py:<module>>ANY"
+      ]
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "py_single_inheritance.py:<module>.Base",
+       "py_single_inheritance.py:<module>.Derived"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "py_single_inheritance.py:<module>",
+       "py_single_inheritance.py:<module>.Base",
+       "py_single_inheritance.py:<module>.Base.<body>",
+       "py_single_inheritance.py:<module>.Base.<fakeNew>",
+       "py_single_inheritance.py:<module>.Base.<metaClassCallHandler>",
+       "py_single_inheritance.py:<module>.Base<meta>",
+       "py_single_inheritance.py:<module>.Derived",
+       "py_single_inheritance.py:<module>.Derived.<body>",
+       "py_single_inheritance.py:<module>.Derived.<fakeNew>",
+       "py_single_inheritance.py:<module>.Derived.<metaClassCallHandler>",
+       "py_single_inheritance.py:<module>.Derived<meta>"
+      ],
+      "joernOnly": [
+       "py_single_inheritance.py:<module>",
+       "py_single_inheritance.py:<module>.Base.<body>",
+       "py_single_inheritance.py:<module>.Base.<fakeNew>",
+       "py_single_inheritance.py:<module>.Base.<metaClassCallHandler>",
+       "py_single_inheritance.py:<module>.Base<meta>",
+       "py_single_inheritance.py:<module>.Derived.<body>",
+       "py_single_inheritance.py:<module>.Derived.<fakeNew>",
+       "py_single_inheritance.py:<module>.Derived.<metaClassCallHandler>",
+       "py_single_inheritance.py:<module>.Derived<meta>"
+      ]
+     }
+    }
+   },
+   "counts": {
+    "goern": {
+     "DOMINATE": 16,
+     "INHERITS_FROM": 3,
+     "POST_DOMINATE": 16
+    },
+    "joern": {
+     "ALIAS_OF": 0,
+     "DOMINATE": 175,
+     "EVAL_TYPE": 248,
+     "INHERITS_FROM": 30,
+     "POST_DOMINATE": 175,
+     "REF": 34
+    }
+   },
+   "evalTypeBySource": {
+    "goern": {},
+    "joern": {
+     "BLOCK": 32,
+     "CALL": 56,
+     "IDENTIFIER": 43,
+     "LITERAL": 2,
+     "LOCAL": 13,
+     "MEMBER": 12,
+     "METHOD_PARAMETER_IN": 20,
+     "METHOD_PARAMETER_OUT": 20,
+     "METHOD_REF": 6,
+     "METHOD_RETURN": 26,
+     "TYPE_REF": 18
+    }
+   },
+   "externals": {
+    "agree": false,
+    "goernOnly": [
+     "A",
+     "B",
+     "Base",
+     "collections.OrderedDict"
+    ],
+    "joernOnly": [
+     "collections.py:<module>.OrderedDict"
+    ]
+   },
+   "goernError": null,
+   "joernError": null,
+   "language": "python",
+   "typeNodes": {
+    "goern": 0,
+    "joern": 34
+   }
+  },
+  "tree-sitter-runtime": {
+   "cases": {
+    "alloc.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "ts_calloc_default",
+       "ts_malloc_default",
+       "ts_realloc_default",
+       "ts_set_allocator"
+      ],
+      "joernOnly": [
+       "ts_calloc_default",
+       "ts_malloc_default",
+       "ts_realloc_default",
+       "ts_set_allocator"
+      ]
+     }
+    },
+    "array.h": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "Array"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Array",
+       "_array__assign",
+       "_array__delete",
+       "_array__erase",
+       "_array__grow",
+       "_array__reserve",
+       "_array__splice",
+       "_array__swap"
+      ],
+      "joernOnly": [
+       "_array__assign",
+       "_array__delete",
+       "_array__erase",
+       "_array__grow",
+       "_array__reserve",
+       "_array__splice",
+       "_array__swap"
+      ]
+     }
+    },
+    "atomic.h": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "atomic_dec",
+       "atomic_dec",
+       "atomic_dec",
+       "atomic_inc",
+       "atomic_inc",
+       "atomic_inc",
+       "atomic_load",
+       "atomic_load",
+       "atomic_load"
+      ],
+      "joernOnly": [
+       "atomic_dec",
+       "atomic_dec",
+       "atomic_dec",
+       "atomic_inc",
+       "atomic_inc",
+       "atomic_inc",
+       "atomic_load",
+       "atomic_load",
+       "atomic_load"
+      ]
+     }
+    },
+    "clock.h": {
+     "ALIAS_OF": {
+      "agree": false,
+      "goern": [
+       "TSClock>timespec",
+       "TSClock>uint64_t",
+       "TSClock>uint64_t",
+       "TSDuration>uint64_t"
+      ],
+      "goernOnly": [
+       "TSClock>uint64_t",
+       "TSClock>uint64_t",
+       "TSDuration>uint64_t"
+      ],
+      "joern": [
+       "TSClock>ANY",
+       "TSClock>ANY",
+       "TSClock>timespec",
+       "TSDuration>ANY"
+      ],
+      "joernOnly": [
+       "TSClock>ANY",
+       "TSClock>ANY",
+       "TSDuration>ANY"
+      ]
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "TSClock = timespec",
+       "TSClock = uint64_t",
+       "TSClock = uint64_t",
+       "TSDuration = uint64_t"
+      ],
+      "goernOnly": [
+       "TSClock = uint64_t",
+       "TSClock = uint64_t",
+       "TSDuration = uint64_t"
+      ],
+      "joern": [
+       "TSClock = ANY",
+       "TSClock = ANY",
+       "TSClock = timespec",
+       "TSDuration = ANY",
+       "clock_after",
+       "clock_after",
+       "clock_after",
+       "clock_is_gt",
+       "clock_is_gt",
+       "clock_is_gt",
+       "clock_is_null",
+       "clock_is_null",
+       "clock_is_null",
+       "clock_now",
+       "clock_now",
+       "clock_now",
+       "clock_null",
+       "clock_null",
+       "clock_null",
+       "duration_from_micros",
+       "duration_from_micros",
+       "duration_from_micros",
+       "duration_to_micros",
+       "duration_to_micros",
+       "duration_to_micros"
+      ],
+      "joernOnly": [
+       "TSClock = ANY",
+       "TSClock = ANY",
+       "TSDuration = ANY",
+       "clock_after",
+       "clock_after",
+       "clock_after",
+       "clock_is_gt",
+       "clock_is_gt",
+       "clock_is_gt",
+       "clock_is_null",
+       "clock_is_null",
+       "clock_is_null",
+       "clock_now",
+       "clock_now",
+       "clock_now",
+       "clock_null",
+       "clock_null",
+       "clock_null",
+       "duration_from_micros",
+       "duration_from_micros",
+       "duration_from_micros",
+       "duration_to_micros",
+       "duration_to_micros",
+       "duration_to_micros"
+      ]
+     }
+    },
+    "get_changed_ranges.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "Iterator",
+       "IteratorComparison"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Iterator",
+       "IteratorComparison",
+       "iterator_advance",
+       "iterator_ascend",
+       "iterator_compare",
+       "iterator_descend",
+       "iterator_done",
+       "iterator_end_position",
+       "iterator_get_visible_state",
+       "iterator_new",
+       "iterator_print_state",
+       "iterator_start_position",
+       "iterator_tree_is_visible",
+       "ts_range_array_add",
+       "ts_range_array_get_changed_ranges",
+       "ts_range_array_intersects",
+       "ts_subtree_get_changed_ranges"
+      ],
+      "joernOnly": [
+       "iterator_advance",
+       "iterator_ascend",
+       "iterator_compare",
+       "iterator_descend",
+       "iterator_done",
+       "iterator_end_position",
+       "iterator_get_visible_state",
+       "iterator_new",
+       "iterator_print_state",
+       "iterator_start_position",
+       "iterator_tree_is_visible",
+       "ts_range_array_add",
+       "ts_range_array_get_changed_ranges",
+       "ts_range_array_intersects",
+       "ts_subtree_get_changed_ranges"
+      ]
+     }
+    },
+    "get_changed_ranges.h": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "TSRangeArray"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "TSRangeArray"
+      ],
+      "joernOnly": []
+     }
+    },
+    "language.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "ts_language_abi_version",
+       "ts_language_copy",
+       "ts_language_delete",
+       "ts_language_field_count",
+       "ts_language_field_id_for_name",
+       "ts_language_field_name_for_id",
+       "ts_language_is_reserved_word",
+       "ts_language_lex_mode_for_state",
+       "ts_language_metadata",
+       "ts_language_name",
+       "ts_language_next_state",
+       "ts_language_public_symbol",
+       "ts_language_state_count",
+       "ts_language_subtypes",
+       "ts_language_supertypes",
+       "ts_language_symbol_count",
+       "ts_language_symbol_for_name",
+       "ts_language_symbol_metadata",
+       "ts_language_symbol_name",
+       "ts_language_symbol_type",
+       "ts_language_table_entry",
+       "ts_language_version",
+       "ts_lookahead_iterator_current_symbol",
+       "ts_lookahead_iterator_current_symbol_name",
+       "ts_lookahead_iterator_delete",
+       "ts_lookahead_iterator_language",
+       "ts_lookahead_iterator_new",
+       "ts_lookahead_iterator_next",
+       "ts_lookahead_iterator_reset",
+       "ts_lookahead_iterator_reset_state"
+      ],
+      "joernOnly": [
+       "ts_language_abi_version",
+       "ts_language_copy",
+       "ts_language_delete",
+       "ts_language_field_count",
+       "ts_language_field_id_for_name",
+       "ts_language_field_name_for_id",
+       "ts_language_is_reserved_word",
+       "ts_language_lex_mode_for_state",
+       "ts_language_metadata",
+       "ts_language_name",
+       "ts_language_next_state",
+       "ts_language_public_symbol",
+       "ts_language_state_count",
+       "ts_language_subtypes",
+       "ts_language_supertypes",
+       "ts_language_symbol_count",
+       "ts_language_symbol_for_name",
+       "ts_language_symbol_metadata",
+       "ts_language_symbol_name",
+       "ts_language_symbol_type",
+       "ts_language_table_entry",
+       "ts_language_version",
+       "ts_lookahead_iterator_current_symbol",
+       "ts_lookahead_iterator_current_symbol_name",
+       "ts_lookahead_iterator_delete",
+       "ts_lookahead_iterator_language",
+       "ts_lookahead_iterator_new",
+       "ts_lookahead_iterator_next",
+       "ts_lookahead_iterator_reset",
+       "ts_lookahead_iterator_reset_state"
+      ]
+     }
+    },
+    "language.h": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "LookaheadIterator",
+       "TableEntry"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "LookaheadIterator",
+       "TableEntry",
+       "ts_language_actions",
+       "ts_language_alias_at",
+       "ts_language_alias_sequence",
+       "ts_language_aliases_for_symbol",
+       "ts_language_enabled_external_tokens",
+       "ts_language_field_map",
+       "ts_language_has_actions",
+       "ts_language_has_reduce_action",
+       "ts_language_lookaheads",
+       "ts_language_lookup",
+       "ts_language_state_is_primary",
+       "ts_language_write_symbol_as_dot_string",
+       "ts_lookahead_iterator__next"
+      ],
+      "joernOnly": [
+       "ts_language_actions",
+       "ts_language_alias_at",
+       "ts_language_alias_sequence",
+       "ts_language_aliases_for_symbol",
+       "ts_language_enabled_external_tokens",
+       "ts_language_field_map",
+       "ts_language_has_actions",
+       "ts_language_has_reduce_action",
+       "ts_language_lookaheads",
+       "ts_language_lookup",
+       "ts_language_state_is_primary",
+       "ts_language_write_symbol_as_dot_string",
+       "ts_lookahead_iterator__next"
+      ]
+     }
+    },
+    "length.h": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "Length"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Length",
+       "length_add",
+       "length_is_undefined",
+       "length_min",
+       "length_saturating_sub",
+       "length_sub",
+       "length_zero"
+      ],
+      "joernOnly": [
+       "length_add",
+       "length_is_undefined",
+       "length_min",
+       "length_saturating_sub",
+       "length_sub",
+       "length_zero"
+      ]
+     }
+    },
+    "lexer.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "ts_lexer__advance",
+       "ts_lexer__clear_chunk",
+       "ts_lexer__do_advance",
+       "ts_lexer__eof",
+       "ts_lexer__get_chunk",
+       "ts_lexer__get_column",
+       "ts_lexer__get_lookahead",
+       "ts_lexer__increment_column_data",
+       "ts_lexer__invalidate_column_data",
+       "ts_lexer__is_at_included_range_start",
+       "ts_lexer__log",
+       "ts_lexer__mark_end",
+       "ts_lexer__set_column_data",
+       "ts_lexer_delete",
+       "ts_lexer_finish",
+       "ts_lexer_goto",
+       "ts_lexer_included_ranges",
+       "ts_lexer_init",
+       "ts_lexer_mark_end",
+       "ts_lexer_reset",
+       "ts_lexer_set_included_ranges",
+       "ts_lexer_set_input",
+       "ts_lexer_start"
+      ],
+      "joernOnly": [
+       "ts_lexer__advance",
+       "ts_lexer__clear_chunk",
+       "ts_lexer__do_advance",
+       "ts_lexer__eof",
+       "ts_lexer__get_chunk",
+       "ts_lexer__get_column",
+       "ts_lexer__get_lookahead",
+       "ts_lexer__increment_column_data",
+       "ts_lexer__invalidate_column_data",
+       "ts_lexer__is_at_included_range_start",
+       "ts_lexer__log",
+       "ts_lexer__mark_end",
+       "ts_lexer__set_column_data",
+       "ts_lexer_delete",
+       "ts_lexer_finish",
+       "ts_lexer_goto",
+       "ts_lexer_included_ranges",
+       "ts_lexer_init",
+       "ts_lexer_mark_end",
+       "ts_lexer_reset",
+       "ts_lexer_set_included_ranges",
+       "ts_lexer_set_input",
+       "ts_lexer_start"
+      ]
+     }
+    },
+    "lexer.h": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "ColumnData",
+       "Lexer"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "ColumnData",
+       "Lexer"
+      ],
+      "joernOnly": []
+     }
+    },
+    "node.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "NodeChildIterator"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "NodeChildIterator",
+       "ts_node__alias",
+       "ts_node__child",
+       "ts_node__descendant_for_byte_range",
+       "ts_node__descendant_for_point_range",
+       "ts_node__field_name_from_language",
+       "ts_node__first_child_for_byte",
+       "ts_node__is_relevant",
+       "ts_node__next_sibling",
+       "ts_node__null",
+       "ts_node__prev_sibling",
+       "ts_node__relevant_child_count",
+       "ts_node__subtree",
+       "ts_node_child",
+       "ts_node_child_by_field_id",
+       "ts_node_child_by_field_name",
+       "ts_node_child_count",
+       "ts_node_child_iterator_done",
+       "ts_node_child_iterator_next",
+       "ts_node_child_with_descendant",
+       "ts_node_descendant_count",
+       "ts_node_descendant_for_byte_range",
+       "ts_node_descendant_for_point_range",
+       "ts_node_edit",
+       "ts_node_end_byte",
+       "ts_node_end_point",
+       "ts_node_eq",
+       "ts_node_field_name_for_child",
+       "ts_node_field_name_for_named_child",
+       "ts_node_first_child_for_byte",
+       "ts_node_first_named_child_for_byte",
+       "ts_node_grammar_symbol",
+       "ts_node_grammar_type",
+       "ts_node_has_changes",
+       "ts_node_has_error",
+       "ts_node_is_error",
+       "ts_node_is_extra",
+       "ts_node_is_missing",
+       "ts_node_is_named",
+       "ts_node_is_null",
+       "ts_node_iterate_children",
+       "ts_node_language",
+       "ts_node_named_child",
+       "ts_node_named_child_count",
+       "ts_node_named_descendant_for_byte_range",
+       "ts_node_named_descendant_for_point_range",
+       "ts_node_new",
+       "ts_node_next_named_sibling",
+       "ts_node_next_parse_state",
+       "ts_node_next_sibling",
+       "ts_node_parent",
+       "ts_node_parse_state",
+       "ts_node_prev_named_sibling",
+       "ts_node_prev_sibling",
+       "ts_node_start_byte",
+       "ts_node_start_point",
+       "ts_node_string",
+       "ts_node_symbol",
+       "ts_node_type",
+       "ts_subtree_has_trailing_empty_descendant"
+      ],
+      "joernOnly": [
+       "ts_node__alias",
+       "ts_node__child",
+       "ts_node__descendant_for_byte_range",
+       "ts_node__descendant_for_point_range",
+       "ts_node__field_name_from_language",
+       "ts_node__first_child_for_byte",
+       "ts_node__is_relevant",
+       "ts_node__next_sibling",
+       "ts_node__null",
+       "ts_node__prev_sibling",
+       "ts_node__relevant_child_count",
+       "ts_node__subtree",
+       "ts_node_child",
+       "ts_node_child_by_field_id",
+       "ts_node_child_by_field_name",
+       "ts_node_child_count",
+       "ts_node_child_iterator_done",
+       "ts_node_child_iterator_next",
+       "ts_node_child_with_descendant",
+       "ts_node_descendant_count",
+       "ts_node_descendant_for_byte_range",
+       "ts_node_descendant_for_point_range",
+       "ts_node_edit",
+       "ts_node_end_byte",
+       "ts_node_end_point",
+       "ts_node_eq",
+       "ts_node_field_name_for_child",
+       "ts_node_field_name_for_named_child",
+       "ts_node_first_child_for_byte",
+       "ts_node_first_named_child_for_byte",
+       "ts_node_grammar_symbol",
+       "ts_node_grammar_type",
+       "ts_node_has_changes",
+       "ts_node_has_error",
+       "ts_node_is_error",
+       "ts_node_is_extra",
+       "ts_node_is_missing",
+       "ts_node_is_named",
+       "ts_node_is_null",
+       "ts_node_iterate_children",
+       "ts_node_language",
+       "ts_node_named_child",
+       "ts_node_named_child_count",
+       "ts_node_named_descendant_for_byte_range",
+       "ts_node_named_descendant_for_point_range",
+       "ts_node_new",
+       "ts_node_next_named_sibling",
+       "ts_node_next_parse_state",
+       "ts_node_next_sibling",
+       "ts_node_parent",
+       "ts_node_parse_state",
+       "ts_node_prev_named_sibling",
+       "ts_node_prev_sibling",
+       "ts_node_start_byte",
+       "ts_node_start_point",
+       "ts_node_string",
+       "ts_node_symbol",
+       "ts_node_type",
+       "ts_subtree_has_trailing_empty_descendant"
+      ]
+     }
+    },
+    "parser.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "ErrorComparison",
+       "ErrorStatus",
+       "TSParser",
+       "TSStringInput",
+       "TokenCache"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "ErrorComparison",
+       "ErrorStatus",
+       "TSParser",
+       "TSStringInput",
+       "TokenCache",
+       "ts_parser__accept",
+       "ts_parser__advance",
+       "ts_parser__balance_subtree",
+       "ts_parser__better_version_exists",
+       "ts_parser__breakdown_lookahead",
+       "ts_parser__breakdown_top_of_stack",
+       "ts_parser__call_keyword_lex_fn",
+       "ts_parser__call_main_lex_fn",
+       "ts_parser__can_reuse_first_leaf",
+       "ts_parser__check_progress",
+       "ts_parser__compare_versions",
+       "ts_parser__condense_stack",
+       "ts_parser__do_all_potential_reductions",
+       "ts_parser__external_scanner_create",
+       "ts_parser__external_scanner_deserialize",
+       "ts_parser__external_scanner_destroy",
+       "ts_parser__external_scanner_scan",
+       "ts_parser__external_scanner_serialize",
+       "ts_parser__get_cached_token",
+       "ts_parser__handle_error",
+       "ts_parser__has_included_range_difference",
+       "ts_parser__lex",
+       "ts_parser__log",
+       "ts_parser__recover",
+       "ts_parser__recover_to_state",
+       "ts_parser__reduce",
+       "ts_parser__reuse_node",
+       "ts_parser__select_children",
+       "ts_parser__select_tree",
+       "ts_parser__set_cached_token",
+       "ts_parser__shift",
+       "ts_parser__version_status",
+       "ts_parser_cancellation_flag",
+       "ts_parser_delete",
+       "ts_parser_has_outstanding_parse",
+       "ts_parser_included_ranges",
+       "ts_parser_language",
+       "ts_parser_logger",
+       "ts_parser_new",
+       "ts_parser_parse",
+       "ts_parser_parse_string",
+       "ts_parser_parse_string_encoding",
+       "ts_parser_parse_with_options",
+       "ts_parser_print_dot_graphs",
+       "ts_parser_reset",
+       "ts_parser_set_cancellation_flag",
+       "ts_parser_set_included_ranges",
+       "ts_parser_set_language",
+       "ts_parser_set_logger",
+       "ts_parser_set_timeout_micros",
+       "ts_parser_set_wasm_store",
+       "ts_parser_take_wasm_store",
+       "ts_parser_timeout_micros",
+       "ts_string_input_read"
+      ],
+      "joernOnly": [
+       "ts_parser__accept",
+       "ts_parser__advance",
+       "ts_parser__balance_subtree",
+       "ts_parser__better_version_exists",
+       "ts_parser__breakdown_lookahead",
+       "ts_parser__breakdown_top_of_stack",
+       "ts_parser__call_keyword_lex_fn",
+       "ts_parser__call_main_lex_fn",
+       "ts_parser__can_reuse_first_leaf",
+       "ts_parser__check_progress",
+       "ts_parser__compare_versions",
+       "ts_parser__condense_stack",
+       "ts_parser__do_all_potential_reductions",
+       "ts_parser__external_scanner_create",
+       "ts_parser__external_scanner_deserialize",
+       "ts_parser__external_scanner_destroy",
+       "ts_parser__external_scanner_scan",
+       "ts_parser__external_scanner_serialize",
+       "ts_parser__get_cached_token",
+       "ts_parser__handle_error",
+       "ts_parser__has_included_range_difference",
+       "ts_parser__lex",
+       "ts_parser__log",
+       "ts_parser__recover",
+       "ts_parser__recover_to_state",
+       "ts_parser__reduce",
+       "ts_parser__reuse_node",
+       "ts_parser__select_children",
+       "ts_parser__select_tree",
+       "ts_parser__set_cached_token",
+       "ts_parser__shift",
+       "ts_parser__version_status",
+       "ts_parser_cancellation_flag",
+       "ts_parser_delete",
+       "ts_parser_has_outstanding_parse",
+       "ts_parser_included_ranges",
+       "ts_parser_language",
+       "ts_parser_logger",
+       "ts_parser_new",
+       "ts_parser_parse",
+       "ts_parser_parse_string",
+       "ts_parser_parse_string_encoding",
+       "ts_parser_parse_with_options",
+       "ts_parser_print_dot_graphs",
+       "ts_parser_reset",
+       "ts_parser_set_cancellation_flag",
+       "ts_parser_set_included_ranges",
+       "ts_parser_set_language",
+       "ts_parser_set_logger",
+       "ts_parser_set_timeout_micros",
+       "ts_parser_set_wasm_store",
+       "ts_parser_take_wasm_store",
+       "ts_parser_timeout_micros",
+       "ts_string_input_read"
+      ]
+     }
+    },
+    "parser.h": {
+     "ALIAS_OF": {
+      "agree": false,
+      "goern": [
+       "TSFieldId>uint16_t",
+       "TSLanguage>TSLanguage",
+       "TSLanguageMetadata>TSLanguageMetadata",
+       "TSLanguageMetadata>TSLanguageMetadata",
+       "TSLexer>TSLexer",
+       "TSStateId>uint16_t",
+       "TSSymbol>uint16_t"
+      ],
+      "goernOnly": [
+       "TSFieldId>uint16_t",
+       "TSStateId>uint16_t",
+       "TSSymbol>uint16_t"
+      ],
+      "joern": [
+       "TSFieldId>ANY",
+       "TSLanguage.external_scanner>external_scanner",
+       "TSLanguage>TSLanguage",
+       "TSLanguageMetadata>TSLanguageMetadata",
+       "TSLanguageMetadata>TSLanguageMetadata",
+       "TSLexer>TSLexer",
+       "TSParseAction.reduce>reduce",
+       "TSParseAction.shift>shift",
+       "TSParseActionEntry.entry>entry",
+       "TSStateId>ANY",
+       "TSSymbol>ANY"
+      ],
+      "joernOnly": [
+       "TSFieldId>ANY",
+       "TSLanguage.external_scanner>external_scanner",
+       "TSParseAction.reduce>reduce",
+       "TSParseAction.shift>shift",
+       "TSParseActionEntry.entry>entry",
+       "TSStateId>ANY",
+       "TSSymbol>ANY"
+      ]
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "TSCharacterRange",
+       "TSFieldId = uint16_t",
+       "TSFieldMapEntry",
+       "TSLanguage",
+       "TSLanguage",
+       "TSLanguage = TSLanguage",
+       "TSLanguageMetadata",
+       "TSLanguageMetadata",
+       "TSLanguageMetadata = TSLanguageMetadata",
+       "TSLanguageMetadata = TSLanguageMetadata",
+       "TSLexMode",
+       "TSLexer",
+       "TSLexer",
+       "TSLexer = TSLexer",
+       "TSLexerMode",
+       "TSMapSlice",
+       "TSParseAction",
+       "TSParseActionEntry",
+       "TSParseActionType",
+       "TSStateId = uint16_t",
+       "TSSymbol = uint16_t",
+       "TSSymbolMetadata"
+      ],
+      "goernOnly": [
+       "TSFieldId = uint16_t",
+       "TSStateId = uint16_t",
+       "TSSymbol = uint16_t"
+      ],
+      "joern": [
+       "TSCharacterRange",
+       "TSFieldId = ANY",
+       "TSFieldMapEntry",
+       "TSLanguage",
+       "TSLanguage",
+       "TSLanguage = TSLanguage",
+       "TSLanguage.external_scanner = external_scanner",
+       "TSLanguageMetadata",
+       "TSLanguageMetadata",
+       "TSLanguageMetadata = TSLanguageMetadata",
+       "TSLanguageMetadata = TSLanguageMetadata",
+       "TSLexMode",
+       "TSLexer",
+       "TSLexer",
+       "TSLexer = TSLexer",
+       "TSLexerMode",
+       "TSMapSlice",
+       "TSParseAction",
+       "TSParseAction.reduce = reduce",
+       "TSParseAction.shift = shift",
+       "TSParseActionEntry",
+       "TSParseActionEntry.entry = entry",
+       "TSParseActionType",
+       "TSStateId = ANY",
+       "TSSymbol = ANY",
+       "TSSymbolMetadata",
+       "set_contains"
+      ],
+      "joernOnly": [
+       "TSFieldId = ANY",
+       "TSLanguage.external_scanner = external_scanner",
+       "TSParseAction.reduce = reduce",
+       "TSParseAction.shift = shift",
+       "TSParseActionEntry.entry = entry",
+       "TSStateId = ANY",
+       "TSSymbol = ANY",
+       "set_contains"
+      ]
+     }
+    },
+    "point.h": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "point__new",
+       "point_add",
+       "point_eq",
+       "point_gt",
+       "point_gte",
+       "point_lt",
+       "point_lte",
+       "point_sub"
+      ],
+      "joernOnly": [
+       "point__new",
+       "point_add",
+       "point_eq",
+       "point_gt",
+       "point_gte",
+       "point_lt",
+       "point_lte",
+       "point_sub"
+      ]
+     }
+    },
+    "query.c": {
+     "ALIAS_OF": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "AnalysisSubgraph.nodes>nodes",
+       "AnalysisSubgraph.start_states>start_states",
+       "CaptureListPool.list>list",
+       "QueryAnalysis.final_step_indices>final_step_indices",
+       "QueryAnalysis.finished_parent_symbols>finished_parent_symbols",
+       "SymbolTable.characters>characters",
+       "SymbolTable.slices>slices",
+       "TSQuery.capture_quantifiers>capture_quantifiers",
+       "TSQuery.negated_fields>negated_fields",
+       "TSQuery.pattern_map>pattern_map",
+       "TSQuery.patterns>patterns",
+       "TSQuery.predicate_steps>predicate_steps",
+       "TSQuery.repeat_symbols_with_rootless_patterns>repeat_symbols_with_rootless_patterns",
+       "TSQuery.step_offsets>step_offsets",
+       "TSQuery.steps>steps",
+       "TSQuery.string_buffer>string_buffer",
+       "TSQueryCursor.finished_states>finished_states",
+       "TSQueryCursor.states>states",
+       "ts_query__analyze_patterns.next_nodes>next_nodes",
+       "ts_query__analyze_patterns.non_rooted_pattern_start_steps>non_rooted_pattern_start_steps",
+       "ts_query__analyze_patterns.parent_step_indices>parent_step_indices",
+       "ts_query__analyze_patterns.predicate_capture_ids>predicate_capture_ids",
+       "ts_query__parse_pattern.branch_step_indices>branch_step_indices"
+      ],
+      "joernOnly": [
+       "AnalysisSubgraph.nodes>nodes",
+       "AnalysisSubgraph.start_states>start_states",
+       "CaptureListPool.list>list",
+       "QueryAnalysis.final_step_indices>final_step_indices",
+       "QueryAnalysis.finished_parent_symbols>finished_parent_symbols",
+       "SymbolTable.characters>characters",
+       "SymbolTable.slices>slices",
+       "TSQuery.capture_quantifiers>capture_quantifiers",
+       "TSQuery.negated_fields>negated_fields",
+       "TSQuery.pattern_map>pattern_map",
+       "TSQuery.patterns>patterns",
+       "TSQuery.predicate_steps>predicate_steps",
+       "TSQuery.repeat_symbols_with_rootless_patterns>repeat_symbols_with_rootless_patterns",
+       "TSQuery.step_offsets>step_offsets",
+       "TSQuery.steps>steps",
+       "TSQuery.string_buffer>string_buffer",
+       "TSQueryCursor.finished_states>finished_states",
+       "TSQueryCursor.states>states",
+       "ts_query__analyze_patterns.next_nodes>next_nodes",
+       "ts_query__analyze_patterns.non_rooted_pattern_start_steps>non_rooted_pattern_start_steps",
+       "ts_query__analyze_patterns.parent_step_indices>parent_step_indices",
+       "ts_query__analyze_patterns.predicate_capture_ids>predicate_capture_ids",
+       "ts_query__parse_pattern.branch_step_indices>branch_step_indices"
+      ]
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "AnalysisState",
+       "AnalysisStateEntry",
+       "AnalysisStateSet",
+       "AnalysisSubgraph",
+       "AnalysisSubgraphArray",
+       "AnalysisSubgraphNode",
+       "CaptureList",
+       "CaptureListPool",
+       "CaptureQuantifiers",
+       "PatternEntry",
+       "QueryAnalysis",
+       "QueryPattern",
+       "QueryState",
+       "QueryStep",
+       "Slice",
+       "StatePredecessorMap",
+       "StepOffset",
+       "Stream",
+       "SymbolTable",
+       "TSQuery",
+       "TSQueryCursor"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "AnalysisState",
+       "AnalysisStateEntry",
+       "AnalysisStateSet",
+       "AnalysisSubgraph",
+       "AnalysisSubgraph.nodes = nodes",
+       "AnalysisSubgraph.start_states = start_states",
+       "AnalysisSubgraphArray",
+       "AnalysisSubgraphNode",
+       "CaptureList",
+       "CaptureListPool",
+       "CaptureListPool.list = list",
+       "CaptureQuantifiers",
+       "PatternEntry",
+       "QueryAnalysis",
+       "QueryAnalysis.final_step_indices = final_step_indices",
+       "QueryAnalysis.finished_parent_symbols = finished_parent_symbols",
+       "QueryPattern",
+       "QueryState",
+       "QueryStep",
+       "Slice",
+       "StatePredecessorMap",
+       "StepOffset",
+       "Stream",
+       "SymbolTable",
+       "SymbolTable.characters = characters",
+       "SymbolTable.slices = slices",
+       "TSQuery",
+       "TSQuery.capture_quantifiers = capture_quantifiers",
+       "TSQuery.negated_fields = negated_fields",
+       "TSQuery.pattern_map = pattern_map",
+       "TSQuery.patterns = patterns",
+       "TSQuery.predicate_steps = predicate_steps",
+       "TSQuery.repeat_symbols_with_rootless_patterns = repeat_symbols_with_rootless_patterns",
+       "TSQuery.step_offsets = step_offsets",
+       "TSQuery.steps = steps",
+       "TSQuery.string_buffer = string_buffer",
+       "TSQueryCursor",
+       "TSQueryCursor.finished_states = finished_states",
+       "TSQueryCursor.states = states",
+       "analysis_state__compare",
+       "analysis_state__compare_position",
+       "analysis_state__has_supertype",
+       "analysis_state__recursion_depth",
+       "analysis_state__top",
+       "analysis_state_pool__clone_or_reuse",
+       "analysis_state_set__clear",
+       "analysis_state_set__delete",
+       "analysis_state_set__insert_sorted",
+       "analysis_state_set__push",
+       "analysis_subgraph_node__compare",
+       "capture_list_pool_acquire",
+       "capture_list_pool_delete",
+       "capture_list_pool_get",
+       "capture_list_pool_get_mut",
+       "capture_list_pool_is_empty",
+       "capture_list_pool_new",
+       "capture_list_pool_release",
+       "capture_list_pool_reset",
+       "capture_quantifier_for_id",
+       "capture_quantifiers_add_all",
+       "capture_quantifiers_add_for_id",
+       "capture_quantifiers_clear",
+       "capture_quantifiers_delete",
+       "capture_quantifiers_join_all",
+       "capture_quantifiers_mul",
+       "capture_quantifiers_new",
+       "capture_quantifiers_replace",
+       "quantifier_add",
+       "quantifier_join",
+       "quantifier_mul",
+       "query_analysis__delete",
+       "query_analysis__new",
+       "query_step__add_capture",
+       "query_step__new",
+       "query_step__remove_capture",
+       "state_predecessor_map_add",
+       "state_predecessor_map_delete",
+       "state_predecessor_map_get",
+       "state_predecessor_map_new",
+       "stream_advance",
+       "stream_is_ident_start",
+       "stream_new",
+       "stream_offset",
+       "stream_reset",
+       "stream_scan_identifier",
+       "stream_skip_whitespace",
+       "symbol_table_delete",
+       "symbol_table_id_for_name",
+       "symbol_table_insert_name",
+       "symbol_table_name_for_id",
+       "symbol_table_new",
+       "ts_query__add_negated_fields",
+       "ts_query__analyze_patterns",
+       "ts_query__analyze_patterns.next_nodes = next_nodes",
+       "ts_query__analyze_patterns.non_rooted_pattern_start_steps = non_rooted_pattern_start_steps",
+       "ts_query__analyze_patterns.parent_step_indices = parent_step_indices",
+       "ts_query__analyze_patterns.predicate_capture_ids = predicate_capture_ids",
+       "ts_query__parse_pattern",
+       "ts_query__parse_pattern.branch_step_indices = branch_step_indices",
+       "ts_query__parse_predicate",
+       "ts_query__parse_string_literal",
+       "ts_query__pattern_map_insert",
+       "ts_query__pattern_map_search",
+       "ts_query__perform_analysis",
+       "ts_query__step_is_fallible",
+       "ts_query_capture_count",
+       "ts_query_capture_name_for_id",
+       "ts_query_capture_quantifier_for_id",
+       "ts_query_cursor__add_state",
+       "ts_query_cursor__advance",
+       "ts_query_cursor__capture",
+       "ts_query_cursor__compare_captures",
+       "ts_query_cursor__compare_nodes",
+       "ts_query_cursor__copy_state",
+       "ts_query_cursor__first_in_progress_capture",
+       "ts_query_cursor__prepare_to_capture",
+       "ts_query_cursor__should_descend",
+       "ts_query_cursor_delete",
+       "ts_query_cursor_did_exceed_match_limit",
+       "ts_query_cursor_exec",
+       "ts_query_cursor_exec_with_options",
+       "ts_query_cursor_match_limit",
+       "ts_query_cursor_new",
+       "ts_query_cursor_next_capture",
+       "ts_query_cursor_next_match",
+       "ts_query_cursor_remove_match",
+       "ts_query_cursor_set_byte_range",
+       "ts_query_cursor_set_match_limit",
+       "ts_query_cursor_set_max_start_depth",
+       "ts_query_cursor_set_point_range",
+       "ts_query_cursor_set_timeout_micros",
+       "ts_query_cursor_timeout_micros",
+       "ts_query_delete",
+       "ts_query_disable_capture",
+       "ts_query_disable_pattern",
+       "ts_query_end_byte_for_pattern",
+       "ts_query_is_pattern_guaranteed_at_step",
+       "ts_query_is_pattern_non_local",
+       "ts_query_is_pattern_rooted",
+       "ts_query_new",
+       "ts_query_pattern_count",
+       "ts_query_predicates_for_pattern",
+       "ts_query_start_byte_for_pattern",
+       "ts_query_string_count",
+       "ts_query_string_value_for_id"
+      ],
+      "joernOnly": [
+       "AnalysisSubgraph.nodes = nodes",
+       "AnalysisSubgraph.start_states = start_states",
+       "CaptureListPool.list = list",
+       "QueryAnalysis.final_step_indices = final_step_indices",
+       "QueryAnalysis.finished_parent_symbols = finished_parent_symbols",
+       "SymbolTable.characters = characters",
+       "SymbolTable.slices = slices",
+       "TSQuery.capture_quantifiers = capture_quantifiers",
+       "TSQuery.negated_fields = negated_fields",
+       "TSQuery.pattern_map = pattern_map",
+       "TSQuery.patterns = patterns",
+       "TSQuery.predicate_steps = predicate_steps",
+       "TSQuery.repeat_symbols_with_rootless_patterns = repeat_symbols_with_rootless_patterns",
+       "TSQuery.step_offsets = step_offsets",
+       "TSQuery.steps = steps",
+       "TSQuery.string_buffer = string_buffer",
+       "TSQueryCursor.finished_states = finished_states",
+       "TSQueryCursor.states = states",
+       "analysis_state__compare",
+       "analysis_state__compare_position",
+       "analysis_state__has_supertype",
+       "analysis_state__recursion_depth",
+       "analysis_state__top",
+       "analysis_state_pool__clone_or_reuse",
+       "analysis_state_set__clear",
+       "analysis_state_set__delete",
+       "analysis_state_set__insert_sorted",
+       "analysis_state_set__push",
+       "analysis_subgraph_node__compare",
+       "capture_list_pool_acquire",
+       "capture_list_pool_delete",
+       "capture_list_pool_get",
+       "capture_list_pool_get_mut",
+       "capture_list_pool_is_empty",
+       "capture_list_pool_new",
+       "capture_list_pool_release",
+       "capture_list_pool_reset",
+       "capture_quantifier_for_id",
+       "capture_quantifiers_add_all",
+       "capture_quantifiers_add_for_id",
+       "capture_quantifiers_clear",
+       "capture_quantifiers_delete",
+       "capture_quantifiers_join_all",
+       "capture_quantifiers_mul",
+       "capture_quantifiers_new",
+       "capture_quantifiers_replace",
+       "quantifier_add",
+       "quantifier_join",
+       "quantifier_mul",
+       "query_analysis__delete",
+       "query_analysis__new",
+       "query_step__add_capture",
+       "query_step__new",
+       "query_step__remove_capture",
+       "state_predecessor_map_add",
+       "state_predecessor_map_delete",
+       "state_predecessor_map_get",
+       "state_predecessor_map_new",
+       "stream_advance",
+       "stream_is_ident_start",
+       "stream_new",
+       "stream_offset",
+       "stream_reset",
+       "stream_scan_identifier",
+       "stream_skip_whitespace",
+       "symbol_table_delete",
+       "symbol_table_id_for_name",
+       "symbol_table_insert_name",
+       "symbol_table_name_for_id",
+       "symbol_table_new",
+       "ts_query__add_negated_fields",
+       "ts_query__analyze_patterns",
+       "ts_query__analyze_patterns.next_nodes = next_nodes",
+       "ts_query__analyze_patterns.non_rooted_pattern_start_steps = non_rooted_pattern_start_steps",
+       "ts_query__analyze_patterns.parent_step_indices = parent_step_indices",
+       "ts_query__analyze_patterns.predicate_capture_ids = predicate_capture_ids",
+       "ts_query__parse_pattern",
+       "ts_query__parse_pattern.branch_step_indices = branch_step_indices",
+       "ts_query__parse_predicate",
+       "ts_query__parse_string_literal",
+       "ts_query__pattern_map_insert",
+       "ts_query__pattern_map_search",
+       "ts_query__perform_analysis",
+       "ts_query__step_is_fallible",
+       "ts_query_capture_count",
+       "ts_query_capture_name_for_id",
+       "ts_query_capture_quantifier_for_id",
+       "ts_query_cursor__add_state",
+       "ts_query_cursor__advance",
+       "ts_query_cursor__capture",
+       "ts_query_cursor__compare_captures",
+       "ts_query_cursor__compare_nodes",
+       "ts_query_cursor__copy_state",
+       "ts_query_cursor__first_in_progress_capture",
+       "ts_query_cursor__prepare_to_capture",
+       "ts_query_cursor__should_descend",
+       "ts_query_cursor_delete",
+       "ts_query_cursor_did_exceed_match_limit",
+       "ts_query_cursor_exec",
+       "ts_query_cursor_exec_with_options",
+       "ts_query_cursor_match_limit",
+       "ts_query_cursor_new",
+       "ts_query_cursor_next_capture",
+       "ts_query_cursor_next_match",
+       "ts_query_cursor_remove_match",
+       "ts_query_cursor_set_byte_range",
+       "ts_query_cursor_set_match_limit",
+       "ts_query_cursor_set_max_start_depth",
+       "ts_query_cursor_set_point_range",
+       "ts_query_cursor_set_timeout_micros",
+       "ts_query_cursor_timeout_micros",
+       "ts_query_delete",
+       "ts_query_disable_capture",
+       "ts_query_disable_pattern",
+       "ts_query_end_byte_for_pattern",
+       "ts_query_is_pattern_guaranteed_at_step",
+       "ts_query_is_pattern_non_local",
+       "ts_query_is_pattern_rooted",
+       "ts_query_new",
+       "ts_query_pattern_count",
+       "ts_query_predicates_for_pattern",
+       "ts_query_start_byte_for_pattern",
+       "ts_query_string_count",
+       "ts_query_string_value_for_id"
+      ]
+     }
+    },
+    "reduce_action.h": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "ReduceAction",
+       "ReduceActionSet"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "ReduceAction",
+       "ReduceActionSet",
+       "ts_reduce_action_set_add"
+      ],
+      "joernOnly": [
+       "ts_reduce_action_set_add"
+      ]
+     }
+    },
+    "reusable_node.h": {
+     "ALIAS_OF": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "ReusableNode.stack>stack"
+      ],
+      "joernOnly": [
+       "ReusableNode.stack>stack"
+      ]
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "ReusableNode",
+       "StackEntry"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "ReusableNode",
+       "ReusableNode.stack = stack",
+       "StackEntry",
+       "reusable_node_advance",
+       "reusable_node_advance_past_leaf",
+       "reusable_node_byte_offset",
+       "reusable_node_clear",
+       "reusable_node_delete",
+       "reusable_node_descend",
+       "reusable_node_new",
+       "reusable_node_reset",
+       "reusable_node_tree"
+      ],
+      "joernOnly": [
+       "ReusableNode.stack = stack",
+       "reusable_node_advance",
+       "reusable_node_advance_past_leaf",
+       "reusable_node_byte_offset",
+       "reusable_node_clear",
+       "reusable_node_delete",
+       "reusable_node_descend",
+       "reusable_node_new",
+       "reusable_node_reset",
+       "reusable_node_tree"
+      ]
+     }
+    },
+    "stack.c": {
+     "ALIAS_OF": {
+      "agree": false,
+      "goern": [
+       "StackAction>unsigned int",
+       "StackNode>StackNode"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Stack.heads>heads",
+       "Stack.iterators>iterators",
+       "StackAction>unsigned int",
+       "StackNode>StackNode",
+       "ts_stack_print_dot_graph.visited_nodes>visited_nodes"
+      ],
+      "joernOnly": [
+       "Stack.heads>heads",
+       "Stack.iterators>iterators",
+       "ts_stack_print_dot_graph.visited_nodes>visited_nodes"
+      ]
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "Stack",
+       "StackAction = unsigned int",
+       "StackHead",
+       "StackIterator",
+       "StackLink",
+       "StackNode",
+       "StackNode",
+       "StackNode = StackNode",
+       "StackNodeArray",
+       "StackStatus",
+       "SummarizeStackSession"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "<enum>1",
+       "Stack",
+       "Stack.heads = heads",
+       "Stack.iterators = iterators",
+       "StackAction = unsigned int",
+       "StackHead",
+       "StackIterator",
+       "StackLink",
+       "StackNode",
+       "StackNode",
+       "StackNode = StackNode",
+       "StackNodeArray",
+       "StackStatus",
+       "SummarizeStackSession",
+       "pop_all_callback",
+       "pop_count_callback",
+       "pop_error_callback",
+       "pop_pending_callback",
+       "stack__iter",
+       "stack__subtree_is_equivalent",
+       "stack__subtree_node_count",
+       "stack_head_delete",
+       "stack_node_add_link",
+       "stack_node_new",
+       "stack_node_release",
+       "stack_node_retain",
+       "summarize_stack_callback",
+       "ts_stack__add_slice",
+       "ts_stack__add_version",
+       "ts_stack_can_merge",
+       "ts_stack_clear",
+       "ts_stack_copy_version",
+       "ts_stack_delete",
+       "ts_stack_dynamic_precedence",
+       "ts_stack_error_cost",
+       "ts_stack_get_summary",
+       "ts_stack_halt",
+       "ts_stack_has_advanced_since_error",
+       "ts_stack_is_active",
+       "ts_stack_is_halted",
+       "ts_stack_is_paused",
+       "ts_stack_last_external_token",
+       "ts_stack_merge",
+       "ts_stack_new",
+       "ts_stack_node_count_since_error",
+       "ts_stack_pause",
+       "ts_stack_pop_all",
+       "ts_stack_pop_count",
+       "ts_stack_pop_error",
+       "ts_stack_pop_pending",
+       "ts_stack_position",
+       "ts_stack_print_dot_graph",
+       "ts_stack_print_dot_graph.visited_nodes = visited_nodes",
+       "ts_stack_push",
+       "ts_stack_record_summary",
+       "ts_stack_remove_version",
+       "ts_stack_renumber_version",
+       "ts_stack_resume",
+       "ts_stack_set_last_external_token",
+       "ts_stack_state",
+       "ts_stack_swap_versions",
+       "ts_stack_version_count"
+      ],
+      "joernOnly": [
+       "<enum>1",
+       "Stack.heads = heads",
+       "Stack.iterators = iterators",
+       "pop_all_callback",
+       "pop_count_callback",
+       "pop_error_callback",
+       "pop_pending_callback",
+       "stack__iter",
+       "stack__subtree_is_equivalent",
+       "stack__subtree_node_count",
+       "stack_head_delete",
+       "stack_node_add_link",
+       "stack_node_new",
+       "stack_node_release",
+       "stack_node_retain",
+       "summarize_stack_callback",
+       "ts_stack__add_slice",
+       "ts_stack__add_version",
+       "ts_stack_can_merge",
+       "ts_stack_clear",
+       "ts_stack_copy_version",
+       "ts_stack_delete",
+       "ts_stack_dynamic_precedence",
+       "ts_stack_error_cost",
+       "ts_stack_get_summary",
+       "ts_stack_halt",
+       "ts_stack_has_advanced_since_error",
+       "ts_stack_is_active",
+       "ts_stack_is_halted",
+       "ts_stack_is_paused",
+       "ts_stack_last_external_token",
+       "ts_stack_merge",
+       "ts_stack_new",
+       "ts_stack_node_count_since_error",
+       "ts_stack_pause",
+       "ts_stack_pop_all",
+       "ts_stack_pop_count",
+       "ts_stack_pop_error",
+       "ts_stack_pop_pending",
+       "ts_stack_position",
+       "ts_stack_print_dot_graph",
+       "ts_stack_print_dot_graph.visited_nodes = visited_nodes",
+       "ts_stack_push",
+       "ts_stack_record_summary",
+       "ts_stack_remove_version",
+       "ts_stack_renumber_version",
+       "ts_stack_resume",
+       "ts_stack_set_last_external_token",
+       "ts_stack_state",
+       "ts_stack_swap_versions",
+       "ts_stack_version_count"
+      ]
+     }
+    },
+    "stack.h": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [
+       "Stack>Stack",
+       "StackVersion>unsigned int"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Stack>Stack",
+       "StackVersion>unsigned int"
+      ],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "Stack",
+       "Stack = Stack",
+       "StackSlice",
+       "StackSliceArray",
+       "StackSummary",
+       "StackSummaryEntry",
+       "StackVersion = unsigned int"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Stack",
+       "Stack = Stack",
+       "StackSlice",
+       "StackSliceArray",
+       "StackSummary",
+       "StackSummaryEntry",
+       "StackVersion = unsigned int"
+      ],
+      "joernOnly": []
+     }
+    },
+    "stdlib.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "Region"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "Region",
+       "calloc",
+       "free",
+       "get_heap_end",
+       "grow_heap",
+       "malloc",
+       "realloc",
+       "region_after",
+       "region_for_ptr",
+       "reset_heap"
+      ],
+      "joernOnly": [
+       "calloc",
+       "free",
+       "get_heap_end",
+       "grow_heap",
+       "malloc",
+       "realloc",
+       "region_after",
+       "region_for_ptr",
+       "reset_heap"
+      ]
+     }
+    },
+    "subtree.c": {
+     "ALIAS_OF": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "ts_subtree_edit.EditEntry>EditEntry",
+       "ts_subtree_edit.stack>stack"
+      ],
+      "joernOnly": [
+       "ts_subtree_edit.EditEntry>EditEntry",
+       "ts_subtree_edit.stack>stack"
+      ]
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "Edit",
+       "EditEntry"
+      ],
+      "goernOnly": [
+       "EditEntry"
+      ],
+      "joern": [
+       "Edit",
+       "ts_external_scanner_state_copy",
+       "ts_external_scanner_state_data",
+       "ts_external_scanner_state_delete",
+       "ts_external_scanner_state_eq",
+       "ts_external_scanner_state_init",
+       "ts_subtree__print_dot_graph",
+       "ts_subtree__write_char_to_string",
+       "ts_subtree__write_to_string",
+       "ts_subtree_array_clear",
+       "ts_subtree_array_copy",
+       "ts_subtree_array_delete",
+       "ts_subtree_array_remove_trailing_extras",
+       "ts_subtree_array_reverse",
+       "ts_subtree_can_inline",
+       "ts_subtree_clone",
+       "ts_subtree_compare",
+       "ts_subtree_compress",
+       "ts_subtree_edit",
+       "ts_subtree_edit.EditEntry = EditEntry",
+       "ts_subtree_edit.stack = stack",
+       "ts_subtree_external_scanner_state",
+       "ts_subtree_external_scanner_state_eq",
+       "ts_subtree_last_external_token",
+       "ts_subtree_make_mut",
+       "ts_subtree_new_error",
+       "ts_subtree_new_error_node",
+       "ts_subtree_new_leaf",
+       "ts_subtree_new_missing_leaf",
+       "ts_subtree_new_node",
+       "ts_subtree_pool_allocate",
+       "ts_subtree_pool_delete",
+       "ts_subtree_pool_free",
+       "ts_subtree_pool_new",
+       "ts_subtree_print_dot_graph",
+       "ts_subtree_release",
+       "ts_subtree_retain",
+       "ts_subtree_set_has_changes",
+       "ts_subtree_set_symbol",
+       "ts_subtree_string",
+       "ts_subtree_summarize_children"
+      ],
+      "joernOnly": [
+       "ts_external_scanner_state_copy",
+       "ts_external_scanner_state_data",
+       "ts_external_scanner_state_delete",
+       "ts_external_scanner_state_eq",
+       "ts_external_scanner_state_init",
+       "ts_subtree__print_dot_graph",
+       "ts_subtree__write_char_to_string",
+       "ts_subtree__write_to_string",
+       "ts_subtree_array_clear",
+       "ts_subtree_array_copy",
+       "ts_subtree_array_delete",
+       "ts_subtree_array_remove_trailing_extras",
+       "ts_subtree_array_reverse",
+       "ts_subtree_can_inline",
+       "ts_subtree_clone",
+       "ts_subtree_compare",
+       "ts_subtree_compress",
+       "ts_subtree_edit",
+       "ts_subtree_edit.EditEntry = EditEntry",
+       "ts_subtree_edit.stack = stack",
+       "ts_subtree_external_scanner_state",
+       "ts_subtree_external_scanner_state_eq",
+       "ts_subtree_last_external_token",
+       "ts_subtree_make_mut",
+       "ts_subtree_new_error",
+       "ts_subtree_new_error_node",
+       "ts_subtree_new_leaf",
+       "ts_subtree_new_missing_leaf",
+       "ts_subtree_new_node",
+       "ts_subtree_pool_allocate",
+       "ts_subtree_pool_delete",
+       "ts_subtree_pool_free",
+       "ts_subtree_pool_new",
+       "ts_subtree_print_dot_graph",
+       "ts_subtree_release",
+       "ts_subtree_retain",
+       "ts_subtree_set_has_changes",
+       "ts_subtree_set_symbol",
+       "ts_subtree_string",
+       "ts_subtree_summarize_children"
+      ]
+     }
+    },
+    "subtree.h": {
+     "ALIAS_OF": {
+      "agree": false,
+      "goern": [
+       "SubtreeInlineData>SubtreeInlineData"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "SubtreeHeapData.<type>0.<type>0.first_leaf>first_leaf",
+       "SubtreeInlineData>SubtreeInlineData"
+      ],
+      "joernOnly": [
+       "SubtreeHeapData.<type>0.<type>0.first_leaf>first_leaf"
+      ]
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "ExternalScannerState",
+       "MutableSubtree",
+       "MutableSubtreeArray",
+       "Subtree",
+       "SubtreeArray",
+       "SubtreeHeapData",
+       "SubtreeInlineData",
+       "SubtreeInlineData",
+       "SubtreeInlineData",
+       "SubtreeInlineData",
+       "SubtreeInlineData = SubtreeInlineData",
+       "SubtreePool"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "ExternalScannerState",
+       "ExternalScannerState.<type>0",
+       "MutableSubtree",
+       "MutableSubtreeArray",
+       "Subtree",
+       "SubtreeArray",
+       "SubtreeHeapData",
+       "SubtreeHeapData.<type>0",
+       "SubtreeHeapData.<type>0.<type>0",
+       "SubtreeHeapData.<type>0.<type>0.first_leaf = first_leaf",
+       "SubtreeInlineData",
+       "SubtreeInlineData",
+       "SubtreeInlineData",
+       "SubtreeInlineData",
+       "SubtreeInlineData = SubtreeInlineData",
+       "SubtreePool",
+       "ts_subtree_alloc_size",
+       "ts_subtree_child_count",
+       "ts_subtree_depends_on_column",
+       "ts_subtree_dynamic_precedence",
+       "ts_subtree_error_cost",
+       "ts_subtree_extra",
+       "ts_subtree_fragile_left",
+       "ts_subtree_fragile_right",
+       "ts_subtree_from_mut",
+       "ts_subtree_has_changes",
+       "ts_subtree_has_external_scanner_state_change",
+       "ts_subtree_has_external_tokens",
+       "ts_subtree_is_eof",
+       "ts_subtree_is_error",
+       "ts_subtree_is_fragile",
+       "ts_subtree_is_keyword",
+       "ts_subtree_is_repetition",
+       "ts_subtree_leaf_parse_state",
+       "ts_subtree_leaf_symbol",
+       "ts_subtree_lookahead_bytes",
+       "ts_subtree_missing",
+       "ts_subtree_named",
+       "ts_subtree_padding",
+       "ts_subtree_parse_state",
+       "ts_subtree_production_id",
+       "ts_subtree_repeat_depth",
+       "ts_subtree_set_extra",
+       "ts_subtree_size",
+       "ts_subtree_symbol",
+       "ts_subtree_to_mut_unsafe",
+       "ts_subtree_total_bytes",
+       "ts_subtree_total_size",
+       "ts_subtree_visible",
+       "ts_subtree_visible_child_count",
+       "ts_subtree_visible_descendant_count"
+      ],
+      "joernOnly": [
+       "ExternalScannerState.<type>0",
+       "SubtreeHeapData.<type>0",
+       "SubtreeHeapData.<type>0.<type>0",
+       "SubtreeHeapData.<type>0.<type>0.first_leaf = first_leaf",
+       "ts_subtree_alloc_size",
+       "ts_subtree_child_count",
+       "ts_subtree_depends_on_column",
+       "ts_subtree_dynamic_precedence",
+       "ts_subtree_error_cost",
+       "ts_subtree_extra",
+       "ts_subtree_fragile_left",
+       "ts_subtree_fragile_right",
+       "ts_subtree_from_mut",
+       "ts_subtree_has_changes",
+       "ts_subtree_has_external_scanner_state_change",
+       "ts_subtree_has_external_tokens",
+       "ts_subtree_is_eof",
+       "ts_subtree_is_error",
+       "ts_subtree_is_fragile",
+       "ts_subtree_is_keyword",
+       "ts_subtree_is_repetition",
+       "ts_subtree_leaf_parse_state",
+       "ts_subtree_leaf_symbol",
+       "ts_subtree_lookahead_bytes",
+       "ts_subtree_missing",
+       "ts_subtree_named",
+       "ts_subtree_padding",
+       "ts_subtree_parse_state",
+       "ts_subtree_production_id",
+       "ts_subtree_repeat_depth",
+       "ts_subtree_set_extra",
+       "ts_subtree_size",
+       "ts_subtree_symbol",
+       "ts_subtree_to_mut_unsafe",
+       "ts_subtree_total_bytes",
+       "ts_subtree_total_size",
+       "ts_subtree_visible",
+       "ts_subtree_visible_child_count",
+       "ts_subtree_visible_descendant_count"
+      ]
+     }
+    },
+    "tree.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "_ts_dup",
+       "_ts_dup",
+       "ts_tree_copy",
+       "ts_tree_delete",
+       "ts_tree_edit",
+       "ts_tree_get_changed_ranges",
+       "ts_tree_included_ranges",
+       "ts_tree_language",
+       "ts_tree_new",
+       "ts_tree_print_dot_graph",
+       "ts_tree_print_dot_graph",
+       "ts_tree_print_dot_graph",
+       "ts_tree_root_node",
+       "ts_tree_root_node_with_offset"
+      ],
+      "joernOnly": [
+       "_ts_dup",
+       "_ts_dup",
+       "ts_tree_copy",
+       "ts_tree_delete",
+       "ts_tree_edit",
+       "ts_tree_get_changed_ranges",
+       "ts_tree_included_ranges",
+       "ts_tree_language",
+       "ts_tree_new",
+       "ts_tree_print_dot_graph",
+       "ts_tree_print_dot_graph",
+       "ts_tree_print_dot_graph",
+       "ts_tree_root_node",
+       "ts_tree_root_node_with_offset"
+      ]
+     }
+    },
+    "tree.h": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": true,
+      "goern": [
+       "ParentCacheEntry",
+       "TSTree"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "ParentCacheEntry",
+       "TSTree"
+      ],
+      "joernOnly": []
+     }
+    },
+    "tree_cursor.c": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "CursorChildIterator"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "CursorChildIterator",
+       "length_backtrack",
+       "ts_tree_cursor_child_iterator_next",
+       "ts_tree_cursor_child_iterator_previous",
+       "ts_tree_cursor_copy",
+       "ts_tree_cursor_current_depth",
+       "ts_tree_cursor_current_descendant_index",
+       "ts_tree_cursor_current_field_id",
+       "ts_tree_cursor_current_field_name",
+       "ts_tree_cursor_current_node",
+       "ts_tree_cursor_current_status",
+       "ts_tree_cursor_delete",
+       "ts_tree_cursor_goto_descendant",
+       "ts_tree_cursor_goto_first_child",
+       "ts_tree_cursor_goto_first_child_for_byte",
+       "ts_tree_cursor_goto_first_child_for_byte_and_point",
+       "ts_tree_cursor_goto_first_child_for_point",
+       "ts_tree_cursor_goto_first_child_internal",
+       "ts_tree_cursor_goto_last_child",
+       "ts_tree_cursor_goto_last_child_internal",
+       "ts_tree_cursor_goto_next_sibling",
+       "ts_tree_cursor_goto_next_sibling_internal",
+       "ts_tree_cursor_goto_parent",
+       "ts_tree_cursor_goto_previous_sibling",
+       "ts_tree_cursor_goto_previous_sibling_internal",
+       "ts_tree_cursor_goto_sibling_internal",
+       "ts_tree_cursor_init",
+       "ts_tree_cursor_is_entry_visible",
+       "ts_tree_cursor_iterate_children",
+       "ts_tree_cursor_new",
+       "ts_tree_cursor_parent_node",
+       "ts_tree_cursor_reset",
+       "ts_tree_cursor_reset_to"
+      ],
+      "joernOnly": [
+       "length_backtrack",
+       "ts_tree_cursor_child_iterator_next",
+       "ts_tree_cursor_child_iterator_previous",
+       "ts_tree_cursor_copy",
+       "ts_tree_cursor_current_depth",
+       "ts_tree_cursor_current_descendant_index",
+       "ts_tree_cursor_current_field_id",
+       "ts_tree_cursor_current_field_name",
+       "ts_tree_cursor_current_node",
+       "ts_tree_cursor_current_status",
+       "ts_tree_cursor_delete",
+       "ts_tree_cursor_goto_descendant",
+       "ts_tree_cursor_goto_first_child",
+       "ts_tree_cursor_goto_first_child_for_byte",
+       "ts_tree_cursor_goto_first_child_for_byte_and_point",
+       "ts_tree_cursor_goto_first_child_for_point",
+       "ts_tree_cursor_goto_first_child_internal",
+       "ts_tree_cursor_goto_last_child",
+       "ts_tree_cursor_goto_last_child_internal",
+       "ts_tree_cursor_goto_next_sibling",
+       "ts_tree_cursor_goto_next_sibling_internal",
+       "ts_tree_cursor_goto_parent",
+       "ts_tree_cursor_goto_previous_sibling",
+       "ts_tree_cursor_goto_previous_sibling_internal",
+       "ts_tree_cursor_goto_sibling_internal",
+       "ts_tree_cursor_init",
+       "ts_tree_cursor_is_entry_visible",
+       "ts_tree_cursor_iterate_children",
+       "ts_tree_cursor_new",
+       "ts_tree_cursor_parent_node",
+       "ts_tree_cursor_reset",
+       "ts_tree_cursor_reset_to"
+      ]
+     }
+    },
+    "tree_cursor.h": {
+     "ALIAS_OF": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "TreeCursor.stack>stack"
+      ],
+      "joernOnly": [
+       "TreeCursor.stack>stack"
+      ]
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "TreeCursor",
+       "TreeCursorEntry",
+       "TreeCursorStep"
+      ],
+      "goernOnly": [],
+      "joern": [
+       "TreeCursor",
+       "TreeCursor.stack = stack",
+       "TreeCursorEntry",
+       "TreeCursorStep",
+       "ts_tree_cursor_current_subtree"
+      ],
+      "joernOnly": [
+       "TreeCursor.stack = stack",
+       "ts_tree_cursor_current_subtree"
+      ]
+     }
+    },
+    "umachine.h": {
+     "ALIAS_OF": {
+      "agree": false,
+      "goern": [
+       "OldUChar>uint16_t",
+       "OldUChar>unsigned short",
+       "OldUChar>wchar_t",
+       "UBool>int8_t",
+       "UChar32>int32_t",
+       "UChar>UCHAR_TYPE",
+       "UChar>char16_t",
+       "UChar>char16_t",
+       "UChar>uint16_t"
+      ],
+      "goernOnly": [
+       "OldUChar>uint16_t",
+       "OldUChar>wchar_t",
+       "UBool>int8_t",
+       "UChar32>int32_t",
+       "UChar>UCHAR_TYPE",
+       "UChar>char16_t",
+       "UChar>char16_t",
+       "UChar>uint16_t"
+      ],
+      "joern": [
+       "OldUChar>ANY",
+       "OldUChar>ANY",
+       "OldUChar>unsigned short",
+       "UBool>ANY",
+       "UChar32>ANY",
+       "UChar>ANY",
+       "UChar>ANY",
+       "UChar>ANY",
+       "UChar>ANY"
+      ],
+      "joernOnly": [
+       "OldUChar>ANY",
+       "OldUChar>ANY",
+       "UBool>ANY",
+       "UChar32>ANY",
+       "UChar>ANY",
+       "UChar>ANY",
+       "UChar>ANY",
+       "UChar>ANY"
+      ]
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "OldUChar = uint16_t",
+       "OldUChar = unsigned short",
+       "OldUChar = wchar_t",
+       "UBool = int8_t",
+       "UChar = UCHAR_TYPE",
+       "UChar = char16_t",
+       "UChar = char16_t",
+       "UChar = uint16_t",
+       "UChar32 = int32_t"
+      ],
+      "goernOnly": [
+       "OldUChar = uint16_t",
+       "OldUChar = wchar_t",
+       "UBool = int8_t",
+       "UChar = UCHAR_TYPE",
+       "UChar = char16_t",
+       "UChar = char16_t",
+       "UChar = uint16_t",
+       "UChar32 = int32_t"
+      ],
+      "joern": [
+       "OldUChar = ANY",
+       "OldUChar = ANY",
+       "OldUChar = unsigned short",
+       "UBool = ANY",
+       "UChar = ANY",
+       "UChar = ANY",
+       "UChar = ANY",
+       "UChar = ANY",
+       "UChar32 = ANY"
+      ],
+      "joernOnly": [
+       "OldUChar = ANY",
+       "OldUChar = ANY",
+       "UBool = ANY",
+       "UChar = ANY",
+       "UChar = ANY",
+       "UChar = ANY",
+       "UChar = ANY",
+       "UChar32 = ANY"
+      ]
+     }
+    },
+    "unicode.h": {
+     "ALIAS_OF": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [
+       "ts_decode_utf16_be",
+       "ts_decode_utf16_le",
+       "ts_decode_utf8"
+      ],
+      "joernOnly": [
+       "ts_decode_utf16_be",
+       "ts_decode_utf16_le",
+       "ts_decode_utf8"
+      ]
+     }
+    },
+    "wasm_store.c": {
+     "ALIAS_OF": {
+      "agree": false,
+      "goern": [
+       "StringData>Array(char)"
+      ],
+      "goernOnly": [
+       "StringData>Array(char)"
+      ],
+      "joern": [
+       "LanguageInWasmMemory.external_scanner>external_scanner"
+      ],
+      "joernOnly": [
+       "LanguageInWasmMemory.external_scanner>external_scanner"
+      ]
+     },
+     "INHERITS_FROM": {
+      "agree": true,
+      "goern": [],
+      "goernOnly": [],
+      "joern": [],
+      "joernOnly": []
+     },
+     "typeDecls": {
+      "agree": false,
+      "goern": [
+       "BuiltinFunctionIndices",
+       "FunctionDefinition",
+       "LanguageInWasmMemory",
+       "LanguageWasmInstance",
+       "LanguageWasmModule",
+       "LexerInWasmMemory",
+       "StringData = Array(char)",
+       "TSWasmStore",
+       "WasmDylinkInfo",
+       "WasmLanguageId"
+      ],
+      "goernOnly": [
+       "StringData = Array(char)"
+      ],
+      "joern": [
+       "BuiltinFunctionIndices",
+       "FunctionDefinition",
+       "LanguageInWasmMemory",
+       "LanguageInWasmMemory.external_scanner = external_scanner",
+       "LanguageWasmInstance",
+       "LanguageWasmModule",
+       "LexerInWasmMemory",
+       "TSWasmStore",
+       "WasmDylinkInfo",
+       "WasmLanguageId",
+       "callback__abort",
+       "callback__debug_message",
+       "callback__lexer_advance",
+       "callback__lexer_eof",
+       "callback__lexer_get_column",
+       "callback__lexer_is_at_included_range_start",
+       "callback__lexer_mark_end",
+       "callback__noop",
+       "copy",
+       "copy_string",
+       "copy_strings",
+       "copy_unsized_static_array",
+       "get_builtin_extern",
+       "language_id_clone",
+       "language_id_delete",
+       "language_id_new",
+       "name_eq",
+       "read_u8",
+       "read_uleb128",
+       "ts_language__wasm_module",
+       "ts_language_is_wasm",
+       "ts_language_is_wasm",
+       "ts_wasm_language_release",
+       "ts_wasm_language_release",
+       "ts_wasm_language_retain",
+       "ts_wasm_language_retain",
+       "ts_wasm_store__call",
+       "ts_wasm_store__call_lex_function",
+       "ts_wasm_store__call_module_initializer",
+       "ts_wasm_store__heap_address",
+       "ts_wasm_store__instantiate",
+       "ts_wasm_store__provide_builtin_import",
+       "ts_wasm_store__sentinel_lex_fn",
+       "ts_wasm_store__serialization_buffer_address",
+       "ts_wasm_store_add_language",
+       "ts_wasm_store_call_lex_keyword",
+       "ts_wasm_store_call_lex_keyword",
+       "ts_wasm_store_call_lex_main",
+       "ts_wasm_store_call_lex_main",
+       "ts_wasm_store_call_scanner_create",
+       "ts_wasm_store_call_scanner_create",
+       "ts_wasm_store_call_scanner_deserialize",
+       "ts_wasm_store_call_scanner_deserialize",
+       "ts_wasm_store_call_scanner_destroy",
+       "ts_wasm_store_call_scanner_destroy",
+       "ts_wasm_store_call_scanner_scan",
+       "ts_wasm_store_call_scanner_scan",
+       "ts_wasm_store_call_scanner_serialize",
+       "ts_wasm_store_call_scanner_serialize",
+       "ts_wasm_store_delete",
+       "ts_wasm_store_delete",
+       "ts_wasm_store_has_error",
+       "ts_wasm_store_has_error",
+       "ts_wasm_store_language_count",
+       "ts_wasm_store_load_language",
+       "ts_wasm_store_new",
+       "ts_wasm_store_reset",
+       "ts_wasm_store_reset",
+       "ts_wasm_store_reset_heap",
+       "ts_wasm_store_start",
+       "ts_wasm_store_start",
+       "wasm_dylink_info__parse",
+       "wasm_functype_new_4_0"
+      ],
+      "joernOnly": [
+       "LanguageInWasmMemory.external_scanner = external_scanner",
+       "callback__abort",
+       "callback__debug_message",
+       "callback__lexer_advance",
+       "callback__lexer_eof",
+       "callback__lexer_get_column",
+       "callback__lexer_is_at_included_range_start",
+       "callback__lexer_mark_end",
+       "callback__noop",
+       "copy",
+       "copy_string",
+       "copy_strings",
+       "copy_unsized_static_array",
+       "get_builtin_extern",
+       "language_id_clone",
+       "language_id_delete",
+       "language_id_new",
+       "name_eq",
+       "read_u8",
+       "read_uleb128",
+       "ts_language__wasm_module",
+       "ts_language_is_wasm",
+       "ts_language_is_wasm",
+       "ts_wasm_language_release",
+       "ts_wasm_language_release",
+       "ts_wasm_language_retain",
+       "ts_wasm_language_retain",
+       "ts_wasm_store__call",
+       "ts_wasm_store__call_lex_function",
+       "ts_wasm_store__call_module_initializer",
+       "ts_wasm_store__heap_address",
+       "ts_wasm_store__instantiate",
+       "ts_wasm_store__provide_builtin_import",
+       "ts_wasm_store__sentinel_lex_fn",
+       "ts_wasm_store__serialization_buffer_address",
+       "ts_wasm_store_add_language",
+       "ts_wasm_store_call_lex_keyword",
+       "ts_wasm_store_call_lex_keyword",
+       "ts_wasm_store_call_lex_main",
+       "ts_wasm_store_call_lex_main",
+       "ts_wasm_store_call_scanner_create",
+       "ts_wasm_store_call_scanner_create",
+       "ts_wasm_store_call_scanner_deserialize",
+       "ts_wasm_store_call_scanner_deserialize",
+       "ts_wasm_store_call_scanner_destroy",
+       "ts_wasm_store_call_scanner_destroy",
+       "ts_wasm_store_call_scanner_scan",
+       "ts_wasm_store_call_scanner_scan",
+       "ts_wasm_store_call_scanner_serialize",
+       "ts_wasm_store_call_scanner_serialize",
+       "ts_wasm_store_delete",
+       "ts_wasm_store_delete",
+       "ts_wasm_store_has_error",
+       "ts_wasm_store_has_error",
+       "ts_wasm_store_language_count",
+       "ts_wasm_store_load_language",
+       "ts_wasm_store_new",
+       "ts_wasm_store_reset",
+       "ts_wasm_store_reset",
+       "ts_wasm_store_reset_heap",
+       "ts_wasm_store_start",
+       "ts_wasm_store_start",
+       "wasm_dylink_info__parse",
+       "wasm_functype_new_4_0"
+      ]
+     }
+    }
+   },
+   "counts": {
+    "goern": {
+     "ALIAS_OF": 26,
+     "DOMINATE": 42013,
+     "EVAL_TYPE": 9075,
+     "POST_DOMINATE": 42029
+    },
+    "joern": {
+     "ALIAS_OF": 61,
+     "DOMINATE": 45819,
+     "EVAL_TYPE": 49037,
+     "INHERITS_FROM": 0,
+     "POST_DOMINATE": 45826,
+     "REF": 936
+    }
+   },
+   "evalTypeBySource": {
+    "goern": {
+     "LITERAL": 3904,
+     "LOCAL": 1632,
+     "MEMBER": 520,
+     "METHOD_PARAMETER_IN": 1208,
+     "METHOD_PARAMETER_OUT": 1208,
+     "METHOD_RETURN": 603
+    },
+    "joern": {
+     "BLOCK": 3661,
+     "CALL": 19616,
+     "IDENTIFIER": 12776,
+     "LITERAL": 2981,
+     "LOCAL": 2285,
+     "MEMBER": 660,
+     "METHOD_PARAMETER_IN": 2440,
+     "METHOD_PARAMETER_OUT": 2440,
+     "METHOD_REF": 626,
+     "METHOD_RETURN": 790,
+     "TYPE_REF": 762
+    }
+   },
+   "externals": {
+    "agree": false,
+    "goernOnly": [
+     "Array *",
+     "Array(char)",
+     "LanguageWasmModule *",
+     "Lexer *",
+     "LookaheadIterator *",
+     "Region *",
+     "Subtree *",
+     "SubtreeHeapData *",
+     "TSLookaheadIterator *",
+     "TSStringInput *",
+     "TreeCursor *",
+     "UCHAR_TYPE",
+     "bool (*)(TSLexer *, TSStateId)",
+     "char *",
+     "char16_t",
+     "const Array *",
+     "const Lexer *",
+     "const LookaheadIterator *",
+     "const Subtree *",
+     "const TSLexMode *",
+     "const TSParseAction *",
+     "const TreeCursor *",
+     "const char *",
+     "const size_t *",
+     "const uint8_t *",
+     "const unsigned char *",
+     "const volatile size_t *",
+     "int32_t *",
+     "intptr_t",
+     "long volatile *",
+     "uint16_t *",
+     "uint32_t *",
+     "void *",
+     "volatile size_t *",
+     "volatile uint32_t *",
+     "wasmtime_func_t",
+     "wchar_t"
+    ],
+    "joernOnly": [
+     "ANY",
+     "AnalysisState*",
+     "AnalysisState**",
+     "AnalysisStateEntry*",
+     "AnalysisStateEntry[8]",
+     "AnalysisStateSet*",
+     "AnalysisSubgraph*",
+     "AnalysisSubgraphArray*",
+     "AnalysisSubgraphNode*",
+     "Array*",
+     "CaptureList*",
+     "CaptureListPool*",
+     "CaptureQuantifiers*",
+     "CursorChildIterator*",
+     "DecodeFunction",
+     "EditEntry",
+     "EditEntry*",
+     "ExternalScannerState*",
+     "FILE",
+     "FILE*",
+     "Iterator*",
+     "LanguageWasmInstance*",
+     "Lexer*",
+     "LookaheadIterator*",
+     "MutableSubtree*",
+     "MutableSubtreeArray*",
+     "NodeChildIterator*",
+     "PatternEntry*",
+     "QueryAnalysis*",
+     "QueryPattern*",
+     "QueryState*",
+     "QueryState**",
+     "QueryStep*",
+     "ReduceAction*",
+     "ReduceActionSet*",
+     "Region*",
+     "ReusableNode*",
+     "Slice*",
+     "Stack*",
+     "StackCallback",
+     "StackEntry*",
+     "StackHead*",
+     "StackIterator*",
+     "StackLink*",
+     "StackLink[8]",
+     "StackNode*",
+     "StackNode**",
+     "StackNodeArray*",
+     "StackSlice*",
+     "StackSummary*",
+     "StackSummaryEntry*",
+     "StatePredecessorMap*",
+     "StepOffset*",
+     "Stream*",
+     "StringData*",
+     "Subtree*",
+     "SubtreeArray*",
+     "SubtreeHeapData*",
+     "SubtreePool*",
+     "SummarizeStackSession*",
+     "SymbolTable*",
+     "TSCharacterRange*",
+     "TSFieldId*",
+     "TSFieldId[8]",
+     "TSFieldMapEntry*",
+     "TSFieldMapEntry**",
+     "TSInputEdit*",
+     "TSInputEncoding",
+     "TSLanguage*",
+     "TSLexer*",
+     "TSLexerMode*",
+     "TSLogger",
+     "TSLookaheadIterator",
+     "TSLookaheadIterator*",
+     "TSMapSlice*",
+     "TSNode*",
+     "TSParseAction*",
+     "TSParseActionEntry*",
+     "TSParser*",
+     "TSQuantifier",
+     "TSQuery*",
+     "TSQueryCapture*",
+     "TSQueryCursor*",
+     "TSQueryCursorOptions*",
+     "TSQueryError",
+     "TSQueryError*",
+     "TSQueryMatch*",
+     "TSQueryPredicateStep*",
+     "TSRange",
+     "TSRange*",
+     "TSRange**",
+     "TSRangeArray*",
+     "TSStateId*",
+     "TSStringInput*",
+     "TSSymbol*",
+     "TSSymbol**",
+     "TSSymbolMetadata*",
+     "TSSymbolType",
+     "TSSymbol[8]",
+     "TSTree*",
+     "TSTreeCursor",
+     "TSTreeCursor*",
+     "TSWasmEngine*",
+     "TSWasmError*",
+     "TSWasmStore*",
+     "TableEntry*",
+     "TokenCache*",
+     "TreeCursor*",
+     "TreeCursorEntry*",
+     "WasmDylinkInfo*",
+     "WasmLanguageId*",
+     "bool*",
+     "branch_step_indices",
+     "capture_quantifiers",
+     "char*",
+     "char**",
+     "char*[]",
+     "char[0]",
+     "char[1024]",
+     "char[1]",
+     "char[24]",
+     "characters",
+     "entry",
+     "enum",
+     "external_scanner",
+     "final_step_indices",
+     "finished_parent_symbols",
+     "finished_states",
+     "first_leaf",
+     "heads",
+     "int16_t",
+     "int32_t*",
+     "int32_t[]",
+     "int64_t",
+     "iterators",
+     "list",
+     "negated_fields",
+     "next_nodes",
+     "nodes",
+     "non_rooted_pattern_start_steps",
+     "parent_step_indices",
+     "pattern_map",
+     "patterns",
+     "predicate_capture_ids",
+     "predicate_steps",
+     "reduce",
+     "repeat_symbols_with_rootless_patterns",
+     "shift",
+     "size_t*",
+     "slices",
+     "stack",
+     "start_states",
+     "states",
+     "step_offsets",
+     "steps",
+     "string_buffer",
+     "struct",
+     "ts_current_calloc",
+     "ts_current_malloc",
+     "ts_current_realloc",
+     "uint16_t*",
+     "uint16_t[3]",
+     "uint32_t*",
+     "uint8_t*",
+     "uint8_t**",
+     "union",
+     "unsigned char[]",
+     "unsigned int(*)(void*,char*)",
+     "unsigned int*",
+     "unsigned long",
+     "va_list",
+     "visited_nodes",
+     "void(*)(TSLexer*)",
+     "void(*)(TSLexer*,int)",
+     "void(*)(constTSLexer*,char*)",
+     "void(*)(void*)",
+     "void(*)(void*,char*, unsigned int)",
+     "void*",
+     "void*(*)()",
+     "volatile size_t",
+     "volatile size_t*",
+     "volatile uint32_t",
+     "volatile uint32_t*",
+     "wasm_engine_t*",
+     "wasm_functype_t",
+     "wasm_functype_t*",
+     "wasm_globaltype_t*",
+     "wasm_name_t*",
+     "wasm_trap_t",
+     "wasm_trap_t**",
+     "wasm_valtype_t*",
+     "wasmtime_caller_t*",
+     "wasmtime_extern_t*",
+     "wasmtime_func_unchecked_callback_t",
+     "wasmtime_global_t",
+     "wasmtime_instance_t",
+     "wasmtime_instance_t*",
+     "wasmtime_memory_t",
+     "wasmtime_module_t*",
+     "wasmtime_store_t*",
+     "wasmtime_table_t",
+     "wasmtime_table_t*",
+     "wasmtime_val_raw_t*"
+    ]
+   },
+   "goernError": null,
+   "joernError": null,
+   "language": "c",
+   "typeNodes": {
+    "goern": 308,
+    "joern": 936
+   }
+  }
+ }
+}

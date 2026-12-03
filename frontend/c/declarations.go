@@ -252,9 +252,8 @@ func (creator *creator) typeDeclarations(node *ts.Node, namespace graph.Handle) 
 		return
 	}
 	if specifier := field(node, "type"); specifier != nil {
-		switch specifier.Kind() {
-		case "struct_specifier", "union_specifier", "enum_specifier", "class_specifier":
-			creator.typeSpecifier(specifier, namespace)
+		if isCompositeSpecifier(specifier.Kind()) {
+			creator.declarationSpecifier(node, specifier, namespace)
 		}
 	}
 	if node.Kind() != "declaration" {
@@ -372,6 +371,10 @@ func (creator *creator) member(member *ts.Node, handle graph.Handle) {
 		}
 	case "type_definition":
 		creator.typedef(member, handle)
+	case "alias_declaration":
+		creator.aliasDeclaration(member, handle)
+	case "friend_declaration":
+		creator.friendDeclaration(member, handle)
 	}
 }
 

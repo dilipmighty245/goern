@@ -1,0 +1,305 @@
+{
+ "description": "Type-structure cases for compare_types.py: one file per case, one project per language.",
+ "cases": [
+  {
+   "id": "typedef_plain",
+   "language": "c",
+   "file": "typedef_plain.c",
+   "code": "typedef int mytype;\n"
+  },
+  {
+   "id": "typedef_qualifiers_chain",
+   "language": "c",
+   "file": "typedef_qualifiers_chain.c",
+   "code": "typedef const char * foo;\ntypedef foo * bar;\n"
+  },
+  {
+   "id": "typedef_several_declarators",
+   "language": "c",
+   "file": "typedef_several_declarators.c",
+   "code": "typedef int a, *b, c;\n"
+  },
+  {
+   "id": "typedef_struct_keyword",
+   "language": "c",
+   "file": "typedef_struct_keyword.c",
+   "code": "typedef struct foo foo_t;\n"
+  },
+  {
+   "id": "typedef_union_enum_keyword",
+   "language": "c",
+   "file": "typedef_union_enum_keyword.c",
+   "code": "typedef union u u_t;\ntypedef enum e e_t;\n"
+  },
+  {
+   "id": "typedef_unsigned",
+   "language": "c",
+   "file": "typedef_unsigned.c",
+   "code": "typedef unsigned long ulong_t;\ntypedef unsigned plain_unsigned;\n"
+  },
+  {
+   "id": "typedef_array",
+   "language": "c",
+   "file": "typedef_array.c",
+   "code": "typedef int row[4];\n"
+  },
+  {
+   "id": "typedef_function_pointer",
+   "language": "c",
+   "file": "typedef_function_pointer.c",
+   "code": "typedef int (*callback)(int);\n"
+  },
+  {
+   "id": "typedef_named_struct",
+   "language": "c",
+   "file": "typedef_named_struct.c",
+   "code": "typedef struct foo {\n} abc;\n"
+  },
+  {
+   "id": "typedef_named_enum",
+   "language": "c",
+   "file": "typedef_named_enum.c",
+   "code": "typedef enum color {\n  red,\n  green\n} C;\n"
+  },
+  {
+   "id": "typedef_same_name_struct",
+   "language": "c",
+   "file": "typedef_same_name_struct.c",
+   "code": "typedef struct foo {\n  int x;\n} foo;\n"
+  },
+  {
+   "id": "typedef_same_name_forward",
+   "language": "c",
+   "file": "typedef_same_name_forward.c",
+   "code": "typedef struct foo foo;\nstruct foo {\n  int x;\n};\n"
+  },
+  {
+   "id": "typedef_anonymous_struct",
+   "language": "c",
+   "file": "typedef_anonymous_struct.c",
+   "code": "typedef struct {\n  int m;\n} t;\n"
+  },
+  {
+   "id": "typedef_anonymous_struct_pointer",
+   "language": "c",
+   "file": "typedef_anonymous_struct_pointer.c",
+   "code": "typedef struct {\n  int m;\n} T, *PT;\n"
+  },
+  {
+   "id": "typedef_anonymous_struct_behind_pointer",
+   "language": "c",
+   "file": "typedef_anonymous_struct_behind_pointer.c",
+   "code": "typedef struct {\n  int m;\n} *PT;\n"
+  },
+  {
+   "id": "typedef_anonymous_enum",
+   "language": "c",
+   "file": "typedef_anonymous_enum.c",
+   "code": "typedef enum {\n  X,\n  Y\n} Kind;\n"
+  },
+  {
+   "id": "typedef_pointer_first_named",
+   "language": "c",
+   "file": "typedef_pointer_first_named.c",
+   "code": "typedef struct foo {\n} *foo_p;\n"
+  },
+  {
+   "id": "typedef_of_typedef_declared",
+   "language": "c",
+   "file": "typedef_of_typedef_declared.c",
+   "code": "struct node {\n  int v;\n};\ntypedef struct node node_t;\n"
+  },
+  {
+   "id": "typedef_undeclared_struct",
+   "language": "c",
+   "file": "typedef_undeclared_struct.c",
+   "code": "typedef struct _IO_FILE FILE;\n"
+  },
+  {
+   "id": "typedef_in_function",
+   "language": "c",
+   "file": "typedef_in_function.c",
+   "code": "void f(void) {\n  typedef int local_t;\n  local_t x = 0;\n}\n"
+  },
+  {
+   "id": "forward_declaration",
+   "language": "c",
+   "file": "forward_declaration.c",
+   "code": "struct fwd;\n"
+  },
+  {
+   "id": "struct_plain",
+   "language": "c",
+   "file": "struct_plain.c",
+   "code": "struct node {\n  int v;\n};\nstruct node *head;\n"
+  },
+  {
+   "id": "struct_with_variable",
+   "language": "c",
+   "file": "struct_with_variable.c",
+   "code": "struct point {\n  int x;\n} origin;\n"
+  },
+  {
+   "id": "enum_plain",
+   "language": "c",
+   "file": "enum_plain.c",
+   "code": "enum level {\n  LOW,\n  HIGH\n};\n"
+  },
+  {
+   "id": "typedef_after_attribute",
+   "language": "c",
+   "file": "typedef_after_attribute.c",
+   "code": "__attribute__((deprecated)) typedef int attr_t;\n"
+  },
+  {
+   "id": "cpp_typedef_plain",
+   "language": "cpp",
+   "file": "cpp_typedef_plain.cpp",
+   "code": "typedef int plain_t;\n"
+  },
+  {
+   "id": "cpp_member_typedef",
+   "language": "cpp",
+   "file": "cpp_member_typedef.cpp",
+   "code": "struct S {\n  typedef int plain_t;\n};\n"
+  },
+  {
+   "id": "cpp_namespace_typedef",
+   "language": "cpp",
+   "file": "cpp_namespace_typedef.cpp",
+   "code": "namespace n {\n  typedef long wide_t;\n}\n"
+  },
+  {
+   "id": "cpp_scoped_base",
+   "language": "cpp",
+   "file": "cpp_scoped_base.cpp",
+   "code": "namespace n {\n  struct S {};\n}\ntypedef n::S alias_t;\n"
+  },
+  {
+   "id": "cpp_using_alias",
+   "language": "cpp",
+   "file": "cpp_using_alias.cpp",
+   "code": "struct B {};\nusing A = B;\n"
+  },
+  {
+   "id": "cpp_single_inheritance",
+   "language": "cpp",
+   "file": "cpp_single_inheritance.cpp",
+   "code": "class Bar {};\nclass Foo : Bar {\n  int y;\n};\n"
+  },
+  {
+   "id": "cpp_multiple_inheritance",
+   "language": "cpp",
+   "file": "cpp_multiple_inheritance.cpp",
+   "code": "class A {};\nclass B {};\nclass C : public A, private B {};\n"
+  },
+  {
+   "id": "cpp_namespaced_inheritance",
+   "language": "cpp",
+   "file": "cpp_namespaced_inheritance.cpp",
+   "code": "namespace n {\n  class Base {};\n}\nclass D : public n::Base {};\n"
+  },
+  {
+   "id": "cpp_template_inheritance",
+   "language": "cpp",
+   "file": "cpp_template_inheritance.cpp",
+   "code": "template <typename T> class Box {};\nclass IntBox : public Box<int> {};\n"
+  },
+  {
+   "id": "cpp_friend",
+   "language": "cpp",
+   "file": "cpp_friend.cpp",
+   "code": "class Bar {};\nclass Foo {\n  friend Bar;\n};\n"
+  },
+  {
+   "id": "java_extends",
+   "language": "java",
+   "file": "java_extends.java",
+   "code": "class Base {}\nclass Derived extends Base {}\n"
+  },
+  {
+   "id": "java_implements",
+   "language": "java",
+   "file": "java_implements.java",
+   "code": "interface Shape {}\nclass Circle implements Shape {}\n"
+  },
+  {
+   "id": "java_extends_and_implements",
+   "language": "java",
+   "file": "java_extends_and_implements.java",
+   "code": "class Base {}\ninterface A {}\ninterface B {}\nclass C extends Base implements A, B {}\n"
+  },
+  {
+   "id": "java_library_base",
+   "language": "java",
+   "file": "java_library_base.java",
+   "code": "class MyList extends java.util.ArrayList<String> {}\n"
+  },
+  {
+   "id": "java_interface_extends",
+   "language": "java",
+   "file": "java_interface_extends.java",
+   "code": "interface A {}\ninterface B extends A {}\n"
+  },
+  {
+   "id": "go_alias",
+   "language": "go",
+   "file": "go_alias.go",
+   "code": "package p\n\ntype Target struct{}\ntype Alias = Target\n"
+  },
+  {
+   "id": "go_defined_type",
+   "language": "go",
+   "file": "go_defined_type.go",
+   "code": "package p\n\ntype Celsius float64\n"
+  },
+  {
+   "id": "go_alias_of_builtin",
+   "language": "go",
+   "file": "go_alias_of_builtin.go",
+   "code": "package p\n\ntype Number = int\n"
+  },
+  {
+   "id": "go_struct_embedding",
+   "language": "go",
+   "file": "go_struct_embedding.go",
+   "code": "package p\n\ntype Base struct{}\ntype Derived struct {\n\tBase\n}\n"
+  },
+  {
+   "id": "go_interface_embedding",
+   "language": "go",
+   "file": "go_interface_embedding.go",
+   "code": "package p\n\ntype Reader interface{ Read() }\ntype ReadCloser interface {\n\tReader\n\tClose()\n}\n"
+  },
+  {
+   "id": "js_class_extends",
+   "language": "javascript",
+   "file": "js_class_extends.js",
+   "code": "class Base {}\nclass Derived extends Base {}\n"
+  },
+  {
+   "id": "js_class_plain",
+   "language": "javascript",
+   "file": "js_class_plain.js",
+   "code": "class Plain {\n  run() {}\n}\n"
+  },
+  {
+   "id": "py_single_inheritance",
+   "language": "python",
+   "file": "py_single_inheritance.py",
+   "code": "class Base:\n    pass\n\n\nclass Derived(Base):\n    pass\n"
+  },
+  {
+   "id": "py_multiple_inheritance",
+   "language": "python",
+   "file": "py_multiple_inheritance.py",
+   "code": "class A:\n    pass\n\n\nclass B:\n    pass\n\n\nclass C(A, B):\n    pass\n"
+  },
+  {
+   "id": "py_library_base",
+   "language": "python",
+   "file": "py_library_base.py",
+   "code": "import collections\n\n\nclass Mine(collections.OrderedDict):\n    pass\n"
+  }
+ ]
+}

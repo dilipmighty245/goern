@@ -44,15 +44,43 @@ func TestTypedefNamesAreTypeDecls(tester *testing.T) {
 		{"struct keyword dropped", "typedef struct foo foo_t;", "sample.c", []string{"foo_t=foo"}},
 		{"union and enum keyword dropped", "typedef union u u_t;\ntypedef enum e e_t;", "sample.c", []string{"u_t=u", "e_t=e"}},
 		{"unsigned type", "typedef unsigned   long ulong_t;", "sample.c", []string{"ulong_t=unsigned long"}},
-		{"array has no alias", "typedef int row[4];", "sample.c", []string{"row="}},
-		{"function pointer has no alias", "typedef int (*callback)(int);", "sample.c", []string{"callback="}},
+		{"array", "typedef int row[4];", "sample.c", []string{"row=int[4]"}},
+		{"array without a size", "typedef int row[];", "sample.c", []string{"row=int[]"}},
+		{"two dimensions in source order", "typedef int grid[2][3];", "sample.c", []string{"grid=int[2][3]"}},
+		{"array of pointers has no alias", "typedef int *table[3];", "sample.c", []string{"table="}},
+		{"function pointer adds no type declaration", "typedef int (*callback)(int);", "sample.c", nil},
+		{"function type adds no type declaration", "typedef int handler(int);", "sample.c", nil},
+		{"unsigned alone is unsigned int", "typedef unsigned plain_unsigned;", "sample.c", []string{"plain_unsigned=unsigned int"}},
+		{"long int is long", "typedef long int l;\ntypedef short int s;\ntypedef long long ll;", "sample.c", []string{"l=long", "s=short", "ll=long long"}},
+		{"signed is int except for char", "typedef signed sg;\ntypedef signed char sc;\ntypedef unsigned char uc;", "sample.c",
+			[]string{"sg=int", "sc=signed char", "uc=unsigned char"}},
+		{"long double", "typedef long double ld;", "sample.c", []string{"ld=long double"}},
+		{"volatile is kept, const is not", "typedef volatile int vi;\ntypedef const volatile char cvc;\ntypedef const int ci;", "sample.c",
+			[]string{"vi=volatile int", "cvc=volatile char", "ci=int"}},
 		{"named struct aliases both ways", "typedef struct foo {\n} abc;", "sample.c", []string{"foo=abc", "abc=foo"}},
 		{"named enum aliases both ways", "typedef enum color {\n  red,\n} C;", "sample.c", []string{"color=C", "C=color"}},
 		{"same name struct", "typedef struct foo {\n  int x;\n} foo;", "sample.c", []string{"foo=", "foo=foo"}},
 		{"anonymous struct is one type", "typedef struct {\n  int m;\n} t;", "sample.c", []string{"t="}},
-		{"anonymous struct then pointer", "typedef struct {\n  int m;\n} T, *PT;", "sample.c", []string{"T=", "PT=T*"}},
-		{"anonymous struct behind a pointer is dropped", "typedef struct {\n  int m;\n} *PT;", "sample.c", []string{"PT="}},
-		{"named struct, pointer first", "typedef struct foo {\n} *foo_p;", "sample.c", []string{"foo=", "foo_p=foo*"}},
+		{"anonymous struct adds no typedef type declaration", "typedef struct {\n  int m;\n} T, *PT;", "sample.c", []string{"T="}},
+		{"anonymous struct behind a pointer is named after it", "typedef struct {\n  int m;\n} *PT;", "sample.c", []string{"PT="}},
+		{"named struct, pointer first, is aliased to it", "typedef struct foo {\n} *foo_p;", "sample.c", []string{"foo=foo_p", "foo_p=foo*"}},
+		{"forward declaration", "struct fwd;", "sample.c", []string{"fwd="}},
+		{"forward declaration of a union and an enum", "union u;\nenum e;", "sample.c", []string{"u=", "e="}},
+		{"struct with a variable is aliased to it", "struct point {\n  int x;\n} origin;", "sample.c", []string{"point=origin"}},
+		{"variable of a declared struct type", "struct node {\n  int v;\n};\nstruct node *head;\nstruct node other;", "sample.c", []string{"node="}},
+		{"typedef of the same name as an undeclared struct", "typedef struct foo foo;", "sample.c", []string{"foo=", "foo=foo"}},
+		{"typedef of the same name, declared later", "typedef struct foo foo;\nstruct foo {\n  int x;\n};", "sample.c", []string{"foo=", "foo=foo", "foo="}},
+		{"typedef inside a function", "void f(void) {\n  typedef int local_t;\n  local_t x = 0;\n}", "sample.c", []string{"local_t=int"}},
+		{"cpp forward declaration", "class Fwd;", "sample.cpp", []string{"Fwd="}},
+		{"cpp using alias", "struct B {};\nusing A = B;", "sample.cpp", []string{"B=", "A=B"}},
+		{"cpp using alias of a builtin with pointer", "using P = const unsigned *;", "sample.cpp", []string{"P=unsigned int*"}},
+		{"cpp using alias resolves an earlier alias", "using I = int;\nusing J = I*;", "sample.cpp", []string{"I=int", "J=int*"}},
+		{"cpp using alias of a reference has no alias", "using R = int&;", "sample.cpp", []string{"R="}},
+		{"cpp using alias in a namespace", "namespace n {\n  using Q = long;\n}", "sample.cpp", []string{"Q=long"}},
+		{"cpp using alias in a function", "void f() {\n  using L = char;\n}", "sample.cpp", []string{"L=char"}},
+		{"cpp friend of a plain name", "class Bar {};\nclass Foo {\n  friend Bar;\n};", "sample.cpp", []string{"Bar=", "Foo=", "Bar=Bar"}},
+		{"cpp friend class is not lowered", "class Foo {\n  friend class Baz;\n};", "sample.cpp", []string{"Foo="}},
+		{"cpp using alias as a class member", "class Foo {\n  using In = int;\n};", "sample.cpp", []string{"Foo=", "In=int"}},
 		{"cpp plain", "typedef int plain_t;", "sample.cpp", []string{"plain_t=int"}},
 		{"cpp scoped base", "namespace n { struct S {}; }\ntypedef n::S alias_t;", "sample.cpp", []string{"S=", "alias_t=n.S"}},
 	} {
@@ -137,5 +165,18 @@ func TestStructWithoutTypedefIsUnchanged(tester *testing.T) {
 	store := parseFile(tester, "sample.c", "struct node {\n  int v;\n};\nstruct node *head;\n")
 	if got := typeDeclPairs(store); !reflect.DeepEqual(got, []string{"node="}) {
 		tester.Errorf("type declarations %q", got)
+	}
+}
+
+func TestCppFriendAndUsingFullNames(tester *testing.T) {
+	store := parseCpp(tester, "class Bar {};\nclass Foo {\n  friend Bar;\n  using In = int;\n};\nnamespace n {\n  using Q = long;\n}\n")
+	got := map[string]string{}
+	first, end := store.NodeRange(schema.TypeDecl)
+	for id := first; id < end; id++ {
+		got[store.String(id, schema.FullName)] = store.String(id, schema.AliasTypeFullName)
+	}
+	want := map[string]string{"Bar": "", "Foo": "", "Foo.Bar": "Bar", "Foo.In": "int", "n.Q": "long"}
+	if !reflect.DeepEqual(got, want) {
+		tester.Errorf("type declarations %v, want %v", got, want)
 	}
 }
