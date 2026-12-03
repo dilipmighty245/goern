@@ -1,0 +1,16 @@
+{
+  "_comment": "HAND-WRITTEN fixture for tests, not a download of the OSV record. Ranges follow the public GHSA-jfh8-c2jp-5v3q / CVE-2021-44228 advisory as recalled by the author; verify against a real OSV snapshot before relying on it.",
+  "id": "GHSA-jfh8-c2jp-5v3q",
+  "aliases": ["CVE-2021-44228"],
+  "summary": "Remote code injection in Log4j (hand-written fixture)",
+  "affected": [
+    {
+      "package": {"ecosystem": "Maven", "name": "org.apache.logging.log4j:log4j-core"},
+      "ranges": [
+        {"type": "ECOSYSTEM", "events": [{"introduced": "2.13.0"}, {"fixed": "2.15.0"}]},
+        {"type": "ECOSYSTEM", "events": [{"introduced": "2.4"}, {"fixed": "2.12.2"}]},
+        {"type": "ECOSYSTEM", "events": [{"introduced": "2.0-beta9"}, {"fixed": "2.3.1"}]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "cve": "CVE-2021-44228",
+  "component": {"group": "org.apache.logging.log4j", "artifact": "log4j-core"},
+  "vulnerable_methods": [
+    {"class": "org.apache.logging.log4j.core.lookup.JndiLookup", "method": "lookup"}
+  ],
+  "sources": [
+    {"kind": "METHOD_PARAMETER_IN", "code_regex": "@(RequestParam|RequestBody|PathVariable|RequestHeader|CookieValue|InputArgument)\\b"},
+    {"kind": "CALL", "name": "getParameter"},
+    {"kind": "CALL", "name": "getHeader"},
+    {"kind": "CALL", "name": "getQueryString"},
+    {"kind": "CALL", "name": "getParameterValues"},
+    {"kind": "CALL", "name": "getParameterMap"},
+    {"kind": "CALL", "name": "getCookies"},
+    {"kind": "CALL", "name": "getReader"},
+    {"kind": "CALL", "name": "getInputStream"}
+  ],
+  "sinks": [
+    {"full_name_regex": "org[.]apache[.]logging[.]log4j.*[.](trace|debug|info|warn|error|fatal):.*", "label": "log4j-logger"},
+    {"full_name_regex": "org[.]slf4j[.]Logger[.](trace|debug|info|warn|error):.*", "label": "slf4j-facade",
+     "requires_binding": ["org.apache.logging.log4j:log4j-slf4j-impl", "org.apache.logging.log4j:log4j-slf4j2-impl"]}
+  ],
+  "flow": {"max_states": 1000000, "max_paths": 5000, "scratch_bytes": 2147483648}
+}

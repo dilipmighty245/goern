@@ -1,0 +1,599 @@
+{
+  "goern": "/path/to/goern/bin/goern",
+  "joern_dist": "/private/tmp/goern-joern-v4.0.690/joern-cli",
+  "cases": [
+    {
+      "id": "javascript-control/assignment",
+      "language": "javascript",
+      "code": "function f() {\n    var x = source();\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/constant_is_not_tainted",
+      "language": "javascript",
+      "code": "function f() {\n    var x = 0;\n    source();\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-control/overwritten",
+      "language": "javascript",
+      "code": "function f() {\n    var x = source();\n    x = 0;\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-control/let_and_const",
+      "language": "javascript",
+      "code": "function f() {\n    const x = source();\n    let y = x;\n    sink(y);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/if_branch",
+      "language": "javascript",
+      "code": "function f(c) {\n    var x = 0;\n    if (c) {\n        x = source();\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/both_branches_overwrite",
+      "language": "javascript",
+      "code": "function f(c) {\n    var x = source();\n    if (c) { x = 0; } else { x = 1; }\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-control/else_if_chain",
+      "language": "javascript",
+      "code": "function f(c, d) {\n    var x = 0;\n    if (c) { x = 1; } else if (d) { x = source(); } else { x = 2; }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/if_without_braces",
+      "language": "javascript",
+      "code": "function f(c) {\n    var x = 0;\n    if (c) x = source();\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/while_may_not_run",
+      "language": "javascript",
+      "code": "function f(c) {\n    var x = source();\n    while (c) { x = 0; }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/while_sets_the_value",
+      "language": "javascript",
+      "code": "function f(c) {\n    var x = 0;\n    while (c) { x = source(); }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/for_loop_body",
+      "language": "javascript",
+      "code": "function f(n) {\n    var x = 0;\n    for (var i = 0; i < n; i++) {\n        x = source();\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/for_may_not_run",
+      "language": "javascript",
+      "code": "function f(n) {\n    var x = source();\n    for (var i = 0; i < n; i++) { x = 0; }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/for_initializer_runs_first",
+      "language": "javascript",
+      "code": "function f(n) {\n    var x = source();\n    for (x = 0; n > 0; n--) { }\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-control/for_without_condition",
+      "language": "javascript",
+      "code": "function f() {\n    var x = 0;\n    for (;;) {\n        x = source();\n        break;\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/for_update_runs_after_the_body",
+      "language": "javascript",
+      "code": "function f(n) {\n    var x = 0;\n    for (var i = 0; i < n; x = source()) {\n        sink(x);\n        i++;\n    }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/for_update_does_not_run_before_the_body",
+      "language": "javascript",
+      "code": "function f(n) {\n    var x = 0;\n    for (var i = 0; i < 1; x = source()) {\n        sink(x);\n        break;\n    }\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-control/do_runs_at_least_once",
+      "language": "javascript",
+      "code": "function f(c) {\n    var x = source();\n    do { x = 0; } while (c);\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-control/do_value_in_condition",
+      "language": "javascript",
+      "code": "function f(c) {\n    var x = 0;\n    do { x = source(); } while (c);\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/break_leaves_the_loop",
+      "language": "javascript",
+      "code": "function f(c) {\n    var x = 0;\n    while (c) {\n        x = source();\n        break;\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/code_after_break_is_dead",
+      "language": "javascript",
+      "code": "function f(c) {\n    var x = 0;\n    while (c) {\n        x = source();\n        break;\n        x = 0;\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/continue_goes_on",
+      "language": "javascript",
+      "code": "function f(n) {\n    var x = 0;\n    for (var i = 0; i < n; i++) {\n        if (i > 1) continue;\n        x = source();\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/labeled_break_leaves_both_loops",
+      "language": "javascript",
+      "code": "function f(c) {\n    var x = source();\n    outer: do {\n        for (;;) { break outer; }\n        x = 0;\n    } while (c);\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "javascript-control/unlabeled_break_leaves_one_loop",
+      "language": "javascript",
+      "code": "function f(c) {\n    var x = source();\n    do {\n        for (;;) { break; }\n        x = 0;\n    } while (c);\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-control/labeled_continue_skips_the_rest",
+      "language": "javascript",
+      "code": "function f(n) {\n    var x = 0;\n    outer: for (var i = 0; i < n; i++) {\n        for (;;) { continue outer; }\n        x = source();\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/switch_case",
+      "language": "javascript",
+      "code": "function f(n) {\n    var x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n        break;\n    default:\n        x = 0;\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/switch_all_cases_overwrite",
+      "language": "javascript",
+      "code": "function f(n) {\n    var x = source();\n    switch (n) {\n    case 1:\n        x = 0;\n        break;\n    default:\n        x = 1;\n    }\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-control/switch_without_default_may_skip",
+      "language": "javascript",
+      "code": "function f(n) {\n    var x = source();\n    switch (n) {\n    case 1:\n        x = 0;\n        break;\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/switch_fallthrough",
+      "language": "javascript",
+      "code": "function f(n) {\n    var x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n    case 2:\n        sink(x);\n    }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/switch_break_stops_fallthrough",
+      "language": "javascript",
+      "code": "function f(n) {\n    var x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n        break;\n    case 2:\n        sink(x);\n    }\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-control/early_return_leaves",
+      "language": "javascript",
+      "code": "function f(c) {\n    var x = source();\n    if (c) return 0;\n    sink(x);\n    return 1;\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/increment_reads_and_defines",
+      "language": "javascript",
+      "code": "function f() {\n    var x = source();\n    x++;\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/compound_assignment",
+      "language": "javascript",
+      "code": "function f() {\n    var x = 0;\n    x += source();\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/ternary_takes_the_branches",
+      "language": "javascript",
+      "code": "function f(c) {\n    var x = c ? source() : 0;\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/template_string",
+      "language": "javascript",
+      "code": "function f() {\n    var s = `a${source()}`;\n    sink(s);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/string_concatenation",
+      "language": "javascript",
+      "code": "function f() {\n    var s = \"a\" + source();\n    sink(s);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/array_element",
+      "language": "javascript",
+      "code": "function f() {\n    var a = [];\n    a[0] = source();\n    sink(a[0]);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/array_literal_element",
+      "language": "javascript",
+      "code": "function f() {\n    var a = [source(), 1];\n    sink(a);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/object_property",
+      "language": "javascript",
+      "code": "function f() {\n    var o = {};\n    o.x = source();\n    sink(o.x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/other_object_property",
+      "language": "javascript",
+      "code": "function f() {\n    var o = {};\n    o.x = source();\n    sink(o.y);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-control/object_literal_property",
+      "language": "javascript",
+      "code": "function f() {\n    var o = {x: source(), y: 1};\n    sink(o.x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/destructured_property",
+      "language": "javascript",
+      "code": "function f() {\n    var o = {x: source()};\n    var {x} = o;\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/spread_element",
+      "language": "javascript",
+      "code": "function f() {\n    var a = [source()];\n    var b = [...a];\n    sink(b);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/try_catch",
+      "language": "javascript",
+      "code": "function f() {\n    var x = 0;\n    try { x = source(); throw new Error(); } catch (e) { sink(x); }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "javascript-control/try_normal_path",
+      "language": "javascript",
+      "code": "function f() {\n    var x = 0;\n    try { x = source(); } catch (e) { x = 1; }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/try_finally",
+      "language": "javascript",
+      "code": "function f() {\n    var x = 0;\n    try { x = source(); } finally { sink(x); }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/for_of_value_before_the_loop",
+      "language": "javascript",
+      "code": "function f(items) {\n    var x = source();\n    for (var item of items) { sink(x); }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/for_of_element",
+      "language": "javascript",
+      "code": "function f() {\n    var items = source();\n    for (var item of items) { sink(item); }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-control/for_of_unrelated_collection",
+      "language": "javascript",
+      "code": "function f() {\n    var items = [];\n    source();\n    for (var item of items) { sink(item); }\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-control/for_in_key",
+      "language": "javascript",
+      "code": "function f() {\n    var o = source();\n    for (var key in o) { sink(key); }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/function_return_value",
+      "language": "javascript",
+      "code": "function id(a) {\n    return a;\n}\nfunction f() {\n    sink(id(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/function_return_ignores_the_argument",
+      "language": "javascript",
+      "code": "function id(a) {\n    return 0;\n}\nfunction f() {\n    sink(id(source()));\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-calls/function_declared_after_the_call",
+      "language": "javascript",
+      "code": "function f() {\n    sink(id(source()));\n}\nfunction id(a) {\n    return a;\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/function_expression",
+      "language": "javascript",
+      "code": "var id = function (a) {\n    return a;\n};\nfunction f() {\n    sink(id(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/arrow_function",
+      "language": "javascript",
+      "code": "const id = (a) => {\n    return a;\n};\nfunction f() {\n    sink(id(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/arrow_function_expression_body",
+      "language": "javascript",
+      "code": "const id = (a) => a;\nfunction f() {\n    sink(id(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/argument_reaches_the_sink_in_the_callee",
+      "language": "javascript",
+      "code": "function show(a) {\n    sink(a);\n}\nfunction f() {\n    show(source());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/constant_argument_does_not",
+      "language": "javascript",
+      "code": "function show(a) {\n    sink(a);\n}\nfunction f() {\n    source();\n    show(0);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-calls/second_parameter",
+      "language": "javascript",
+      "code": "function pick(a, b) {\n    return b;\n}\nfunction f() {\n    sink(pick(1, source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/first_parameter_is_not_the_second",
+      "language": "javascript",
+      "code": "function pick(a, b) {\n    return a;\n}\nfunction f() {\n    sink(pick(1, source()));\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-calls/recursion",
+      "language": "javascript",
+      "code": "function rec(a, n) {\n    if (n == 0) return a;\n    return rec(a, n - 1);\n}\nfunction f() {\n    sink(rec(source(), 3));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/nested_calls",
+      "language": "javascript",
+      "code": "function id(a) {\n    return a;\n}\nfunction twice(a) {\n    return id(id(a));\n}\nfunction f() {\n    sink(twice(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/method_call",
+      "language": "javascript",
+      "code": "class Box {\n    get(a) {\n        return a;\n    }\n}\nfunction f(b) {\n    sink(b.get(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/method_ignores_the_argument",
+      "language": "javascript",
+      "code": "class Box {\n    get(a) {\n        return 0;\n    }\n}\nfunction f(b) {\n    sink(b.get(source()));\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-calls/object_literal_method",
+      "language": "javascript",
+      "code": "var util = {\n    id: function (a) {\n        return a;\n    }\n};\nfunction f() {\n    sink(util.id(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/constructor_stores_a_field",
+      "language": "javascript",
+      "code": "class Box {\n    constructor(v) {\n        this.v = v;\n    }\n    get() {\n        return this.v;\n    }\n}\nfunction f() {\n    var b = new Box(source());\n    sink(b.get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/setter_and_getter",
+      "language": "javascript",
+      "code": "class Box {\n    set(v) {\n        this.v = v;\n    }\n    get() {\n        return this.v;\n    }\n}\nfunction f() {\n    var b = new Box();\n    b.set(source());\n    sink(b.get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/function_constructor",
+      "language": "javascript",
+      "code": "function Box(v) {\n    this.v = v;\n}\nfunction f() {\n    var b = new Box(source());\n    sink(b.v);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/closure_reads_a_captured_variable",
+      "language": "javascript",
+      "code": "function f() {\n    var x = source();\n    var show = function () {\n        sink(x);\n    };\n    show();\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/closure_returns_a_captured_variable",
+      "language": "javascript",
+      "code": "function make(x) {\n    return function () {\n        return x;\n    };\n}\nfunction f() {\n    var get = make(source());\n    sink(get());\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-calls/callback_argument",
+      "language": "javascript",
+      "code": "function each(fn, v) {\n    fn(v);\n}\nfunction f() {\n    each(function (a) {\n        sink(a);\n    }, source());\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-calls/module_variable",
+      "language": "javascript",
+      "code": "var shared = 0;\nfunction put() {\n    shared = source();\n}\nfunction get() {\n    sink(shared);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "javascript-calls/parameter_is_a_fresh_variable",
+      "language": "javascript",
+      "code": "function g(x) {\n    x = 0;\n    sink(x);\n}\nfunction f() {\n    g(source());\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "javascript-calls/unresolved_call_passes_its_arguments",
+      "language": "javascript",
+      "code": "function f() {\n    var x = lib.run(source());\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "javascript-calls/require_is_unresolved",
+      "language": "javascript",
+      "code": "function f() {\n    var m = require('m');\n    sink(m.run(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    }
+  ],
+  "javascript_batches": 8
+}

@@ -1,0 +1,981 @@
+{
+  "source": "/path/to/pygoat",
+  "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+  "tracked_worktree_changes": "",
+  "snapshot": "/private/tmp/goern-pygoat-with-http",
+  "tracked_python_files": [
+    {
+      "path": "PyGoatBot.py",
+      "sha256": "18b745cdd584210b716bc367d52e27ef472ede05387817f6e96cc456cb928a57",
+      "lines": 63
+    },
+    {
+      "path": "challenge/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0
+    },
+    {
+      "path": "challenge/admin.py",
+      "sha256": "6a74dfa53887fbdb481d01b034a39a7f6a4eb2edf7a81dc727ab9a937b9fd504",
+      "lines": 42
+    },
+    {
+      "path": "challenge/apps.py",
+      "sha256": "d533689c757cd7710868beead83035d19662393c6d40f6e63299a162f5b9a1da",
+      "lines": 6
+    },
+    {
+      "path": "challenge/context_processors.py",
+      "sha256": "5d8ca328cc6ec1795b70ed2976d91fb5f32e4f928bc5747d61278bc436cbce53",
+      "lines": 54
+    },
+    {
+      "path": "challenge/labs/bopla_lab/app.py",
+      "sha256": "4697602c2bf222465b216930cf27405b95f2210be2e25f61d15957b96a48c773",
+      "lines": 152
+    },
+    {
+      "path": "challenge/labs/business_logic_lab/app.py",
+      "sha256": "7445f878d24313c84b45960cb84cf4b07481c11c27051d7cae39260b23678c7b",
+      "lines": 200
+    },
+    {
+      "path": "challenge/labs/security_headers_lab/app.py",
+      "sha256": "4f66a503cb6e01e3c9c86740b326345548d79028526b36e51ec378c8048cc89a",
+      "lines": 233
+    },
+    {
+      "path": "challenge/management/commands/populate_challenges.py",
+      "sha256": "1db72531143aece820a9fb91ce91b1dbd499bf5bf1f5091429c7c278073a3a93",
+      "lines": 64
+    },
+    {
+      "path": "challenge/management/commands/populate_labs.py",
+      "sha256": "251ff2fc8f62455042d931b6563c2f8fcd966c1837512adf11cb4d7ea34d7d1b",
+      "lines": 183
+    },
+    {
+      "path": "challenge/management/commands/startuplabs.py",
+      "sha256": "f9e27c1f9de7a6c26c74f4251c8d4c6ba684ef6abddcc51c9c15eced2b4c29f1",
+      "lines": 61
+    },
+    {
+      "path": "challenge/migrations/0001_initial.py",
+      "sha256": "35a5057c238830f66535f39067996f3769428837bf37d119b31a75bd3fb72dba",
+      "lines": 59
+    },
+    {
+      "path": "challenge/migrations/0002_challenge_docker_port.py",
+      "sha256": "3a64f38658d458b167da4a543090f2f96361bdb0e671ac1743028a149314b72d",
+      "lines": 19
+    },
+    {
+      "path": "challenge/migrations/0003_alter_challenge_docker_image_alter_challenge_id_and_more.py",
+      "sha256": "a3923bea8ee997db1fbd10880ff8af12925e98784b0f848aca5e57107e3aaa9b",
+      "lines": 28
+    },
+    {
+      "path": "challenge/migrations/0004_lab.py",
+      "sha256": "60b1a05e1aa93452b0bad379b7e472b211ed5aa5bf1ffd1a8ceb42c0c6dcb3dd",
+      "lines": 22
+    },
+    {
+      "path": "challenge/migrations/0006_lab_is_custom.py",
+      "sha256": "2ad5dd32f44a8e4ab7cb2fbfcfb1fa02fa03f3c92f3f870e21194cdc729e967f",
+      "lines": 18
+    },
+    {
+      "path": "challenge/migrations/0007_labcategorymapping.py",
+      "sha256": "483708b1e78c57108c6841177073caf6e6accc063a65d88d743c2c74ac0f865f",
+      "lines": 59
+    },
+    {
+      "path": "challenge/migrations/0008_challenge_difficulty_lab_difficulty.py",
+      "sha256": "5047a9c967433071cbfc64d1a57b58c08dfb7cd78cbaca3bf81e1daa6ad11b65",
+      "lines": 37
+    },
+    {
+      "path": "challenge/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0
+    },
+    {
+      "path": "challenge/models.py",
+      "sha256": "667755ee01a7ed178c42216148fd659381e7865f4b88efa1238425e33603eb12",
+      "lines": 118
+    },
+    {
+      "path": "challenge/tests.py",
+      "sha256": "73a1089ff0f0384ac0ea5685a32a0bb57eb6453e07ca037bf0e67f6fb8fa6f3c",
+      "lines": 250
+    },
+    {
+      "path": "challenge/urls.py",
+      "sha256": "dc8ce45f0476a1d8ec555b720590ffc2bc739bcc0646e8b4400d8ca990782375",
+      "lines": 14
+    },
+    {
+      "path": "challenge/utility.py",
+      "sha256": "413aaff51f14376feca54927155d161b66c1f7af05abccd58da42d346d5d2ed8",
+      "lines": 11
+    },
+    {
+      "path": "challenge/views.py",
+      "sha256": "dd811572c4addac8dceb5e191cf0f33a875916cf773ede087a1a22dbb618112e",
+      "lines": 676
+    },
+    {
+      "path": "dockerized_labs/a9_uckv_lab/app.py",
+      "sha256": "564a3b3fcef2d44ba2c174fd669efd42d03828a670ceb843983340f4ecc8b79e",
+      "lines": 124
+    },
+    {
+      "path": "dockerized_labs/auth_failure_lab/app.py",
+      "sha256": "456b1ba25e8ecab8c38065a52abd28653d18fe8b6d13f638e8351d766fdeb3d7",
+      "lines": 238
+    },
+    {
+      "path": "dockerized_labs/broken_access_lab/main.py",
+      "sha256": "1d407ba3f34b936a1a2efba2869dc2344fbffdb0d9a893fd3de1e7fa54446cab",
+      "lines": 70
+    },
+    {
+      "path": "dockerized_labs/broken_auth_lab/app.py",
+      "sha256": "e5df5b70c84b6c8ee72e48c8ad82672356a1614f9177dd2aca002ee2cf2e6710",
+      "lines": 147
+    },
+    {
+      "path": "dockerized_labs/command_injection_lab/app.py",
+      "sha256": "43af219c885b2948c308d3756b1a70e12b12f93ca13b7e049bb103d577e46dcc",
+      "lines": 60
+    },
+    {
+      "path": "dockerized_labs/crypto_failure_lab/app.py",
+      "sha256": "50aa54e576db335a59677160ea2ae18dd69212cffde2969cf397208a97dd6c17",
+      "lines": 115
+    },
+    {
+      "path": "dockerized_labs/dependency_attack_lab/app.py",
+      "sha256": "a26085cfd867752e9b20a44286fb2adbc180303120aac06d0463d0fcb950fdbf",
+      "lines": 198
+    },
+    {
+      "path": "dockerized_labs/insec_des_lab/main.py",
+      "sha256": "7e7e6707e16935692ee0c1d7535b7741502a624de0d4d3dea945a82a968a8ec7",
+      "lines": 61
+    },
+    {
+      "path": "dockerized_labs/insecure_design_lab/app.py",
+      "sha256": "35ba88db50fe13855964590917c3fccb9942c6b8c283f01780706db2a0857636",
+      "lines": 153
+    },
+    {
+      "path": "dockerized_labs/insufficient_logging_lab/app.py",
+      "sha256": "a633b3d0f3beefec9b3ea30a52f1d2e7bf3e95307c44f959d519aa0cfeab1ac4",
+      "lines": 96
+    },
+    {
+      "path": "dockerized_labs/open_source_library_attack_lab/app.py",
+      "sha256": "16ee7494a3602c9c35dc16675a4d232999bdeddd71447ac8cb07bc5b19454e03",
+      "lines": 259
+    },
+    {
+      "path": "dockerized_labs/package_injection_lab/app.py",
+      "sha256": "f0545c5b7bd0e1b0b61d6544bce63cd30215ae87289c269df178f3ef8309e6f5",
+      "lines": 260
+    },
+    {
+      "path": "dockerized_labs/sde/app.py",
+      "sha256": "99b647514dab46fe86f9d43da5cf4d29e3bc6ea07138da15b55035b0d30ea22e",
+      "lines": 49
+    },
+    {
+      "path": "dockerized_labs/sec_misconfig/app.py",
+      "sha256": "d6f9f8a4d1dfaf8ac6363251efe97abe944d12957b16f353f7efda0e6226187d",
+      "lines": 135
+    },
+    {
+      "path": "dockerized_labs/sensitive_data_exposure/dataexposure/__init__.py",
+      "sha256": "595028648c667137ea5f36f48385e6eab10cfb9bb4a2b0068aecabc11af5e8a9",
+      "lines": 1
+    },
+    {
+      "path": "dockerized_labs/sensitive_data_exposure/dataexposure/forms.py",
+      "sha256": "e9b3179cdfccd5e2a4634facaf09e33b5e9a11abae7b4c2697c751f8b4ddc4f9",
+      "lines": 12
+    },
+    {
+      "path": "dockerized_labs/sensitive_data_exposure/dataexposure/migrations/0001_initial.py",
+      "sha256": "b3d8ba1df70401f1370be4140cbf6b4708f289bc942d0af667d7ff4b6596c840",
+      "lines": 41
+    },
+    {
+      "path": "dockerized_labs/sensitive_data_exposure/dataexposure/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0
+    },
+    {
+      "path": "dockerized_labs/sensitive_data_exposure/dataexposure/models.py",
+      "sha256": "62b7f9f4b073945cdf8cd97c592cf86fd377c401f3e39840ecf465a1bb720001",
+      "lines": 20
+    },
+    {
+      "path": "dockerized_labs/sensitive_data_exposure/dataexposure/urls.py",
+      "sha256": "7124fe5a2287e2381bd5a239187d182abd6f625607454e9c897a9e058deb6621",
+      "lines": 27
+    },
+    {
+      "path": "dockerized_labs/sensitive_data_exposure/dataexposure/views.py",
+      "sha256": "b31e666a6cd3c285bba2c2061ceb54e168e2169e57d166b10e53ae615e850d06",
+      "lines": 165
+    },
+    {
+      "path": "dockerized_labs/sensitive_data_exposure/manage.py",
+      "sha256": "5397cd5c3b1e923952677f3a5dcc9448e4395a055ee1b65c571e85fc287d1a85",
+      "lines": 23
+    },
+    {
+      "path": "dockerized_labs/sensitive_data_exposure/sensitive_data_lab/__init__.py",
+      "sha256": "595028648c667137ea5f36f48385e6eab10cfb9bb4a2b0068aecabc11af5e8a9",
+      "lines": 1
+    },
+    {
+      "path": "dockerized_labs/sensitive_data_exposure/sensitive_data_lab/settings.py",
+      "sha256": "e61c62e29eb0f19697c3289e387c1c2e18ec86fc331c32d58a68c1eeba78269c",
+      "lines": 106
+    },
+    {
+      "path": "dockerized_labs/sensitive_data_exposure/sensitive_data_lab/urls.py",
+      "sha256": "d8e898c48e0d3ebc76f2de1aa050f4054ef155314dc421f4aa7e54568b78a540",
+      "lines": 7
+    },
+    {
+      "path": "dockerized_labs/sensitive_data_exposure/sensitive_data_lab/wsgi.py",
+      "sha256": "5960dd6271f356d796d6eb0a7b6fbbcfd725e37708f6f784ecc7067760de7ef5",
+      "lines": 7
+    },
+    {
+      "path": "dockerized_labs/software_integrity_lab/app.py",
+      "sha256": "d324aa809c7d2936d0f04649b314fb9a5bf4c432e3b3ccc672ac2f0ed98df33f",
+      "lines": 90
+    },
+    {
+      "path": "dockerized_labs/sql_injection_lab/app.py",
+      "sha256": "9a58b6da6a7c8e52ccccf70bde96e84b2ff71eb63a69dfea3be11c40c8e5fd5a",
+      "lines": 78
+    },
+    {
+      "path": "dockerized_labs/ssrf_lab/app.py",
+      "sha256": "862d84dea045ba4ecfe17bf09a99fcfbd148d4457e9da313fb09e7332cafd08b",
+      "lines": 65
+    },
+    {
+      "path": "dockerized_labs/template_injection_lab/app.py",
+      "sha256": "e5c7716ecc11e6a1de9024fb518d572e83ebf294096846ef118fbb4777a07da8",
+      "lines": 123
+    },
+    {
+      "path": "dockerized_labs/xss_lab/app.py",
+      "sha256": "dbcff08fec013d1fde896ac880ec2ab8441e7248cca58cbeed40f6e93f4723b4",
+      "lines": 94
+    },
+    {
+      "path": "dockerized_labs/xxe_lab/app.py",
+      "sha256": "50a43aa0bad0d4604b33722c8465e24822d95dfb2ebfbce067589815b113e002",
+      "lines": 95
+    },
+    {
+      "path": "introduction/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0
+    },
+    {
+      "path": "introduction/admin.py",
+      "sha256": "26ae9f8f5de9959aadeb340487ed195ab05851b40dacbb555a2ab7494df9c57c",
+      "lines": 3
+    },
+    {
+      "path": "introduction/apps.py",
+      "sha256": "7cf2de57e88e5d248dcb2bfb53d8e3a9a3d76fcadaa9daa6773ee80c057fa545",
+      "lines": 5
+    },
+    {
+      "path": "introduction/forms.py",
+      "sha256": "6857bae09fd7169d8a4d3efbd4041a8da5abbec19535258c2e436ded52335950",
+      "lines": 20
+    },
+    {
+      "path": "introduction/migrations/0001_initial.py",
+      "sha256": "b95846301bf017003c822e852b2d6c7d5284a7535e5a82d26c4bb3e6a635e5a6",
+      "lines": 30
+    },
+    {
+      "path": "introduction/migrations/0002_auto_20210414_1510.py",
+      "sha256": "982ffb00318ec274181bc2ea3b114be857ac4920a09f34377821ce4746999da1",
+      "lines": 45
+    },
+    {
+      "path": "introduction/migrations/0003_password_user.py",
+      "sha256": "53f3b17b0b923ca40af2f2b4873e7eadcb3b4643bb755bb75d800a33b16ac543",
+      "lines": 51
+    },
+    {
+      "path": "introduction/migrations/0004_auto_20210415_1722.py",
+      "sha256": "d6e345bdf4ed3d2d8df96f8ff2de766fc92b0df665df93463bd801904d3397a8",
+      "lines": 22
+    },
+    {
+      "path": "introduction/migrations/0005_auto_20210415_1748.py",
+      "sha256": "5f6d77e4a207540799105ea34957dacdfcf0694ccaa8b17803ee8c16f4b78e42",
+      "lines": 17
+    },
+    {
+      "path": "introduction/migrations/0006_comments.py",
+      "sha256": "5b885341225a7d14a55535c91ca859f45eeef8adf3058771dec841232fd0a8ba",
+      "lines": 29
+    },
+    {
+      "path": "introduction/migrations/0007_auto_20210418_0022.py",
+      "sha256": "d5e5e28ea57815c4d11d524fb5b2bd1653b234b1061ad2b3026bf193daa6609f",
+      "lines": 18
+    },
+    {
+      "path": "introduction/migrations/0008_otp.py",
+      "sha256": "8fee8520e7ba1458875a41e8e0b9d8e19ba1f4ed5780e63bf82d8513ee6019ac",
+      "lines": 29
+    },
+    {
+      "path": "introduction/migrations/0009_auto_20210517_2047.py",
+      "sha256": "4b82c36088dfcabd272022f31816eb3fe5a5b0f3c45dce7f4676d2447bd2b947",
+      "lines": 21
+    },
+    {
+      "path": "introduction/migrations/0010_authlogin.py",
+      "sha256": "62debe508d8aa3d699e29b529c4c43ee2adacef5725906aef3b77086e73b48fe",
+      "lines": 22
+    },
+    {
+      "path": "introduction/migrations/0011_tickits.py",
+      "sha256": "16c3827ec08512fb5feff67cd94028878c473f66189f20e4c1e60dc06d0c0c2c",
+      "lines": 36
+    },
+    {
+      "path": "introduction/migrations/0012_alter_tickits_user.py",
+      "sha256": "204ed9e9f8618717a686e2f1c2f145fbb98fa96c7e36f4a996590967c3d517a0",
+      "lines": 23
+    },
+    {
+      "path": "introduction/migrations/0013_alter_comments_id_alter_faang_id_alter_info_id_and_more.py",
+      "sha256": "256274a159cd3f9f45b4f69bb32831ee46d8f49ff0d1575645f9fc191ff353a2",
+      "lines": 43
+    },
+    {
+      "path": "introduction/migrations/0014_sql_lab_table.py",
+      "sha256": "f6bc171af3fe188f28dcd5d5eae0919244564c6268e7ab21a53f8adc142318ea",
+      "lines": 26
+    },
+    {
+      "path": "introduction/migrations/0015_blogs.py",
+      "sha256": "6af7180fdaa74b7058f75c4564026c8f356a1fe5509e453abc6d7abeff049186",
+      "lines": 30
+    },
+    {
+      "path": "introduction/migrations/0016_alter_blogs_blog_id.py",
+      "sha256": "2ffdac4a6e88102dd3364a33d4bf1fb565a7c3ee5fb7629aae22c94fae0a21d2",
+      "lines": 18
+    },
+    {
+      "path": "introduction/migrations/0017_cf_user.py",
+      "sha256": "692a0b570c91b928227f49fa450028836f161e09a233973fc415a5a8d7f63050",
+      "lines": 27
+    },
+    {
+      "path": "introduction/migrations/0018_cf_user_password2.py",
+      "sha256": "29e4bac756d247033c0f5a4585a4a5a15fa990b38dcf2b7a21c5f454deb298c3",
+      "lines": 25
+    },
+    {
+      "path": "introduction/migrations/0019_af_admin.py",
+      "sha256": "4dcbb487e217f3c17fe046a32e3a145d56a44203e5b09f35f1ccff055277cdc3",
+      "lines": 27
+    },
+    {
+      "path": "introduction/migrations/0020_af_session_id_alter_af_admin_lockout_cooldown.py",
+      "sha256": "0a6adbd7a98f0d15f891b8d4067ff590e7e2e456f371dc7bf1674f381ddefbd1",
+      "lines": 26
+    },
+    {
+      "path": "introduction/migrations/0021_csrf_user_tbl.py",
+      "sha256": "ee31dea6ed894d0203f41e955913c82aa1b21b543428ccfcaa1b930eb19271f4",
+      "lines": 23
+    },
+    {
+      "path": "introduction/migrations/0022_remove_owasp2017_lab_models.py",
+      "sha256": "90fd287af98193420d476577f30088b490d4d23773a8173fa51bad0d0f59556b",
+      "lines": 18
+    },
+    {
+      "path": "introduction/migrations/0022_remove_owasp2021_lab_models.py",
+      "sha256": "aa12a167c435a6a34ebaff82c6a4294eba38527d50d001e710dc0888fd9e48e5",
+      "lines": 16
+    },
+    {
+      "path": "introduction/migrations/0023_merge_20260531_1500.py",
+      "sha256": "9cd1acf983e8658888b0aa3226fd97f455ff6be6c82bb83787e598d2d5090acd",
+      "lines": 13
+    },
+    {
+      "path": "introduction/migrations/0024_delete_csrf_user_tbl.py",
+      "sha256": "961cc4d9eb96202498b58df7e552b37d4b83a97dde7f7f027c845ae5734acbee",
+      "lines": 16
+    },
+    {
+      "path": "introduction/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0
+    },
+    {
+      "path": "introduction/models.py",
+      "sha256": "1e939cb10a2022cf2d19f364f9a7bdb4d7ade3b37aa19782967837a4f69735b5",
+      "lines": 3
+    },
+    {
+      "path": "introduction/tests.py",
+      "sha256": "6534e5e2257deb0ba212e3507ab45a1b65ca926052e2cf814ba631db03106fe3",
+      "lines": 83
+    },
+    {
+      "path": "introduction/urls.py",
+      "sha256": "fe4969265958c05e2008556b0035e333ee82776216f1211611c937a171c86760",
+      "lines": 32
+    },
+    {
+      "path": "introduction/views.py",
+      "sha256": "e3910bb95e6ddefa4bde3fb1c15101eaa0320d8a40d893497679188d11ca647e",
+      "lines": 335
+    },
+    {
+      "path": "manage.py",
+      "sha256": "af48bc2dfefbfb5b1102cf5b856fdab918ab88e0ecdc2fcd753d22e32a17e0e2",
+      "lines": 22
+    },
+    {
+      "path": "pygoat/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0
+    },
+    {
+      "path": "pygoat/asgi.py",
+      "sha256": "fae852bf5b5e993f885869eae02bc98fec05bf6441451a7dcf0c2b14a9324013",
+      "lines": 16
+    },
+    {
+      "path": "pygoat/settings.py",
+      "sha256": "306d06b5365fa15e78fe5e1071ce18eae35f374391b797033b3d4e89979e6bbb",
+      "lines": 206
+    },
+    {
+      "path": "pygoat/urls.py",
+      "sha256": "84795fa5d601c67e78ddca571d3bc4b4ad11c2a9282864a2acd2b561da3fde63",
+      "lines": 32
+    },
+    {
+      "path": "pygoat/wsgi.py",
+      "sha256": "913a187b4edf60d26c3ce8a67a12f5f109769b87cb0dfe39590bf606af048e39",
+      "lines": 16
+    },
+    {
+      "path": "scoring/__init__.py",
+      "sha256": "f5422f0dad5f843f83f71994c4ec609fc34be8f55cc54597556c1f28e59d290f",
+      "lines": 1
+    },
+    {
+      "path": "scoring/admin.py",
+      "sha256": "cd18e9db92c4863275273bbeed491839d3d56263d6501802ab26808c8b98184c",
+      "lines": 86
+    },
+    {
+      "path": "scoring/apps.py",
+      "sha256": "225f5695c5aefe709cd1b3adf61637415eaaed8b30c6870b45306b56370d09dc",
+      "lines": 10
+    },
+    {
+      "path": "scoring/context_processors.py",
+      "sha256": "36133926abc50f68c62c3719e6e1ffe5a6a28eed7653a8eb984cd7f5241e8de1",
+      "lines": 34
+    },
+    {
+      "path": "scoring/management/__init__.py",
+      "sha256": "505360db9c168fa5fd18a054bc6d9b49e639048ad656e6f186db95b42e2fc750",
+      "lines": 1
+    },
+    {
+      "path": "scoring/management/commands/__init__.py",
+      "sha256": "ce5b453da09982479374e1f5616ad412aa8117d0e0eada2480015c9aa3f8fe7e",
+      "lines": 1
+    },
+    {
+      "path": "scoring/management/commands/seed_scoring.py",
+      "sha256": "540c4438607e9a3d649492f21e3d7ec1d8f4088c65a5e59e77266d54ab854a38",
+      "lines": 57
+    },
+    {
+      "path": "scoring/migrations/0001_initial.py",
+      "sha256": "6e94516bbc553f83eeeae6f7c6ebce9f3c2906c55c993eff89d00ceba5f50354",
+      "lines": 290
+    },
+    {
+      "path": "scoring/migrations/0002_alter_achievementmilestone_icon.py",
+      "sha256": "2eaa15f1e1a761a920df25c1d5a6ba9408a44c95cdb830b92a58d5db4ce782dc",
+      "lines": 18
+    },
+    {
+      "path": "scoring/migrations/0003_alter_scoringsettings_time_bonus_window_minutes.py",
+      "sha256": "22e5a53efdb3de603c0e11d9b84920fa7958df977981f67eb5812141f27ca3e7",
+      "lines": 23
+    },
+    {
+      "path": "scoring/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0
+    },
+    {
+      "path": "scoring/models.py",
+      "sha256": "8c3e667dba57a360f11658b7ac568f7f01332a744dcbca9730f020efa5ff0200",
+      "lines": 163
+    },
+    {
+      "path": "scoring/scoring_engine.py",
+      "sha256": "263ca7298ac2e00d79725483ce1db58790ef8652de2daea49f7cbf5f1d4fae7f",
+      "lines": 69
+    },
+    {
+      "path": "scoring/services.py",
+      "sha256": "47639625ba1efd99c039df43bbc41f1005249261187fc25b4e9147b3b6bbb085",
+      "lines": 47
+    },
+    {
+      "path": "scoring/signals.py",
+      "sha256": "d2ce32c371b589e8893359ca9484bd8edf116e79e6bcd68df08845bbc4f523b7",
+      "lines": 80
+    },
+    {
+      "path": "scoring/tests.py",
+      "sha256": "d0ee56f1b4be30b0502d316d5293ab0248e13289aab1c2793be3a73ee3b37b83",
+      "lines": 165
+    },
+    {
+      "path": "scoring/urls.py",
+      "sha256": "5cd8ca2fdd2108ebd457fcc2e73bc99f0ee427b51bfee46cb60ff7edea97d942",
+      "lines": 10
+    },
+    {
+      "path": "scoring/views.py",
+      "sha256": "6459c081e5f94fa08d0122a3904b7bc37769f294a537aa626f7b92077517f65a",
+      "lines": 128
+    },
+    {
+      "path": "setup.py",
+      "sha256": "20bd1d15e4714d8f82c08549ccf44e739a14f19cdcfec5a6f3428445029a43d8",
+      "lines": 27
+    },
+    {
+      "path": "uninstaller.py",
+      "sha256": "e8d8fe4a3aee746b55bb4c856d4dc0a8296ac0daad7ffed321648d95a02fc6f6",
+      "lines": 196
+    }
+  ],
+  "application_python_files": 116,
+  "application_lines": 8119,
+  "dependency_source": [
+    {
+      "name": "requests",
+      "version": "2.28.2",
+      "wheel_sha256": "64299f4909223da747622c030b781c0d7811e359c37124b4bd368fb8c6518baa",
+      "requires_dist": [
+        "charset-normalizer (<4,>=2)",
+        "idna (<4,>=2.5)",
+        "urllib3 (<1.27,>=1.21.1)",
+        "certifi (>=2017.4.17)",
+        "PySocks (!=1.5.7,>=1.5.6) ; extra == 'socks'",
+        "chardet (<6,>=3.0.2) ; extra == 'use_chardet_on_py3'"
+      ],
+      "python_files": [
+        {
+          "path": "requests/__init__.py",
+          "sha256": "c57d2b2c6be8963b731bca0317e658b939602ff05080aa31519d5eddca4d1d7f"
+        },
+        {
+          "path": "requests/__version__.py",
+          "sha256": "878f339fea05ba4697ad81e871d69da7f848b335b277f3c6ad2f048a28ba6a87"
+        },
+        {
+          "path": "requests/_internal_utils.py",
+          "sha256": "6923e5178b8386d7cac446b264927b2a4031b68ae67937e9c0a4814b0b66014c"
+        },
+        {
+          "path": "requests/adapters.py",
+          "sha256": "b049c71a5e26273e101c14fc8c6e9b53968f8a752d7681f7048b802334fe5fbe"
+        },
+        {
+          "path": "requests/api.py",
+          "sha256": "772be40dde62b42f73da0d301e5fd87c3d727fa630a4658b3bbffff1edb59e4b"
+        },
+        {
+          "path": "requests/auth.py",
+          "sha256": "87e1cb955c7d8fcaca57985f480c9c3f60293928254f3efb474b73eea09b6c41"
+        },
+        {
+          "path": "requests/certs.py",
+          "sha256": "67d49be35d009efea35054f2b2cd23145854eb1b2df1cb442ea7f2f04bf6de0c"
+        },
+        {
+          "path": "requests/compat.py",
+          "sha256": "cb19ed54e4841c632b9fb14daffdf61046a6d5934074f45d484d77ff2687cd39"
+        },
+        {
+          "path": "requests/cookies.py",
+          "sha256": "903de43447028fe9b16ed7f97c9b12693f3a786a046290f75f4092829ce5ec13"
+        },
+        {
+          "path": "requests/exceptions.py",
+          "sha256": "0e1bde1417255634d1c6145db95a4ef866cc60c203da09a374b7cd12a36923f5"
+        },
+        {
+          "path": "requests/help.py",
+          "sha256": "80f5f977f1fb5ddf3c6830017a386a1a097d075545453b79066898bcbdcfcc84"
+        },
+        {
+          "path": "requests/hooks.py",
+          "sha256": "0a2bb2b221c0dfd57951f702057148c7cdc8ac3a6ec1f37d45c4d482fdbc7ed4"
+        },
+        {
+          "path": "requests/models.py",
+          "sha256": "f8394a8b4a2bf2014033a573bada1b5efbc15bfdb0ac9b8e17935f9dd4c875d0"
+        },
+        {
+          "path": "requests/packages.py",
+          "sha256": "0d782ff852487336484e6bf4bc40408568f85bee4218220dfe4b2f811d7b0efb"
+        },
+        {
+          "path": "requests/sessions.py",
+          "sha256": "294a8971144ba2f35e7d4b3b49c39749454271f49ac93156b5b889ee03929532"
+        },
+        {
+          "path": "requests/status_codes.py",
+          "sha256": "16f1e64f9b87fbfba29ad473e611fd5426eded557e35e8b627dba96de8fa8fc8"
+        },
+        {
+          "path": "requests/structures.py",
+          "sha256": "f886e6855cf4e92fb968f499b94b6167afba0fd5ce8d1b935c739a6d8d38d573"
+        },
+        {
+          "path": "requests/utils.py",
+          "sha256": "e7fc2cf9bb0a23d10797b8f6ef28bee871733c12ae96d3e077b1df3eb513a162"
+        }
+      ]
+    },
+    {
+      "name": "urllib3",
+      "version": "1.26.9",
+      "wheel_sha256": "44ece4d53fb1706f667c9bd1c648f5469a2ec925fcf3a776667042d645472c14",
+      "requires_dist": [
+        "brotlicffi (>=0.8.0) ; ((os_name != \"nt\" or python_version >= \"3\") and platform_python_implementation != \"CPython\") and extra == 'brotli'",
+        "brotli (>=1.0.9) ; ((os_name != \"nt\" or python_version >= \"3\") and platform_python_implementation == \"CPython\") and extra == 'brotli'",
+        "brotlipy (>=0.6.0) ; (os_name == \"nt\" and python_version < \"3\") and extra == 'brotli'",
+        "pyOpenSSL (>=0.14) ; extra == 'secure'",
+        "cryptography (>=1.3.4) ; extra == 'secure'",
+        "idna (>=2.0.0) ; extra == 'secure'",
+        "certifi ; extra == 'secure'",
+        "ipaddress ; (python_version == \"2.7\") and extra == 'secure'",
+        "PySocks (!=1.5.7,<2.0,>=1.5.6) ; extra == 'socks'"
+      ],
+      "python_files": [
+        {
+          "path": "urllib3/__init__.py",
+          "sha256": "8f7cb31c86e65bb092f8829027df8f3d07ff60a3bc10e01ecbfacc5b4511eeeb"
+        },
+        {
+          "path": "urllib3/_collections.py",
+          "sha256": "469d6657206073f52501ca7a3376add6c909057479278dcd6b0453bd6da0fd76"
+        },
+        {
+          "path": "urllib3/_version.py",
+          "sha256": "584ec62d8774215c2093ed60419fbb8f0d346c25188d84c895c58893b34e8443"
+        },
+        {
+          "path": "urllib3/connection.py",
+          "sha256": "98cb82223746d35911a45504370251a032a661eafb0993b9ea97d36c1092edcc"
+        },
+        {
+          "path": "urllib3/connectionpool.py",
+          "sha256": "ab3f880ab5ba8384d95426c343c7d17baf013295e4b24911f6f01563dcd45ad0"
+        },
+        {
+          "path": "urllib3/contrib/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "urllib3/contrib/_appengine_environ.py",
+          "sha256": "6c36f2384856d8228b25c42a00a032ac41cdf9a925b321c52aaeaf17c645b269"
+        },
+        {
+          "path": "urllib3/contrib/_securetransport/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "urllib3/contrib/_securetransport/bindings.py",
+          "sha256": "e1793ae2a2243c1b74f40e6af9120552e0e135cf665e29556a99bb5a7627cd1c"
+        },
+        {
+          "path": "urllib3/contrib/_securetransport/low_level.py",
+          "sha256": "076241076fcd44fd36c4ae8309ad4f6bd22ec6b3f0c730f365b8b14246fb53d3"
+        },
+        {
+          "path": "urllib3/contrib/appengine.py",
+          "sha256": "8f3e75e636580431539e1478cea7de682a3a25d0e0010a986eacc72bdb0391fc"
+        },
+        {
+          "path": "urllib3/contrib/ntlmpool.py",
+          "sha256": "7a3f601af7c06f61add3495a7c5a78e52228473f90c2b438582866ea04260253"
+        },
+        {
+          "path": "urllib3/contrib/pyopenssl.py",
+          "sha256": "6083324e25e22cf57f41f170dcf8d9df5986a8998ce44cf12238522f167b5543"
+        },
+        {
+          "path": "urllib3/contrib/securetransport.py",
+          "sha256": "8b3771e37805a141854a0c5ab1994e08be3615a338bd2b005539a13b4107d6f3"
+        },
+        {
+          "path": "urllib3/contrib/socks.py",
+          "sha256": "6918bd7965e8f5911bf795d4c5e7f8676d421659e78db122028f473ac7a832de"
+        },
+        {
+          "path": "urllib3/exceptions.py",
+          "sha256": "d0c9e7a372874cd7d745f63beb7f0db9f38f9146fa9973a6f8baa3fb8c76c3c0"
+        },
+        {
+          "path": "urllib3/fields.py",
+          "sha256": "92f2c30a0fc9987d652e3514118fc52d2f14858ee106f0cfb951136d8f2676b3"
+        },
+        {
+          "path": "urllib3/filepost.py",
+          "sha256": "e5bfeaaa04475652fbb8bb5d018073061f861e653901f255b7fd8dd174b73de6"
+        },
+        {
+          "path": "urllib3/packages/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "urllib3/packages/backports/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "urllib3/packages/backports/makefile.py",
+          "sha256": "9dbcedde2d1a80f54fd3b8eaaa08e16988cc9ae022fd6e44d04cb0662bd53bc1"
+        },
+        {
+          "path": "urllib3/packages/six.py",
+          "sha256": "d4b556ee58ea462ac595f1318f097ebf507bbd20143539b318cb3ea9acacdb38"
+        },
+        {
+          "path": "urllib3/poolmanager.py",
+          "sha256": "d0a38e2440a878b6158d41efbfed21e0eab7145410db26fe1678e46e3f2024ed"
+        },
+        {
+          "path": "urllib3/request.py",
+          "sha256": "645488a97d02e968b38b179c0a1677fe8932bbb044bf4959bb5553d2cea1e123"
+        },
+        {
+          "path": "urllib3/response.py",
+          "sha256": "f5be4dadbcc70e70b697f402f6eb8d40fbfbe62b35aa02daeccdc0c7866bf73f"
+        },
+        {
+          "path": "urllib3/util/__init__.py",
+          "sha256": "2449929a6aaa2f26b0f0fe75814226661f06c20f62d7349ef83a2a022b67da77"
+        },
+        {
+          "path": "urllib3/util/connection.py",
+          "sha256": "e4bc760753d6dbd2b1067d93d3190dd420604416b780654904aa10a11a201159"
+        },
+        {
+          "path": "urllib3/util/proxy.py",
+          "sha256": "cd4bcf3c226ba7a74e17437818055b39c97aa3ee2e5ca4ab1a24e492be6f512e"
+        },
+        {
+          "path": "urllib3/util/queue.py",
+          "sha256": "9d1817f3f797fbf564bf1a17d3de905a8cfc3ecd101d4004c482c263fecf9dc3"
+        },
+        {
+          "path": "urllib3/util/request.py",
+          "sha256": "7d688069af29c1d2cb22aa132c1c420b67b879df349aecca5377b71d6593cc54"
+        },
+        {
+          "path": "urllib3/util/response.py",
+          "sha256": "189a60dc4822f6a6895d1c01879c2ff8c36e4566a7e4122ee34a117a8c563f6f"
+        },
+        {
+          "path": "urllib3/util/retry.py",
+          "sha256": "8844a0d8fbd588d7570516383292f887492ac0e3a41e4c662e7d649211473d4f"
+        },
+        {
+          "path": "urllib3/util/ssl_.py",
+          "sha256": "734b188920badbbdabeae3e4c50a68e6b60f3fd402d5e47aa08ef4d38818a99a"
+        },
+        {
+          "path": "urllib3/util/ssl_match_hostname.py",
+          "sha256": "22be1c65512398093c8140081d64a2ef0b4e3bcdd4098001636c450f5425fd60"
+        },
+        {
+          "path": "urllib3/util/ssltransport.py",
+          "sha256": "340faee6b313ac3143142f10cd129410a306d39eb584e0f8a814ebdd9e29bfa1"
+        },
+        {
+          "path": "urllib3/util/timeout.py",
+          "sha256": "4126c150d381f7287a0270e7eb54ab2d0d21839a33d08f7eb97106f75009b888"
+        },
+        {
+          "path": "urllib3/util/url.py",
+          "sha256": "6aef6391432756bf50a7ff648381df671f6af6eafac97438bb9335ec89fe50a6"
+        },
+        {
+          "path": "urllib3/util/wait.py",
+          "sha256": "dcc50a452014243076b60728eea454b245b4cd7180598bd1444e10d7feb194bb"
+        }
+      ]
+    }
+  ],
+  "requirements_manifests": [
+    {
+      "path": "challenge/labs/bopla_lab/requirements.txt",
+      "sha256": "8e1124be225725a3432ad0f47928b9c5bf4fd5f0f5ecab38f78a0d5fe97e57c1",
+      "text": "Flask==2.3.3\nWerkzeug==2.3.7"
+    },
+    {
+      "path": "challenge/labs/business_logic_lab/requirements.txt",
+      "sha256": "b53f9317bfbe95ba70d9cd883c0c72b53f979be4f5a98b63c2ecb6404f33d071",
+      "text": "Flask==2.3.3\nWerkzeug==2.3.7\nitsdangerous==2.1.2\nclick==8.1.7\nMarkupSafe==2.1.3\nJinja2==3.1.2"
+    },
+    {
+      "path": "challenge/labs/security_headers_lab/requirements.txt",
+      "sha256": "b53f9317bfbe95ba70d9cd883c0c72b53f979be4f5a98b63c2ecb6404f33d071",
+      "text": "Flask==2.3.3\nWerkzeug==2.3.7\nitsdangerous==2.1.2\nclick==8.1.7\nMarkupSafe==2.1.3\nJinja2==3.1.2"
+    },
+    {
+      "path": "dockerized_labs/a9_uckv_lab/requirements.txt",
+      "sha256": "dfbd392138a02fca9cea5e0c0de193ca3c3ba1268c930d7a404a709fcb9de284",
+      "text": "flask==2.0.1\npyyaml==5.1\npillow==8.0.0\nwerkzeug==2.0.1\njinja2==3.0.1\ngunicorn==20.1.0\n"
+    },
+    {
+      "path": "dockerized_labs/auth_failure_lab/requirements.txt",
+      "sha256": "286521fa561789f07b258e7dcc5d95fbe9acbd67c76f6bab155188636ac96a29",
+      "text": "flask>=2.0.1,<3.0.0\nflask-sqlalchemy==3.1.1\nargon2-cffi==21.3.0\nWerkzeug>=2.0.1,<3.0.0\n"
+    },
+    {
+      "path": "dockerized_labs/broken_access_lab/requirements.txt",
+      "sha256": "e3c60303bf84e09b66de77e6935a17e75fa4702ec4467ada76837a623afba440",
+      "text": "flask==3.0.2\nwerkzeug==3.0.1 "
+    },
+    {
+      "path": "dockerized_labs/broken_auth_lab/requirements.txt",
+      "sha256": "3691e2bd2f4cde9be8f4025de9e7fa703b0f6b2acb967a9a8f7554c774a292ef",
+      "text": "Flask==2.3.3\nWerkzeug==2.3.7\nitsdangerous==2.1.2\nclick==8.1.7\nblinker==1.6.2\nJinja2==3.1.2\nMarkupSafe==2.1.3 "
+    },
+    {
+      "path": "dockerized_labs/command_injection_lab/requirements.txt",
+      "sha256": "da4a377e9d6d34dd9f98229f32ab310274326453691001ae1acdd84309c0a554",
+      "text": "Flask==2.0.1\nWerkzeug==2.0.1\nJinja2==3.0.1\n"
+    },
+    {
+      "path": "dockerized_labs/crypto_failure_lab/requirements.txt",
+      "sha256": "3766c9fab938517ebe8ac688af1ca555e547ed5989fb385422e52327014a0b27",
+      "text": "argon2-cffi==21.3.0\nflask==2.0.1\nwerkzeug==2.0.1\n"
+    },
+    {
+      "path": "dockerized_labs/dependency_attack_lab/requirements.txt",
+      "sha256": "81b6dab90fd00abe907d43264b7ca66c41a0c625ded91e7a84a48b478e8481cb",
+      "text": "Flask==2.3.3\nWerkzeug==2.3.7\nJinja2==3.1.2"
+    },
+    {
+      "path": "dockerized_labs/insec_des_lab/requirements.txt",
+      "sha256": "9192de47c423852e57959ef0d902a4073959967d8d47a38e1844c2297cb8e3c8",
+      "text": "Flask==3.0.0\nWerkzeug==3.0.1"
+    },
+    {
+      "path": "dockerized_labs/insecure_design_lab/requirements.txt",
+      "sha256": "a875c7e1dd6de5a9a3099ea5254697ef44914d6052c2c43f5faaed4c12a1b55f",
+      "text": "Flask==2.2.5\nFlask-SQLAlchemy==3.1.1\nFlask-Login==0.5.0\nWerkzeug==2.2.2\n"
+    },
+    {
+      "path": "dockerized_labs/insufficient_logging_lab/requirements.txt",
+      "sha256": "40fcf559bf4a30f58cb52ce794670974c2e2f4f35294ddf99c76e8babe84c847",
+      "text": "flask==2.3.3\nWerkzeug==2.3.7\nclick==8.1.7\nitsdangerous==2.1.2\nJinja2==3.1.2\nMarkupSafe==2.1.3\n"
+    },
+    {
+      "path": "dockerized_labs/open_source_library_attack_lab/requirements.txt",
+      "sha256": "142040c1bcc5c3d37cc7061b6d01ac45dc2edff674458648a962baf84b8825f8",
+      "text": "Flask==2.0.1\nWerkzeug==2.0.1\nJinja2==3.0.1"
+    },
+    {
+      "path": "dockerized_labs/package_injection_lab/requirements.txt",
+      "sha256": "142040c1bcc5c3d37cc7061b6d01ac45dc2edff674458648a962baf84b8825f8",
+      "text": "Flask==2.0.1\nWerkzeug==2.0.1\nJinja2==3.0.1"
+    },
+    {
+      "path": "dockerized_labs/sde/requirements.txt",
+      "sha256": "7877f3dd68e615727d1d95d585f912a73e3282c97c6cb16a7b215c83b1b3030e",
+      "text": "flask==2.0.3\nWerkzeug==2.0.3"
+    },
+    {
+      "path": "dockerized_labs/sec_misconfig/requirements.txt",
+      "sha256": "83b093b246c0142c6f47fda15069af13991069a101f5519584541e03000b697a",
+      "text": "Flask==2.2.5\nPyJWT==2.8.0\npython-dotenv==0.21.1\n"
+    },
+    {
+      "path": "dockerized_labs/sensitive_data_exposure/requirements.txt",
+      "sha256": "645eeaa08c92d7d209e6919a6fc8c28265f2b5c5014484d79892c26e3d5e9a00",
+      "text": "django==3.2.18\ndjango-crispy-forms==1.14.0\n# added this one for some nice form styling\nrequests==2.28.1\n# we may need this later for api stuff\n# TODO: check if we need more packages??\n"
+    },
+    {
+      "path": "dockerized_labs/software_integrity_lab/requirements.txt",
+      "sha256": "da4a377e9d6d34dd9f98229f32ab310274326453691001ae1acdd84309c0a554",
+      "text": "Flask==2.0.1\nWerkzeug==2.0.1\nJinja2==3.0.1\n"
+    },
+    {
+      "path": "dockerized_labs/sql_injection_lab/requirements.txt",
+      "sha256": "da4a377e9d6d34dd9f98229f32ab310274326453691001ae1acdd84309c0a554",
+      "text": "Flask==2.0.1\nWerkzeug==2.0.1\nJinja2==3.0.1\n"
+    },
+    {
+      "path": "dockerized_labs/ssrf_lab/requirements.txt",
+      "sha256": "dda5f4a75f222f61e891bb3422007ff139b10ff4b52cb4c56c421098df03e22d",
+      "text": "Flask>=2.0.1\nrequests>=2.26.0\n"
+    },
+    {
+      "path": "dockerized_labs/template_injection_lab/requirements.txt",
+      "sha256": "89c9946138e60b4a63e976dc2eda39bd630c1ae1dffd8e14a453e35affe46201",
+      "text": "flask==2.3.3\nJinja2==3.1.2\nWerkzeug==2.3.7\nclick==8.1.7\nitsdangerous==2.1.2\nMarkupSafe==2.1.3\n"
+    },
+    {
+      "path": "dockerized_labs/xss_lab/requirements.txt",
+      "sha256": "956e63f521269ce2abc72f386ee5018aa15e13407469e9bcb90ecba3ce3e9eeb",
+      "text": "Flask==2.3.3\nWerkzeug==2.3.7\nitsdangerous==2.1.2\nclick==8.1.7\nMarkupSafe==2.1.3\nJinja2==3.1.2\n"
+    },
+    {
+      "path": "dockerized_labs/xxe_lab/requirements.txt",
+      "sha256": "823c6f8fe0fe7556607bc9b83557a6c95b02d2277671f156ba8600d404954254",
+      "text": "Flask==2.2.5\nFlask-SQLAlchemy==3.1.1\nWerkzeug==2.2.2\n"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "dcef18d813a7540c08874100196a1b61dd302ddbcf206d93becccaa67aa8686d",
+      "text": "argon2-cffi==21.3.0\nargon2-cffi-bindings==21.2.0\nasgiref==3.6.0\nblack==26.1.0\ncertifi==2022.12.7\ncffi==2.0.0\ncharset-normalizer==3.0.1\ncryptography==39.0.1\ncrispy-bootstrap4==2022.1\ndefusedxml==0.7.1\ndj-database-url==0.5.0\nDjango==4.2\ndjango-allauth==0.52.0\ndjango-crispy-forms==2.3\ngunicorn==23.0.0\nidna==3.4\noauthlib==3.2.2\nPillow==12.1.0\npre_commit==4.5.1\npycparser==2.21\nPyJWT==2.4.0\npython3-openid==3.2.0\npytz==2020.1\nPyYAML==5.1\nrequests==2.28.2\nrequests-oauthlib==1.3.1\nsqlparse==0.3.1\nurllib3==1.26.9\nWerkzeug==2.1.2\nwhitenoise==6.2.0\nzipp==3.8.0\ndocker==7.1.0\n"
+    }
+  ],
+  "excluded": [
+    "untracked files",
+    "virtual environments",
+    "existing scanner configuration/results"
+  ]
+}

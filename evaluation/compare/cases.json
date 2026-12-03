@@ -1,0 +1,2984 @@
+[
+ {
+  "id": "c-control/assignment",
+  "language": "c",
+  "code": "void f(void) {\n    int x = source();\n    sink(x);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "c-control/constant_is_not_tainted",
+  "language": "c",
+  "code": "void f(void) {\n    int x = 0;\n    source();\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "c-control/overwritten",
+  "language": "c",
+  "code": "void f(void) {\n    int x = source();\n    x = 0;\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "c-control/if_branch",
+  "language": "c",
+  "code": "void f(int c) {\n    int x = 0;\n    if (c) {\n        x = source();\n    }\n    sink(x);\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "c-control/both_branches_overwrite",
+  "language": "c",
+  "code": "void f(int c) {\n    int x = source();\n    if (c) { x = 0; } else { x = 1; }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "c-control/else_if_chain",
+  "language": "c",
+  "code": "void f(int c, int d) {\n    int x = 0;\n    if (c) { x = 1; } else if (d) { x = source(); } else { x = 2; }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "c-control/while_may_not_run",
+  "language": "c",
+  "code": "void f(int c) {\n    int x = source();\n    while (c) { x = 0; }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "c-control/while_sets_the_value",
+  "language": "c",
+  "code": "void f(int c) {\n    int x = 0;\n    while (c) { x = source(); }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "c-control/for_loop_body",
+  "language": "c",
+  "code": "void f(int n) {\n    int x = 0;\n    for (int i = 0; i \u003c n; i++) {\n        x = source();\n    }\n    sink(x);\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "c-control/for_may_not_run",
+  "language": "c",
+  "code": "void f(int n) {\n    int x = source();\n    for (int i = 0; i \u003c n; i++) { x = 0; }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "c-control/for_update_reads_the_value",
+  "language": "c",
+  "code": "void f(int n) {\n    int x = 0;\n    for (x = source(); n; n--) { }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "c-control/for_initializer_runs_first",
+  "language": "c",
+  "code": "void f(int n) {\n    int x = source();\n    for (x = 0; n; n--) { }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "c-control/do_runs_at_least_once",
+  "language": "c",
+  "code": "void f(int c) {\n    int x = source();\n    do { x = 0; } while (c);\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "c-control/do_value_in_condition",
+  "language": "c",
+  "code": "void f(int c) {\n    int x = 0;\n    do { x = source(); } while (c);\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "c-control/break_leaves_the_loop",
+  "language": "c",
+  "code": "void f(int c) {\n    int x = 0;\n    while (c) {\n        x = source();\n        break;\n        x = 0;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "c-control/continue_goes_on",
+  "language": "c",
+  "code": "void f(int n) {\n    int x = 0;\n    for (int i = 0; i \u003c n; i++) {\n        if (i) continue;\n        x = source();\n    }\n    sink(x);\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "c-control/switch_case",
+  "language": "c",
+  "code": "void f(int n) {\n    int x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n        break;\n    default:\n        x = 0;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 10,
+  "want": true
+ },
+ {
+  "id": "c-control/switch_all_cases_overwrite",
+  "language": "c",
+  "code": "void f(int n) {\n    int x = source();\n    switch (n) {\n    case 1:\n        x = 0;\n        break;\n    default:\n        x = 1;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 10,
+  "want": false
+ },
+ {
+  "id": "c-control/switch_without_default_may_skip",
+  "language": "c",
+  "code": "void f(int n) {\n    int x = source();\n    switch (n) {\n    case 1:\n        x = 0;\n        break;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "c-control/switch_fallthrough",
+  "language": "c",
+  "code": "void f(int n) {\n    int x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n    case 2:\n        sink(x);\n    }\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "c-control/switch_break_stops_fallthrough",
+  "language": "c",
+  "code": "void f(int n) {\n    int x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n        break;\n    case 2:\n        sink(x);\n    }\n}\n",
+  "sinkLine": 8,
+  "want": false
+ },
+ {
+  "id": "c-control/goto_skips_the_overwrite",
+  "language": "c",
+  "code": "void f(void) {\n    int x = source();\n    goto done;\n    x = 0;\ndone:\n    sink(x);\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "c-control/goto_after_overwrite",
+  "language": "c",
+  "code": "void f(void) {\n    int x = source();\n    x = 0;\n    goto done;\ndone:\n    sink(x);\n}\n",
+  "sinkLine": 6,
+  "want": false
+ },
+ {
+  "id": "c-control/early_return_leaves",
+  "language": "c",
+  "code": "int f(int c) {\n    int x = source();\n    if (c) return 0;\n    sink(x);\n    return 1;\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "c-control/increment_reads_and_defines",
+  "language": "c",
+  "code": "void f(void) {\n    int x = source();\n    x++;\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "c-control/compound_assignment",
+  "language": "c",
+  "code": "void f(void) {\n    int x = 0;\n    x += source();\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "c-control/shadowed_variable",
+  "language": "c",
+  "code": "void f(void) {\n    int x = source();\n    {\n        int x = 0;\n        sink(x);\n    }\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "c-control/outer_variable_after_the_block",
+  "language": "c",
+  "code": "void f(void) {\n    int x = source();\n    {\n        int x = 0;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "c-control/ternary_takes_the_branches",
+  "language": "c",
+  "code": "void f(int c) {\n    int x = c ? source() : 0;\n    sink(x);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "c-control/cast_keeps_the_value",
+  "language": "c",
+  "code": "void f(void) {\n    long x = (long)source();\n    sink(x);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "c-calls/return_value",
+  "language": "c",
+  "code": "int id(int a) {\n    return a;\n}\nvoid f(void) {\n    sink(id(source()));\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "c-calls/return_value_ignored",
+  "language": "c",
+  "code": "int id(int a) {\n    return 0;\n}\nvoid f(void) {\n    sink(id(source()));\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "c-calls/buffer_filled_by_the_callee",
+  "language": "c",
+  "code": "void fill(char *b) {\n    b[0] = source();\n}\nvoid f(void) {\n    char buf[8];\n    fill(buf);\n    sink(buf);\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "c-calls/callee_leaves_the_buffer",
+  "language": "c",
+  "code": "void fill(char *b) {\n}\nvoid f(void) {\n    char buf[8];\n    source();\n    fill(buf);\n    sink(buf);\n}\n",
+  "sinkLine": 7,
+  "want": false
+ },
+ {
+  "id": "c-calls/address_of_variable",
+  "language": "c",
+  "code": "void set(int *p) {\n    *p = source();\n}\nvoid f(void) {\n    int x = 0;\n    set(\u0026x);\n    sink(x);\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "c-calls/address_of_with_constant",
+  "language": "c",
+  "code": "void set(int *p) {\n    *p = 0;\n}\nvoid f(void) {\n    int x = 0;\n    source();\n    set(\u0026x);\n    sink(x);\n}\n",
+  "sinkLine": 8,
+  "want": false
+ },
+ {
+  "id": "c-calls/struct_field",
+  "language": "c",
+  "code": "struct s { int a; int b; };\nvoid f(struct s *p) {\n    p-\u003ea = source();\n    sink(p-\u003ea);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "c-calls/other_struct_field",
+  "language": "c",
+  "code": "struct s { int a; int b; };\nvoid f(struct s *p) {\n    p-\u003ea = source();\n    sink(p-\u003eb);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "c-calls/struct_value_field",
+  "language": "c",
+  "code": "struct s { int a; int b; };\nvoid f(void) {\n    struct s v;\n    v.a = source();\n    sink(v.a);\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "c-calls/whole_struct_sees_its_fields",
+  "language": "c",
+  "code": "struct s { int a; };\nvoid f(void) {\n    struct s v;\n    v.a = source();\n    sink(v);\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "c-calls/array_element",
+  "language": "c",
+  "code": "void f(void) {\n    int a[4];\n    a[0] = source();\n    sink(a[0]);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "c-calls/other_array_element",
+  "language": "c",
+  "code": "void f(void) {\n    int a[4];\n    a[0] = source();\n    sink(a[1]);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "c-calls/dereference",
+  "language": "c",
+  "code": "void f(int *p) {\n    *p = source();\n    sink(*p);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "c-calls/struct_passed_to_callee",
+  "language": "c",
+  "code": "struct s { int a; };\nvoid put(struct s *p) {\n    p-\u003ea = source();\n}\nvoid f(void) {\n    struct s v;\n    put(\u0026v);\n    sink(v.a);\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "c-calls/unresolved_call_is_assumed_to_store",
+  "language": "c",
+  "code": "void f(char *src) {\n    char buf[8];\n    char *p = source();\n    strcpy(buf, p);\n    sink(buf);\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "c-calls/unresolved_call_result",
+  "language": "c",
+  "code": "void f(void) {\n    sink(strlen(source()));\n}\n",
+  "sinkLine": 2,
+  "want": true
+ },
+ {
+  "id": "c-calls/library_atoi",
+  "language": "c",
+  "code": "void f(char *s) {\n    char *t = source();\n    int n = atoi(t);\n    sink(n);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "c-calls/library_strlen",
+  "language": "c",
+  "code": "void f(void) {\n    char *t = source();\n    int n = strlen(t);\n    sink(n);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "c-calls/library_strncpy_source_stays",
+  "language": "c",
+  "code": "void f(void) {\n    char buf[8];\n    char *t = source();\n    strncpy(buf, t, 8);\n    sink(buf);\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "c-calls/library_free_keeps_the_pointer",
+  "language": "c",
+  "code": "void f(void) {\n    char *t = source();\n    free(t);\n    sink(t);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "c-calls/library_memcpy_is_assumed",
+  "language": "c",
+  "code": "void f(void) {\n    char buf[8];\n    char *t = source();\n    memcpy(buf, t, 8);\n    sink(buf);\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "joern-own-tests/joern-tests/DataFlowTest28/find_source_in_caller",
+  "language": "c",
+  "code": "int bar() {\n int x = source();\n foo(x);\n}\n\nvoid foo(int y) {\n  sink(y);\n}",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "joern-own-tests/joern-tests/DataFlowTest29/find_source_in_callee",
+  "language": "c",
+  "code": "int bar() {\n  return source();\n}\n\nvoid foo(int y) {\n  int y = bar();\n  sink(y);\n}",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "joern-own-tests/joern-tests/field_sensitivity_on_simplified_struct_members/flow_through_buf_only_not_len",
+  "language": "c",
+  "code": "struct Data { char *buf; int len; };\nchar *source();\nvoid sink(char *str);\n\nint main() {\n  struct Data d;\n  d.buf = source();\n  d.len = 10;\n  sink(d.buf);\n  return 0;\n}",
+  "sinkLine": 9,
+  "want": true
+ },
+ {
+  "id": "joern-own-tests/joern-tests/reassignment_drops_stale_pointer_alias/not_report_flow_after_pointer_reassignment",
+  "language": "c",
+  "code": "struct S1 { int f; };\nstruct S2 { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S1 s1;\n  struct S2 s2;\n  struct S1 *p;\n  p = \u0026s1;\n  p = \u0026s2;\n  p-\u003ef = source();\n  sink(s1.f);\n}",
+  "sinkLine": 13,
+  "want": false
+ },
+ {
+  "id": "joern-own-tests/joern-tests/repeated_address_of_the_same_struct_keeps_the_alias/flow_when_every_assignment_takes_the_address_of_the_same_variable",
+  "language": "c",
+  "code": "struct S { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S s;\n  struct S *p;\n  p = \u0026s;\n  p-\u003ef = source();\n  p = \u0026s;\n  sink(s.f);\n}",
+  "sinkLine": 11,
+  "want": true
+ },
+ {
+  "id": "joern-own-tests/joern-tests/shadowed_pointer_alias_stays_on_the_inner_variable/flow_from_the_inner_pointer_write_to_the_struct_field",
+  "language": "c",
+  "code": "struct S { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S s;\n  struct S *p;\n  {\n    struct S *p = \u0026s;\n    p-\u003ef = source();\n  }\n  sink(s.f);\n}",
+  "sinkLine": 12,
+  "want": true
+ },
+ {
+  "id": "joern-own-tests/joern-tests/outer_pointer_does_not_inherit_an_inner_alias/not_flow_from_the_outer_pointer_write_into_the_inner_alias_target",
+  "language": "c",
+  "code": "struct S { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S s;\n  struct S *p;\n  {\n    struct S *p = \u0026s;\n  }\n  p-\u003ef = source();\n  sink(s.f);\n}",
+  "sinkLine": 12,
+  "want": false
+ },
+ {
+  "id": "joern-own-tests/joern-tests/outer_pointer_read_does_not_use_an_inner_alias/not_flow_from_the_struct_write_into_the_outer_pointer_read",
+  "language": "c",
+  "code": "struct S { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S s;\n  struct S *p;\n  {\n    struct S *p = \u0026s;\n  }\n  s.f = source();\n  sink(p-\u003ef);\n}",
+  "sinkLine": 12,
+  "want": false
+ },
+ {
+  "id": "joern-own-tests/joern-tests/inner_pointer_write_does_not_reach_an_outer_pointer_read/not_flow_across_shadowed_pointer_names",
+  "language": "c",
+  "code": "struct S { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S s;\n  struct S *p;\n  {\n    struct S *p = \u0026s;\n    p-\u003ef = source();\n  }\n  sink(p-\u003ef);\n}",
+  "sinkLine": 12,
+  "want": false
+ },
+ {
+  "id": "cpp/local",
+  "language": "cpp",
+  "code": "void f() {\n  int x = source();\n  sink(x);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "cpp/method_call_argument",
+  "language": "cpp",
+  "code": "struct A { int id(int a) { return a; } };\nvoid f() {\n  A a;\n  int x = source();\n  sink(a.id(x));\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "cpp/free_function_return",
+  "language": "cpp",
+  "code": "int id(int a) { return a; }\nvoid f() {\n  int x = source();\n  sink(id(x));\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "cpp/overload_by_arity",
+  "language": "cpp",
+  "code": "int pick(int a) { return a; }\nint pick(int a, int b) { return 0; }\nvoid f() {\n  int x = source();\n  sink(pick(1, x));\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "cpp/overload_by_arity_flows",
+  "language": "cpp",
+  "code": "int pick(int a) { return 0; }\nint pick(int a, int b) { return b; }\nvoid f() {\n  int x = source();\n  sink(pick(1, x));\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "cpp/default_argument",
+  "language": "cpp",
+  "code": "int pick(int a, int b = 0) { return a; }\nvoid f() {\n  int x = source();\n  sink(pick(x));\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "cpp/field_through_methods",
+  "language": "cpp",
+  "code": "class Box {\npublic:\n  int v;\n  void set(int x) { v = x; }\n  int get() { return v; }\n};\nvoid f() {\n  Box b;\n  b.set(source());\n  sink(b.get());\n}\n",
+  "sinkLine": 10,
+  "want": true
+ },
+ {
+  "id": "cpp/field_constant",
+  "language": "cpp",
+  "code": "class Box {\npublic:\n  int v;\n  void set(int x) { v = x; }\n  int get() { return v; }\n};\nvoid f() {\n  Box b;\n  source();\n  b.set(0);\n  sink(b.get());\n}\n",
+  "sinkLine": 11,
+  "want": false
+ },
+ {
+  "id": "cpp/constructor_initializer",
+  "language": "cpp",
+  "code": "class P {\n  int v;\npublic:\n  P(int x) : v(x) {}\n  int get() { return v; }\n};\nvoid f() {\n  P p(source());\n  sink(p.get());\n}\n",
+  "sinkLine": 9,
+  "want": true
+ },
+ {
+  "id": "cpp/new_expression",
+  "language": "cpp",
+  "code": "class Box {\npublic:\n  int v;\n  void set(int x) { v = x; }\n  int get() { return v; }\n};\nvoid f() {\n  Box* b = new Box();\n  b-\u003eset(source());\n  sink(b-\u003eget());\n}\n",
+  "sinkLine": 10,
+  "want": true
+ },
+ {
+  "id": "cpp/lambda_capture",
+  "language": "cpp",
+  "code": "void f() {\n  int x = source();\n  auto g = [\u0026]() { sink(x); };\n  g();\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "cpp/lambda_parameter",
+  "language": "cpp",
+  "code": "void f() {\n  auto g = [](int a) { sink(a); };\n  g(source());\n}\n",
+  "sinkLine": 2,
+  "want": true
+ },
+ {
+  "id": "cpp/range_for",
+  "language": "cpp",
+  "code": "void f(int* items) {\n  int x = source();\n  for (auto item : items) { sink(x); }\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "cpp/try_catch",
+  "language": "cpp",
+  "code": "void f() {\n  int x = 0;\n  try { x = source(); throw 1; } catch (int e) { sink(x); }\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "cpp/if_initializer",
+  "language": "cpp",
+  "code": "void f() {\n  if (int v = source(); v \u003e 0) { sink(v); }\n}\n",
+  "sinkLine": 2,
+  "want": true
+ },
+ {
+  "id": "cpp/if_declaration",
+  "language": "cpp",
+  "code": "void f() {\n  if (int v = source()) { sink(v); }\n}\n",
+  "sinkLine": 2,
+  "want": true
+ },
+ {
+  "id": "cpp/structured_binding",
+  "language": "cpp",
+  "code": "void f() {\n  auto [a, b] = source();\n  sink(a);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "cpp/cast",
+  "language": "cpp",
+  "code": "void f() {\n  int x = static_cast\u003cint\u003e(source());\n  sink(x);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "cpp/qualified_call",
+  "language": "cpp",
+  "code": "namespace n { int id(int a) { return a; } }\nvoid f() {\n  sink(n::id(source()));\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "cpp/static_member",
+  "language": "cpp",
+  "code": "struct S { static int id(int a) { return a; } };\nvoid f() {\n  sink(S::id(source()));\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "cpp/this_member",
+  "language": "cpp",
+  "code": "struct T {\n  int v;\n  void run() { this-\u003ev = source(); sink(this-\u003ev); }\n};\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "cpp/virtual_dispatch",
+  "language": "cpp",
+  "code": "struct B { virtual int get() { return 0; } };\nstruct D : B { int get() { return source(); } };\nvoid f(B* b) {\n  sink(b-\u003eget());\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "python-comprehensions/list_element",
+  "language": "python",
+  "code": "def f():\n    items = [source()]\n    out = [x for x in items]\n    sink(out)\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "python-comprehensions/list_element_transformed",
+  "language": "python",
+  "code": "def f():\n    items = [source()]\n    out = [g(x) for x in items]\n    sink(out)\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "python-comprehensions/element_is_a_constant",
+  "language": "python",
+  "code": "def f():\n    items = [source()]\n    out = [0 for x in items]\n    sink(out)\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "python-comprehensions/guard_does_not_block",
+  "language": "python",
+  "code": "def f():\n    items = [source()]\n    out = [x for x in items if x]\n    sink(out)\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "python-comprehensions/nested_generators",
+  "language": "python",
+  "code": "def f():\n    rows = [[source()]]\n    out = [x for r in rows for x in r]\n    sink(out)\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "python-comprehensions/set",
+  "language": "python",
+  "code": "def f():\n    items = [source()]\n    out = {x for x in items}\n    sink(out)\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "python-comprehensions/dictionary_value",
+  "language": "python",
+  "code": "def f():\n    items = [source()]\n    out = {k: v for k, v in items}\n    sink(out)\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "python-comprehensions/dictionary_from_pairs_of_constants",
+  "language": "python",
+  "code": "def f():\n    items = [source()]\n    out = {1: 2 for x in items}\n    sink(out)\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "python-comprehensions/generator_in_a_call",
+  "language": "python",
+  "code": "def f():\n    items = [source()]\n    sink(list(x for x in items))\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "python-comprehensions/the_comprehension_variable_does_not_leak",
+  "language": "python",
+  "code": "def f():\n    x = source()\n    out = [x for x in [1, 2]]\n    sink(x)\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "python-comprehensions/the_comprehension_variable_is_not_the_outer_one",
+  "language": "python",
+  "code": "def f():\n    x = source()\n    out = [x for x in [1, 2]]\n    sink(out)\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "python-comprehensions/the_iterable_sees_the_outer_variable",
+  "language": "python",
+  "code": "def f():\n    x = [source()]\n    out = [x for x in x]\n    sink(out)\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "python-comprehensions/outer_variable_in_the_element",
+  "language": "python",
+  "code": "def f():\n    y = source()\n    out = [y for x in [1]]\n    sink(out)\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "python-comprehensions/except_alias_is_a_local",
+  "language": "python",
+  "code": "def f():\n    try:\n        source()\n    except ValueError as e:\n        sink(e)\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "python-output-arguments/stored_by_the_callee",
+  "language": "python",
+  "code": "def fill(buffer):\n    buffer.append(source())\ndef run():\n    data = []\n    fill(data)\n    sink(data)\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "python-output-arguments/nested_output_arguments_are_not_expanded_as_in_joern",
+  "language": "python",
+  "code": "def fill(buffer):\n    buffer.append(source())\ndef outer(box):\n    fill(box)\ndef run():\n    data = []\n    outer(data)\n    sink(data)\n",
+  "sinkLine": 8,
+  "want": false
+ },
+ {
+  "id": "python-output-arguments/callee_that_stores_a_constant",
+  "language": "python",
+  "code": "def fill(buffer):\n    buffer.append('constant')\ndef run():\n    data = []\n    source()\n    fill(data)\n    sink(data)\n",
+  "sinkLine": 7,
+  "want": false
+ },
+ {
+  "id": "python-output-arguments/callee_that_reassigns_the_parameter",
+  "language": "python",
+  "code": "def fill(buffer):\n    buffer.append(source())\n    buffer = []\ndef run():\n    data = []\n    fill(data)\n    sink(data)\n",
+  "sinkLine": 7,
+  "want": false
+ },
+ {
+  "id": "python-output-arguments/callee_that_leaves_it_alone",
+  "language": "python",
+  "code": "def keep(buffer):\n    pass\ndef run():\n    data = source()\n    keep(data)\n    sink(data)\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "python-output-arguments/only_the_call_that_stored_it",
+  "language": "python",
+  "code": "def put(target, value):\n    target.append(value)\ndef run():\n    first = []\n    second = []\n    put(first, source())\n    put(second, 'constant')\n    sink(second)\n",
+  "sinkLine": 8,
+  "want": false
+ },
+ {
+  "id": "python-output-arguments/the_call_that_stored_it",
+  "language": "python",
+  "code": "def put(target, value):\n    target.append(value)\ndef run():\n    first = []\n    second = []\n    put(first, source())\n    put(second, 'constant')\n    sink(first)\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "python-output-arguments/stored_into_a_field_of_the_parameter",
+  "language": "python",
+  "code": "class Box:\n    pass\ndef fill(box):\n    box.item = source()\ndef run():\n    box = Box()\n    fill(box)\n    sink(box)\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "python-output-arguments/stored_into_a_subscript_of_the_parameter",
+  "language": "python",
+  "code": "def fill(table):\n    table['key'] = source()\ndef run():\n    table = {}\n    fill(table)\n    sink(table)\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "python-output-arguments/constant_stored_into_a_field",
+  "language": "python",
+  "code": "class Box:\n    pass\ndef fill(box):\n    box.item = 'constant'\ndef run():\n    source()\n    box = Box()\n    fill(box)\n    sink(box)\n",
+  "sinkLine": 9,
+  "want": false
+ },
+ {
+  "id": "python-output-arguments/returned_parameter_still_flows",
+  "language": "python",
+  "code": "def keep(buffer):\n    return buffer\ndef run():\n    data = source()\n    sink(keep(data))\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/assignment",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := source()\n    sink(x)\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "go/constant_is_not_tainted",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := 0\n    source()\n    sink(x)\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "go/overwritten",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := source()\n    x = 0\n    sink(x)\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "go/var_declaration",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    var x = source()\n    sink(x)\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "go/if_branch",
+  "language": "go",
+  "code": "package main\nfunc f(c bool) {\n    x := 0\n    if c {\n        x = source()\n    }\n    sink(x)\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "go/both_branches_overwrite",
+  "language": "go",
+  "code": "package main\nfunc f(c bool) {\n    x := source()\n    if c {\n        x = 0\n    } else {\n        x = 1\n    }\n    sink(x)\n}\n",
+  "sinkLine": 9,
+  "want": false
+ },
+ {
+  "id": "go/else_branch",
+  "language": "go",
+  "code": "package main\nfunc f(c bool) {\n    x := 0\n    if c {\n        x = 1\n    } else {\n        x = source()\n    }\n    sink(x)\n}\n",
+  "sinkLine": 9,
+  "want": true
+ },
+ {
+  "id": "go/else_if_chain",
+  "language": "go",
+  "code": "package main\nfunc f(c, d bool) {\n    x := 0\n    if c {\n        x = 1\n    } else if d {\n        x = source()\n    } else {\n        x = 2\n    }\n    sink(x)\n}\n",
+  "sinkLine": 11,
+  "want": true
+ },
+ {
+  "id": "go/if_initializer",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    if x := source(); x \u003e 0 {\n        sink(x)\n    }\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "go/if_initializer_scope",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := 0\n    if x := source(); x \u003e 0 {\n    }\n    sink(x)\n}\n",
+  "sinkLine": 6,
+  "want": false
+ },
+ {
+  "id": "go/for_loop_body",
+  "language": "go",
+  "code": "package main\nfunc f(n int) {\n    x := 0\n    for i := 0; i \u003c n; i++ {\n        x = source()\n    }\n    sink(x)\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "go/for_may_not_run",
+  "language": "go",
+  "code": "package main\nfunc f(n int) {\n    x := source()\n    for i := 0; i \u003c n; i++ {\n        x = 0\n    }\n    sink(x)\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "go/for_update_reads_the_value",
+  "language": "go",
+  "code": "package main\nfunc f(n int) {\n    x := 0\n    for x = source(); n \u003e 0; n-- {\n    }\n    sink(x)\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "go/for_initializer_runs_first",
+  "language": "go",
+  "code": "package main\nfunc f(n int) {\n    x := source()\n    for x = 0; n \u003e 0; n-- {\n    }\n    sink(x)\n}\n",
+  "sinkLine": 6,
+  "want": false
+ },
+ {
+  "id": "go/for_update_statement",
+  "language": "go",
+  "code": "package main\nfunc f(n int) {\n    x := 0\n    for i := 0; i \u003c n; x = source() {\n        i++\n    }\n    sink(x)\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "go/endless_loop_leaves_by_break",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := 0\n    for {\n        x = source()\n        break\n    }\n    sink(x)\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "go/endless_loop_never_leaves_without_break",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := source()\n    for {\n        x = 0\n    }\n    sink(x)\n}\n",
+  "sinkLine": 7,
+  "want": false
+ },
+ {
+  "id": "go/while_style_loop",
+  "language": "go",
+  "code": "package main\nfunc f(c bool) {\n    x := 0\n    for c {\n        x = source()\n    }\n    sink(x)\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "go/break_leaves_the_loop",
+  "language": "go",
+  "code": "package main\nfunc f(c bool) {\n    x := 0\n    for c {\n        x = source()\n        break\n        x = 0\n    }\n    sink(x)\n}\n",
+  "sinkLine": 9,
+  "want": true
+ },
+ {
+  "id": "go/continue_goes_on",
+  "language": "go",
+  "code": "package main\nfunc f(n int) {\n    x := 0\n    for i := 0; i \u003c n; i++ {\n        if i \u003e 1 {\n            continue\n        }\n        x = source()\n    }\n    sink(x)\n}\n",
+  "sinkLine": 10,
+  "want": true
+ },
+ {
+  "id": "go/labeled_break_leaves_both_loops",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := 0\n    outer:\n    for {\n        for {\n            x = source()\n            break outer\n        }\n        x = 0\n    }\n    sink(x)\n}\n",
+  "sinkLine": 12,
+  "want": true
+ },
+ {
+  "id": "go/labeled_continue_goes_to_the_outer_loop",
+  "language": "go",
+  "code": "package main\nfunc f(n int) {\n    x := 0\n    outer:\n    for i := 0; i \u003c n; i++ {\n        for {\n            x = source()\n            continue outer\n        }\n    }\n    sink(x)\n}\n",
+  "sinkLine": 11,
+  "want": true
+ },
+ {
+  "id": "go/unlabeled_break_only_leaves_the_inner_loop",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := 0\n    for {\n        for {\n            x = source()\n            break\n        }\n        x = 0\n        break\n    }\n    sink(x)\n}\n",
+  "sinkLine": 12,
+  "want": false
+ },
+ {
+  "id": "go/range_value",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    items := []int{source()}\n    for _, v := range items {\n        sink(v)\n    }\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/range_of_a_constant",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    source()\n    for _, v := range []int{1, 2} {\n        sink(v)\n    }\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "go/range_without_variables",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := 0\n    for range []int{source()} {\n        sink(x)\n    }\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "go/range_may_not_run",
+  "language": "go",
+  "code": "package main\nfunc f(items []int) {\n    x := source()\n    for _, v := range items {\n        x = v\n    }\n    sink(x)\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "go/range_assigns_existing_variables",
+  "language": "go",
+  "code": "package main\nfunc f(items []int) {\n    var v int\n    items[0] = source()\n    for _, v = range items {\n    }\n    sink(v)\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "go/switch_case",
+  "language": "go",
+  "code": "package main\nfunc f(n int) {\n    x := 0\n    switch n {\n    case 1:\n        x = source()\n    default:\n        x = 0\n    }\n    sink(x)\n}\n",
+  "sinkLine": 10,
+  "want": true
+ },
+ {
+  "id": "go/switch_all_cases_overwrite",
+  "language": "go",
+  "code": "package main\nfunc f(n int) {\n    x := source()\n    switch n {\n    case 1:\n        x = 0\n    default:\n        x = 1\n    }\n    sink(x)\n}\n",
+  "sinkLine": 10,
+  "want": false
+ },
+ {
+  "id": "go/switch_without_default_may_skip",
+  "language": "go",
+  "code": "package main\nfunc f(n int) {\n    x := source()\n    switch n {\n    case 1:\n        x = 0\n    }\n    sink(x)\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "go/switch_has_no_fallthrough",
+  "language": "go",
+  "code": "package main\nfunc f(n int) {\n    x := 0\n    switch n {\n    case 1:\n        x = source()\n    case 2:\n        sink(x)\n    }\n}\n",
+  "sinkLine": 8,
+  "want": false
+ },
+ {
+  "id": "go/switch_fallthrough",
+  "language": "go",
+  "code": "package main\nfunc f(n int) {\n    x := 0\n    switch n {\n    case 1:\n        x = source()\n        fallthrough\n    case 2:\n        sink(x)\n    }\n}\n",
+  "sinkLine": 9,
+  "want": true
+ },
+ {
+  "id": "go/switch_break_leaves",
+  "language": "go",
+  "code": "package main\nfunc f(n int) {\n    x := 0\n    switch n {\n    case 1:\n        x = source()\n        break\n    }\n    sink(x)\n}\n",
+  "sinkLine": 9,
+  "want": true
+ },
+ {
+  "id": "go/switch_without_tag",
+  "language": "go",
+  "code": "package main\nfunc f(n int) {\n    x := 0\n    switch {\n    case n \u003e 1:\n        x = source()\n    }\n    sink(x)\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "go/switch_initializer",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    switch x := source(); x {\n    case 1:\n        sink(x)\n    }\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/case_expression_is_evaluated",
+  "language": "go",
+  "code": "package main\nfunc f(n int) {\n    x := source()\n    switch n {\n    case x:\n        sink(x)\n    }\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "go/type_switch_binding",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    var v interface{} = source()\n    switch t := v.(type) {\n    case int:\n        sink(t)\n    }\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "go/select_receive",
+  "language": "go",
+  "code": "package main\nfunc f(ch chan int) {\n    ch \u003c- source()\n    x := 0\n    select {\n    case v := \u003c-ch:\n        x = v\n    default:\n    }\n    sink(x)\n}\n",
+  "sinkLine": 10,
+  "want": true
+ },
+ {
+  "id": "go/goto_skips_the_overwrite",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := source()\n    goto done\n    x = 0\ndone:\n    sink(x)\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "go/goto_after_overwrite",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := source()\n    x = 0\n    goto done\ndone:\n    sink(x)\n}\n",
+  "sinkLine": 7,
+  "want": false
+ },
+ {
+  "id": "go/early_return_leaves",
+  "language": "go",
+  "code": "package main\nfunc f(c bool) int {\n    x := source()\n    if c {\n        return 0\n    }\n    sink(x)\n    return 1\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "go/increment_reads_and_defines",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := source()\n    x++\n    sink(x)\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/compound_assignment",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := 0\n    x += source()\n    sink(x)\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/shadowed_variable",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := source()\n    {\n        x := 0\n        sink(x)\n    }\n}\n",
+  "sinkLine": 6,
+  "want": false
+ },
+ {
+  "id": "go/outer_variable_after_the_block",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := source()\n    {\n        x := 0\n        _ = x\n    }\n    sink(x)\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "go/redeclaration_refers_to_the_outer_variable",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := source()\n    {\n        x := x\n        sink(x)\n    }\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "go/conversion_keeps_the_value",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := int64(source())\n    sink(x)\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "go/expression_keeps_the_value",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := source() + 1\n    sink(x)\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "go/index_reads_the_container",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    a := []int{source()}\n    sink(a[0])\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "go/index_does_not_take_the_subscript",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    i := source()\n    a := []int{1, 2}\n    sink(a[i])\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "go/tuple_assignment_from_a_call",
+  "language": "go",
+  "code": "package main\nfunc two() (int, int) {\n    return source(), 0\n}\nfunc f() {\n    a, b := two()\n    sink(a)\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "go/results_are_one_value",
+  "language": "go",
+  "code": "package main\nfunc two() (int, int) {\n    return source(), 0\n}\nfunc f() {\n    a, b := two()\n    sink(b)\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "go/tuple_assignment_ignores_a_constant_callee",
+  "language": "go",
+  "code": "package main\nfunc two() (int, int) {\n    return 1, 2\n}\nfunc f() {\n    a, b := two()\n    source()\n    sink(b)\n}\n",
+  "sinkLine": 8,
+  "want": false
+ },
+ {
+  "id": "go/parallel_assignment",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    a, b := source(), 0\n    sink(a)\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "go/parallel_assignment_keeps_them_apart",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    a, b := source(), 0\n    sink(b)\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "go/swap",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    a, b := source(), 0\n    a, b = b, a\n    sink(b)\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/swap_moves_the_value",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    a, b := source(), 0\n    a, b = b, a\n    sink(a)\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "go/declaration_with_several_names",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    var a, b = 0, source()\n    sink(b)\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "go/comma_ok_index",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    m := map[string]int{\"k\": source()}\n    v, ok := m[\"k\"]\n    sink(v)\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/comma_ok_receive",
+  "language": "go",
+  "code": "package main\nfunc f(ch chan int) {\n    ch \u003c- source()\n    v, ok := \u003c-ch\n    sink(v)\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/named_result_bare_return",
+  "language": "go",
+  "code": "package main\nfunc get() (x int) {\n    x = source()\n    return\n}\nfunc f() {\n    sink(get())\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "go/named_result_explicit_return",
+  "language": "go",
+  "code": "package main\nfunc get() (x int) {\n    return source()\n}\nfunc f() {\n    sink(get())\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "go/named_result_overwritten",
+  "language": "go",
+  "code": "package main\nfunc get() (x int) {\n    x = source()\n    x = 0\n    return\n}\nfunc f() {\n    sink(get())\n}\n",
+  "sinkLine": 8,
+  "want": false
+ },
+ {
+  "id": "go/tuple_pass_through",
+  "language": "go",
+  "code": "package main\nfunc pair(a, b int) (int, int) {\n    return b, a\n}\nfunc f() {\n    x, y := pair(0, source())\n    sink(x)\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "go/error_result_of_an_unknown_call",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    v, err := read(source())\n    sink(v)\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "go/return_value",
+  "language": "go",
+  "code": "package main\nfunc id(a int) int {\n    return a\n}\nfunc f() {\n    sink(id(source()))\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "go/return_value_ignored",
+  "language": "go",
+  "code": "package main\nfunc id(a int) int {\n    return 0\n}\nfunc f() {\n    sink(id(source()))\n}\n",
+  "sinkLine": 6,
+  "want": false
+ },
+ {
+  "id": "go/argument_binds_the_parameter",
+  "language": "go",
+  "code": "package main\nfunc second(a, b int) int {\n    return b\n}\nfunc f() {\n    sink(second(source(), 0))\n}\n",
+  "sinkLine": 6,
+  "want": false
+ },
+ {
+  "id": "go/second_argument",
+  "language": "go",
+  "code": "package main\nfunc second(a, b int) int {\n    return b\n}\nfunc f() {\n    sink(second(0, source()))\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "go/variadic_argument",
+  "language": "go",
+  "code": "package main\nfunc first(xs ...int) int {\n    return xs[0]\n}\nfunc f() {\n    sink(first(source(), 2))\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "go/slice_filled_by_the_callee",
+  "language": "go",
+  "code": "package main\nfunc fill(b []int) {\n    b[0] = source()\n}\nfunc f() {\n    buf := make([]int, 4)\n    fill(buf)\n    sink(buf)\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "go/callee_leaves_the_slice",
+  "language": "go",
+  "code": "package main\nfunc fill(b []int) {\n}\nfunc f() {\n    buf := make([]int, 4)\n    source()\n    fill(buf)\n    sink(buf)\n}\n",
+  "sinkLine": 8,
+  "want": false
+ },
+ {
+  "id": "go/map_filled_by_the_callee",
+  "language": "go",
+  "code": "package main\nfunc fill(m map[string]int) {\n    m[\"k\"] = source()\n}\nfunc f() {\n    m := map[string]int{}\n    fill(m)\n    sink(m[\"k\"])\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "go/pointer_to_variable",
+  "language": "go",
+  "code": "package main\nfunc set(p *int) {\n    *p = source()\n}\nfunc f() {\n    x := 0\n    set(\u0026x)\n    sink(x)\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "go/pointer_set_to_a_constant",
+  "language": "go",
+  "code": "package main\nfunc set(p *int) {\n    *p = 0\n}\nfunc f() {\n    x := 0\n    source()\n    set(\u0026x)\n    sink(x)\n}\n",
+  "sinkLine": 9,
+  "want": false
+ },
+ {
+  "id": "go/struct_field",
+  "language": "go",
+  "code": "package main\ntype T struct{ a, b int }\nfunc f(p *T) {\n    p.a = source()\n    sink(p.a)\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/other_struct_field",
+  "language": "go",
+  "code": "package main\ntype T struct{ a, b int }\nfunc f(p *T) {\n    p.a = source()\n    sink(p.b)\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "go/struct_value_field",
+  "language": "go",
+  "code": "package main\ntype T struct{ a, b int }\nfunc f() {\n    var v T\n    v.a = source()\n    sink(v.a)\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "go/whole_struct_sees_its_fields",
+  "language": "go",
+  "code": "package main\ntype T struct{ a int }\nfunc f() {\n    var v T\n    v.a = source()\n    sink(v)\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "go/nested_field_path",
+  "language": "go",
+  "code": "package main\ntype In struct{ x int }\ntype T struct{ in In }\nfunc f() {\n    var v T\n    v.in.x = source()\n    sink(v.in.x)\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "go/sibling_of_a_nested_field",
+  "language": "go",
+  "code": "package main\ntype In struct{ x, y int }\ntype T struct{ in In }\nfunc f() {\n    var v T\n    v.in.x = source()\n    sink(v.in.y)\n}\n",
+  "sinkLine": 7,
+  "want": false
+ },
+ {
+  "id": "go/struct_literal_field",
+  "language": "go",
+  "code": "package main\ntype T struct{ a, b int }\nfunc f() {\n    v := T{a: source()}\n    sink(v.a)\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/pointer_to_struct_literal",
+  "language": "go",
+  "code": "package main\ntype T struct{ a int }\nfunc f() {\n    v := \u0026T{a: source()}\n    sink(v.a)\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/array_element",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    var a [4]int\n    a[0] = source()\n    sink(a[0])\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/other_array_element",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    var a [4]int\n    a[0] = source()\n    sink(a[1])\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "go/struct_passed_to_callee",
+  "language": "go",
+  "code": "package main\ntype T struct{ a int }\nfunc put(p *T) {\n    p.a = source()\n}\nfunc f() {\n    var v T\n    put(\u0026v)\n    sink(v.a)\n}\n",
+  "sinkLine": 9,
+  "want": true
+ },
+ {
+  "id": "go/method_stores_into_its_receiver",
+  "language": "go",
+  "code": "package main\ntype Box struct{ v int }\nfunc (b *Box) Set(x int) {\n    b.v = x\n}\nfunc f() {\n    box := \u0026Box{}\n    box.Set(source())\n    sink(box.v)\n}\n",
+  "sinkLine": 9,
+  "want": true
+ },
+ {
+  "id": "go/method_stores_a_constant",
+  "language": "go",
+  "code": "package main\ntype Box struct{ v int }\nfunc (b *Box) Set(x int) {\n    b.v = 0\n}\nfunc f() {\n    box := \u0026Box{}\n    source()\n    box.Set(1)\n    sink(box.v)\n}\n",
+  "sinkLine": 10,
+  "want": false
+ },
+ {
+  "id": "go/method_returns_its_receiver_field",
+  "language": "go",
+  "code": "package main\ntype Box struct{ v int }\nfunc (b *Box) Get() int {\n    return b.v\n}\nfunc f() {\n    box := \u0026Box{v: source()}\n    sink(box.Get())\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "go/receiver_is_argument_zero",
+  "language": "go",
+  "code": "package main\ntype Box struct{ v int }\nfunc (b Box) Get() int {\n    return b.v\n}\nfunc f() {\n    var box Box\n    box.v = source()\n    sink(box.Get())\n}\n",
+  "sinkLine": 9,
+  "want": true
+ },
+ {
+  "id": "go/method_chain",
+  "language": "go",
+  "code": "package main\ntype Box struct{ v int }\nfunc (b *Box) With(x int) *Box {\n    b.v = x\n    return b\n}\nfunc (b *Box) Get() int {\n    return b.v\n}\nfunc f() {\n    box := \u0026Box{}\n    sink(box.With(source()).Get())\n}\n",
+  "sinkLine": 12,
+  "want": true
+ },
+ {
+  "id": "go/method_of_the_declared_type_only",
+  "language": "go",
+  "code": "package main\ntype A struct{}\ntype B struct{}\nfunc (a *A) Get(x int) int {\n    return x\n}\nfunc (b *B) Get(x int) int {\n    return 0\n}\nfunc f() {\n    b := \u0026B{}\n    sink(b.Get(source()))\n}\n",
+  "sinkLine": 12,
+  "want": false
+ },
+ {
+  "id": "go/method_of_the_declared_type_other",
+  "language": "go",
+  "code": "package main\ntype A struct{}\ntype B struct{}\nfunc (a *A) Get(x int) int {\n    return x\n}\nfunc (b *B) Get(x int) int {\n    return 0\n}\nfunc f() {\n    a := \u0026A{}\n    sink(a.Get(source()))\n}\n",
+  "sinkLine": 12,
+  "want": true
+ },
+ {
+  "id": "go/nested_store_through_a_callee_is_not_followed_as_in_joern",
+  "language": "go",
+  "code": "package main\ntype Box struct{ v int }\nfunc (b *Box) Set(x int) {\n    b.v = x\n}\nfunc (b *Box) Fill() {\n    b.Set(source())\n}\nfunc f() {\n    box := \u0026Box{}\n    box.Fill()\n    sink(box.v)\n}\n",
+  "sinkLine": 12,
+  "want": false
+ },
+ {
+  "id": "go/interface_call",
+  "language": "go",
+  "code": "package main\ntype Doer interface {\n    Do(x int) int\n}\ntype Id struct{}\nfunc (i Id) Do(x int) int {\n    return x\n}\nfunc f(d Doer) {\n    sink(d.Do(source()))\n}\n",
+  "sinkLine": 10,
+  "want": true
+ },
+ {
+  "id": "go/interface_call_every_implementation",
+  "language": "go",
+  "code": "package main\ntype Doer interface {\n    Do(x int) int\n}\ntype Zero struct{}\nfunc (z Zero) Do(x int) int {\n    return 0\n}\ntype Id struct{}\nfunc (i Id) Do(x int) int {\n    return x\n}\nfunc f(d Doer) {\n    sink(d.Do(source()))\n}\n",
+  "sinkLine": 14,
+  "want": true
+ },
+ {
+  "id": "go/closure_reads_a_captured_variable",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := source()\n    g := func() {\n        sink(x)\n    }\n    g()\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/closure_writes_a_captured_variable",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := 0\n    g := func() {\n        x = source()\n    }\n    g()\n    sink(x)\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "go/closure_parameter",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    g := func(a int) int {\n        return a\n    }\n    sink(g(source()))\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "go/closure_result_ignores_a_constant",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    g := func(a int) int {\n        return 0\n    }\n    sink(g(source()))\n}\n",
+  "sinkLine": 6,
+  "want": false
+ },
+ {
+  "id": "go/immediately_called_function_literal",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    sink(func(a int) int {\n        return a\n    }(source()))\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "go/function_passed_as_a_value",
+  "language": "go",
+  "code": "package main\nfunc apply(fn func(int) int, v int) int {\n    return fn(v)\n}\nfunc id(a int) int {\n    return a\n}\nfunc f() {\n    sink(apply(id, source()))\n}\n",
+  "sinkLine": 9,
+  "want": true
+ },
+ {
+  "id": "go/literal_passed_as_a_value",
+  "language": "go",
+  "code": "package main\nfunc apply(fn func(int) int, v int) int {\n    return fn(v)\n}\nfunc f() {\n    sink(apply(func(a int) int {\n        return a\n    }, source()))\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "go/function_stored_in_a_field",
+  "language": "go",
+  "code": "package main\ntype H struct{ run func(int) int }\nfunc id(a int) int {\n    return a\n}\nfunc f() {\n    h := H{run: id}\n    sink(h.run(source()))\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "go/global_variable_written_in_another_function",
+  "language": "go",
+  "code": "package main\nvar g int\nfunc set() {\n    g = source()\n}\nfunc f() {\n    set()\n    sink(g)\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "go/global_variable_not_written",
+  "language": "go",
+  "code": "package main\nvar g int\nfunc set() {\n    g = 0\n}\nfunc f() {\n    source()\n    set()\n    sink(g)\n}\n",
+  "sinkLine": 9,
+  "want": false
+ },
+ {
+  "id": "go/global_initializer",
+  "language": "go",
+  "code": "package main\nvar g = source()\nfunc f() {\n    sink(g)\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "go/global_field",
+  "language": "go",
+  "code": "package main\ntype T struct{ a int }\nvar g T\nfunc set() {\n    g.a = source()\n}\nfunc f() {\n    set()\n    sink(g.a)\n}\n",
+  "sinkLine": 9,
+  "want": true
+ },
+ {
+  "id": "go/local_hides_the_global",
+  "language": "go",
+  "code": "package main\nvar g int\nfunc set() {\n    g = source()\n}\nfunc f() {\n    g := 0\n    set()\n    sink(g)\n}\n",
+  "sinkLine": 9,
+  "want": false
+ },
+ {
+  "id": "go/unresolved_call_is_assumed_to_store",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    var buf []byte\n    p := source()\n    copy(buf, p)\n    sink(buf)\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "go/unresolved_call_result",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    sink(len(source()))\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "go/package_qualified_call_result",
+  "language": "go",
+  "code": "package main\nimport \"strings\"\nfunc f() {\n    sink(strings.ToUpper(source()))\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "go/append_defines_the_slice",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    var s []int\n    s = append(s, source())\n    sink(s)\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/channel_send_and_receive",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    ch := make(chan int, 1)\n    ch \u003c- source()\n    sink(\u003c-ch)\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/channel_receive_of_a_constant",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    ch := make(chan int, 1)\n    source()\n    ch \u003c- 1\n    sink(\u003c-ch)\n}\n",
+  "sinkLine": 6,
+  "want": false
+ },
+ {
+  "id": "go/deferred_call",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := source()\n    defer sink(x)\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "go/deferred_call_evaluates_arguments_at_the_defer",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := 0\n    defer sink(x)\n    x = source()\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "go/deferred_closure",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := source()\n    defer func() {\n        sink(x)\n    }()\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/go_statement",
+  "language": "go",
+  "code": "package main\nfunc work(a int) {\n    sink(a)\n}\nfunc f() {\n    go work(source())\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "go/go_closure",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    x := source()\n    go func() {\n        sink(x)\n    }()\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "go/type_assertion_keeps_the_value",
+  "language": "go",
+  "code": "package main\nfunc f() {\n    var v interface{} = source()\n    n := v.(int)\n    sink(n)\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "java/assignment",
+  "language": "java",
+  "code": "static void f() {\n    int x = source();\n    sink(x);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/constant_is_not_tainted",
+  "language": "java",
+  "code": "static void f() {\n    int x = 0;\n    source();\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "java/overwritten",
+  "language": "java",
+  "code": "static void f() {\n    int x = source();\n    x = 0;\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "java/if_branch",
+  "language": "java",
+  "code": "static void f(boolean c) {\n    int x = 0;\n    if (c) {\n        x = source();\n    }\n    sink(x);\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "java/both_branches_overwrite",
+  "language": "java",
+  "code": "static void f(boolean c) {\n    int x = source();\n    if (c) { x = 0; } else { x = 1; }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "java/else_if_chain",
+  "language": "java",
+  "code": "static void f(boolean c, boolean d) {\n    int x = 0;\n    if (c) { x = 1; } else if (d) { x = source(); } else { x = 2; }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/while_may_not_run",
+  "language": "java",
+  "code": "static void f(boolean c) {\n    int x = source();\n    while (c) { x = 0; }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/while_sets_the_value",
+  "language": "java",
+  "code": "static void f(boolean c) {\n    int x = 0;\n    while (c) { x = source(); }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/for_loop_body",
+  "language": "java",
+  "code": "static void f(int n) {\n    int x = 0;\n    for (int i = 0; i \u003c n; i++) {\n        x = source();\n    }\n    sink(x);\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "java/for_may_not_run",
+  "language": "java",
+  "code": "static void f(int n) {\n    int x = source();\n    for (int i = 0; i \u003c n; i++) { x = 0; }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/for_initializer_reads_the_value",
+  "language": "java",
+  "code": "static void f(int n) {\n    int x = 0;\n    for (x = source(); n \u003e 0; n--) { }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/for_initializer_runs_first",
+  "language": "java",
+  "code": "static void f(int n) {\n    int x = source();\n    for (x = 0; n \u003e 0; n--) { }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "java/for_without_condition",
+  "language": "java",
+  "code": "static void f() {\n    int x = 0;\n    for (;;) {\n        x = source();\n        break;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "java/for_update_runs_after_the_body",
+  "language": "java",
+  "code": "static void f(int n) {\n    int x = 0;\n    for (int i = 0; i \u003c n; x = source()) {\n        sink(x);\n        i++;\n    }\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/for_update_does_not_run_before_the_body",
+  "language": "java",
+  "code": "static void f(int n) {\n    int x = 0;\n    for (int i = 0; i \u003c 1; x = source()) {\n        sink(x);\n        break;\n    }\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "java/do_runs_at_least_once",
+  "language": "java",
+  "code": "static void f(boolean c) {\n    int x = source();\n    do { x = 0; } while (c);\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "java/do_value_in_condition",
+  "language": "java",
+  "code": "static void f(boolean c) {\n    int x = 0;\n    do { x = source(); } while (c);\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/break_leaves_the_loop",
+  "language": "java",
+  "code": "static void f(boolean c) {\n    int x = 0;\n    while (c) {\n        x = source();\n        break;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "java/code_after_break_is_dead",
+  "language": "java",
+  "code": "static void f(boolean c) {\n    int x = 0;\n    while (c) {\n        x = source();\n        break;\n        x = 0;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "java/continue_goes_on",
+  "language": "java",
+  "code": "static void f(int n) {\n    int x = 0;\n    for (int i = 0; i \u003c n; i++) {\n        if (i \u003e 1) continue;\n        x = source();\n    }\n    sink(x);\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "java/labeled_break_leaves_both_loops",
+  "language": "java",
+  "code": "static void f(boolean c) {\n    int x = source();\n    outer: do {\n        for (;;) { break outer; }\n        x = 0;\n    } while (c);\n    sink(x);\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "java/unlabeled_break_leaves_one_loop",
+  "language": "java",
+  "code": "static void f(boolean c) {\n    int x = source();\n    do {\n        for (;;) { break; }\n        x = 0;\n    } while (c);\n    sink(x);\n}\n",
+  "sinkLine": 7,
+  "want": false
+ },
+ {
+  "id": "java/labeled_continue_skips_the_rest",
+  "language": "java",
+  "code": "static void f(int n) {\n    int x = 0;\n    outer: for (int i = 0; i \u003c n; i++) {\n        for (;;) { continue outer; }\n        x = source();\n    }\n    sink(x);\n}\n",
+  "sinkLine": 7,
+  "want": false
+ },
+ {
+  "id": "java/switch_case",
+  "language": "java",
+  "code": "static void f(int n) {\n    int x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n        break;\n    default:\n        x = 0;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 10,
+  "want": true
+ },
+ {
+  "id": "java/switch_all_cases_overwrite",
+  "language": "java",
+  "code": "static void f(int n) {\n    int x = source();\n    switch (n) {\n    case 1:\n        x = 0;\n        break;\n    default:\n        x = 1;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 10,
+  "want": false
+ },
+ {
+  "id": "java/switch_without_default_may_skip",
+  "language": "java",
+  "code": "static void f(int n) {\n    int x = source();\n    switch (n) {\n    case 1:\n        x = 0;\n        break;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "java/switch_fallthrough",
+  "language": "java",
+  "code": "static void f(int n) {\n    int x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n    case 2:\n        sink(x);\n    }\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "java/switch_break_stops_fallthrough",
+  "language": "java",
+  "code": "static void f(int n) {\n    int x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n        break;\n    case 2:\n        sink(x);\n    }\n}\n",
+  "sinkLine": 8,
+  "want": false
+ },
+ {
+  "id": "java/switch_rule_does_not_fall_through",
+  "language": "java",
+  "code": "static void f(int n) {\n    int x = 0;\n    switch (n) {\n    case 1 -\u003e x = source();\n    case 2 -\u003e sink(x);\n    default -\u003e x = 1;\n    }\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "java/switch_rule_value",
+  "language": "java",
+  "code": "static void f(int n) {\n    int x = 0;\n    switch (n) {\n    case 1 -\u003e x = source();\n    default -\u003e x = 1;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "java/early_return_leaves",
+  "language": "java",
+  "code": "static int f(boolean c) {\n    int x = source();\n    if (c) return 0;\n    sink(x);\n    return 1;\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/increment_reads_and_defines",
+  "language": "java",
+  "code": "static void f() {\n    int x = source();\n    x++;\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/compound_assignment",
+  "language": "java",
+  "code": "static void f() {\n    int x = 0;\n    x += source();\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/sibling_blocks_reuse_a_name",
+  "language": "java",
+  "code": "static void f() {\n    {\n        int y = source();\n    }\n    {\n        int y = 0;\n        sink(y);\n    }\n}\n",
+  "sinkLine": 7,
+  "want": false
+ },
+ {
+  "id": "java/outer_variable_after_the_block",
+  "language": "java",
+  "code": "static void f() {\n    int x = source();\n    {\n        int y = 0;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "java/ternary_takes_the_branches",
+  "language": "java",
+  "code": "static void f(boolean c) {\n    int x = c ? source() : 0;\n    sink(x);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/cast_keeps_the_value",
+  "language": "java",
+  "code": "static void f() {\n    long x = (long) source();\n    sink(x);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/string_concatenation",
+  "language": "java",
+  "code": "static void f() {\n    String s = \"a\" + source();\n    sink(s);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/array_element",
+  "language": "java",
+  "code": "static void f() {\n    int[] a = new int[4];\n    a[0] = source();\n    sink(a[0]);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/other_array_element",
+  "language": "java",
+  "code": "static void f() {\n    int[] a = new int[4];\n    a[0] = source();\n    sink(a[1]);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "java/whole_array_sees_its_elements",
+  "language": "java",
+  "code": "static void f() {\n    int[] a = new int[4];\n    a[0] = source();\n    sink(a);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/try_catch",
+  "language": "java",
+  "code": "static void f() {\n    int x = 0;\n    try { x = source(); throw new RuntimeException(); } catch (RuntimeException e) { sink(x); }\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/try_normal_path",
+  "language": "java",
+  "code": "static void f() {\n    int x = 0;\n    try { x = source(); } catch (RuntimeException e) { x = 1; }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/try_finally",
+  "language": "java",
+  "code": "static void f() {\n    int x = 0;\n    try { x = source(); } finally { sink(x); }\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/catch_parameter_is_not_the_value",
+  "language": "java",
+  "code": "static void f() {\n    int x = source();\n    try { x = 0; } catch (RuntimeException e) { sink(e); }\n}\n",
+  "sinkLine": 3,
+  "want": false
+ },
+ {
+  "id": "java/enhanced_for_value_before_the_loop",
+  "language": "java",
+  "code": "static void f(java.util.List\u003cString\u003e items) {\n    String x = source();\n    for (String item : items) { sink(x); }\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/enhanced_for_element",
+  "language": "java",
+  "code": "static void f() {\n    java.util.List\u003cString\u003e items = source();\n    for (String item : items) { sink(item); }\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/enhanced_for_array_element",
+  "language": "java",
+  "code": "static void f() {\n    String[] items = source();\n    for (String item : items) { sink(item); }\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/enhanced_for_unrelated_collection",
+  "language": "java",
+  "code": "static void f() {\n    java.util.List\u003cString\u003e items = new java.util.ArrayList\u003c\u003e();\n    source();\n    for (String item : items) { sink(item); }\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "java/static_return_value",
+  "language": "java",
+  "code": "static int id(int a) {\n    return a;\n}\nstatic void f() {\n    sink(id(source()));\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "java/static_return_ignores_the_argument",
+  "language": "java",
+  "code": "static int id(int a) {\n    return 0;\n}\nstatic void f() {\n    sink(id(source()));\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "java/instance_method",
+  "language": "java",
+  "code": "int id(int a) {\n    return a;\n}\nvoid f() {\n    sink(id(source()));\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "java/qualified_static_call",
+  "language": "java",
+  "code": "static int id(int a) {\n    return a;\n}\nstatic void f() {\n    sink($C.id(source()));\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "java/overload_by_arity",
+  "language": "java",
+  "code": "static int pick(int a) {\n    return a;\n}\nstatic int pick(int a, int b) {\n    return 0;\n}\nstatic void f() {\n    sink(pick(1, source()));\n}\n",
+  "sinkLine": 8,
+  "want": false
+ },
+ {
+  "id": "java/overload_by_arity_flows",
+  "language": "java",
+  "code": "static int pick(int a) {\n    return 0;\n}\nstatic int pick(int a, int b) {\n    return b;\n}\nstatic void f() {\n    sink(pick(1, source()));\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "java/overload_by_declared_type",
+  "language": "java",
+  "code": "static int pick(String a) {\n    return 0;\n}\nstatic int pick(int a) {\n    return a;\n}\nstatic void f() {\n    int x = source();\n    sink(pick(x));\n}\n",
+  "sinkLine": 9,
+  "want": true
+ },
+ {
+  "id": "java/overload_by_declared_type_other",
+  "language": "java",
+  "code": "static int pick(String a) {\n    return a.length();\n}\nstatic int pick(int a) {\n    return 0;\n}\nstatic void f() {\n    int x = source();\n    sink(pick(x));\n}\n",
+  "sinkLine": 9,
+  "want": false
+ },
+ {
+  "id": "java/varargs",
+  "language": "java",
+  "code": "static String first(String... xs) {\n    return xs[0];\n}\nstatic void f() {\n    sink(first(source(), \"a\"));\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "java/recursion",
+  "language": "java",
+  "code": "static int rec(int a, int n) {\n    if (n == 0) return a;\n    return rec(a, n - 1);\n}\nstatic void f() {\n    sink(rec(source(), 3));\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "java/argument_reaches_the_sink_in_the_callee",
+  "language": "java",
+  "code": "static void show(int a) {\n    sink(a);\n}\nstatic void f() {\n    show(source());\n}\n",
+  "sinkLine": 2,
+  "want": true
+ },
+ {
+  "id": "java/constant_argument_does_not",
+  "language": "java",
+  "code": "static void show(int a) {\n    sink(a);\n}\nstatic void f() {\n    source();\n    show(0);\n}\n",
+  "sinkLine": 2,
+  "want": false
+ },
+ {
+  "id": "java/callee_stores_into_the_parameter_field",
+  "language": "java",
+  "code": "static class Box { int v; }\nstatic void fill(Box b) {\n    b.v = source();\n}\nstatic void f() {\n    Box b = new Box();\n    fill(b);\n    sink(b.v);\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "java/callee_stores_a_constant",
+  "language": "java",
+  "code": "static class Box { int v; }\nstatic void fill(Box b) {\n    b.v = 0;\n}\nstatic void f() {\n    Box b = new Box();\n    source();\n    fill(b);\n    sink(b.v);\n}\n",
+  "sinkLine": 9,
+  "want": false
+ },
+ {
+  "id": "java/callee_fills_the_array",
+  "language": "java",
+  "code": "static void fill(int[] a) {\n    a[0] = source();\n}\nstatic void f() {\n    int[] a = new int[2];\n    fill(a);\n    sink(a[0]);\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "java/field_through_methods",
+  "language": "java",
+  "code": "int v;\nvoid set(int x) {\n    v = x;\n}\nint get() {\n    return v;\n}\nvoid f() {\n    set(source());\n    sink(get());\n}\n",
+  "sinkLine": 10,
+  "want": true
+ },
+ {
+  "id": "java/field_constant",
+  "language": "java",
+  "code": "int v;\nvoid set(int x) {\n    v = x;\n}\nint get() {\n    return v;\n}\nvoid f() {\n    source();\n    set(0);\n    sink(get());\n}\n",
+  "sinkLine": 11,
+  "want": false
+ },
+ {
+  "id": "java/this_field_same_method",
+  "language": "java",
+  "code": "int v;\nint w;\nvoid f() {\n    this.v = source();\n    sink(this.v);\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "java/other_field_flows_through_the_call_receiver",
+  "language": "java",
+  "code": "int v;\nint w;\nvoid f() {\n    this.v = source();\n    sink(this.w);\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "java/field_by_simple_name",
+  "language": "java",
+  "code": "int v;\nvoid f() {\n    v = source();\n    sink(v);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/field_overwritten",
+  "language": "java",
+  "code": "int v;\nvoid f() {\n    v = source();\n    v = 0;\n    sink(v);\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "java/field_of_an_object",
+  "language": "java",
+  "code": "static class Box { int v; }\nstatic void f() {\n    Box b = new Box();\n    b.v = source();\n    sink(b.v);\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "java/field_of_another_object",
+  "language": "java",
+  "code": "static class Box { int v; }\nstatic void f() {\n    Box a = new Box();\n    Box b = new Box();\n    a.v = source();\n    sink(b.v);\n}\n",
+  "sinkLine": 6,
+  "want": false
+ },
+ {
+  "id": "java/field_of_the_object_written_by_a_method",
+  "language": "java",
+  "code": "static class Box {\n    int v;\n    void set(int x) { v = x; }\n}\nstatic void f() {\n    Box b = new Box();\n    b.set(source());\n    sink(b.v);\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "java/static_field_same_method",
+  "language": "java",
+  "code": "static int g;\nstatic void f() {\n    g = source();\n    sink(g);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/static_field_overwritten",
+  "language": "java",
+  "code": "static int g;\nstatic void f() {\n    g = source();\n    g = 0;\n    sink(g);\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "java/static_field_through_methods",
+  "language": "java",
+  "code": "static int g;\nstatic void put(int x) {\n    g = x;\n}\nstatic int take() {\n    return g;\n}\nstatic void f() {\n    put(source());\n    sink(take());\n}\n",
+  "sinkLine": 10,
+  "want": true
+ },
+ {
+  "id": "java/static_field_qualified",
+  "language": "java",
+  "code": "static int g;\nstatic void f() {\n    $C.g = source();\n    sink($C.g);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/static_field_constant",
+  "language": "java",
+  "code": "static int g;\nstatic void put(int x) {\n    g = x;\n}\nstatic int take() {\n    return g;\n}\nstatic void f() {\n    source();\n    put(0);\n    sink(take());\n}\n",
+  "sinkLine": 11,
+  "want": false
+ },
+ {
+  "id": "java/initializer_of_a_field",
+  "language": "java",
+  "code": "int v = source();\nvoid f() {\n    sink(v);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/constructor",
+  "language": "java",
+  "code": "static class P {\n    int v;\n    P(int x) { v = x; }\n    int get() { return v; }\n}\nstatic void f() {\n    P p = new P(source());\n    sink(p.get());\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "java/constructor_constant",
+  "language": "java",
+  "code": "static class P {\n    int v;\n    P(int x) { v = x; }\n    int get() { return v; }\n}\nstatic void f() {\n    source();\n    P p = new P(0);\n    sink(p.get());\n}\n",
+  "sinkLine": 9,
+  "want": false
+ },
+ {
+  "id": "java/constructor_chain_through_this",
+  "language": "java",
+  "code": "static class P {\n    int v;\n    P(int x) { v = x; }\n    P() { this(source()); }\n    int get() { return v; }\n}\nstatic void f() {\n    sink(new P().get());\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "java/fluent_setter",
+  "language": "java",
+  "code": "static class Box {\n    int v;\n    Box set(int x) { v = x; return this; }\n    int get() { return v; }\n}\nstatic void f() {\n    Box b = new Box().set(source());\n    sink(b.get());\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "java/inherited_method",
+  "language": "java",
+  "code": "static class B {\n    int v;\n    void set(int x) { v = x; }\n    int get() { return v; }\n}\nstatic class D extends B { }\nstatic void f() {\n    D d = new D();\n    d.set(source());\n    sink(d.get());\n}\n",
+  "sinkLine": 10,
+  "want": true
+ },
+ {
+  "id": "java/override_is_reached",
+  "language": "java",
+  "code": "static class B {\n    int get() { return 0; }\n}\nstatic class D extends B {\n    int get() { return source(); }\n}\nstatic void f(B b) {\n    sink(b.get());\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "java/override_in_an_unrelated_class_is_not",
+  "language": "java",
+  "code": "static class B {\n    int get() { return 0; }\n}\nstatic class D {\n    int get() { return source(); }\n}\nstatic void f(B b) {\n    sink(b.get());\n}\n",
+  "sinkLine": 8,
+  "want": false
+ },
+ {
+  "id": "java/interface_dispatch",
+  "language": "java",
+  "code": "interface I {\n    int get();\n}\nstatic class Impl implements I {\n    public int get() { return source(); }\n}\nstatic void f(I i) {\n    sink(i.get());\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "java/super_call",
+  "language": "java",
+  "code": "static class B {\n    int get(int x) { return x; }\n}\nstatic class D extends B {\n    int get(int x) { return super.get(x); }\n}\nstatic void f(D d) {\n    sink(d.get(source()));\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "java/anonymous_class_captures",
+  "language": "java",
+  "code": "static void f() {\n    final int x = source();\n    Runnable r = new Runnable() {\n        public void run() { sink(x); }\n    };\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/lambda_captures",
+  "language": "java",
+  "code": "static void f() {\n    int x = source();\n    Runnable r = () -\u003e sink(x);\n    r.run();\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/lambda_parameter",
+  "language": "java",
+  "code": "static void f() {\n    java.util.function.Function\u003cInteger, Integer\u003e g = a -\u003e { sink(a); return a; };\n    g.apply(source());\n}\n",
+  "sinkLine": 2,
+  "want": true
+ },
+ {
+  "id": "java/lambda_result",
+  "language": "java",
+  "code": "static void f() {\n    java.util.function.Function\u003cInteger, Integer\u003e g = a -\u003e a;\n    sink(g.apply(source()));\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/lambda_ignores_its_argument",
+  "language": "java",
+  "code": "static void f() {\n    java.util.function.Function\u003cInteger, Integer\u003e g = a -\u003e 0;\n    sink(g.apply(source()));\n}\n",
+  "sinkLine": 3,
+  "want": false
+ },
+ {
+  "id": "java/lambda_passed_to_a_method",
+  "language": "java",
+  "code": "static int twice(java.util.function.Function\u003cInteger, Integer\u003e g, int v) {\n    return g.apply(v);\n}\nstatic void f() {\n    sink(twice(a -\u003e a, source()));\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "java/unresolved_call_is_assumed_to_store",
+  "language": "java",
+  "code": "static void f() {\n    StringBuilder sb = new StringBuilder();\n    sb.append(source());\n    sink(sb.toString());\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/unresolved_call_result",
+  "language": "java",
+  "code": "static void f() {\n    String s = source();\n    sink(s.trim());\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/library_split_receiver",
+  "language": "java",
+  "code": "static void f() {\n    String s = source();\n    String[] parts = s.split(\",\");\n    sink(parts[0]);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/library_compare_to_receiver",
+  "language": "java",
+  "code": "static void f() {\n    String s = source();\n    int c = s.compareTo(\"x\");\n    sink(c);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/library_println_does_not_store",
+  "language": "java",
+  "code": "static void f(java.io.PrintStream out) {\n    String s = source();\n    out.println(s);\n    sink(out);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "java/library_print_does_not_store",
+  "language": "java",
+  "code": "static void f(java.io.PrintStream out) {\n    String s = source();\n    out.print(s);\n    sink(out);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "java/list_add_and_get",
+  "language": "java",
+  "code": "static void f() {\n    java.util.List\u003cString\u003e l = new java.util.ArrayList\u003c\u003e();\n    l.add(source());\n    sink(l.get(0));\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/list_without_the_value",
+  "language": "java",
+  "code": "static void f() {\n    java.util.List\u003cString\u003e l = new java.util.ArrayList\u003c\u003e();\n    source();\n    l.add(\"x\");\n    sink(l.get(0));\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "java/map_put_and_get",
+  "language": "java",
+  "code": "static void f() {\n    java.util.Map\u003cString, String\u003e m = new java.util.HashMap\u003c\u003e();\n    m.put(\"k\", source());\n    sink(m.get(\"k\"));\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/static_method_of_the_library",
+  "language": "java",
+  "code": "static void f() {\n    String s = source();\n    int n = Integer.parseInt(s);\n    sink(n);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/string_format",
+  "language": "java",
+  "code": "static void f() {\n    String s = source();\n    sink(String.format(\"%s\", s));\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/string_builder_chain",
+  "language": "java",
+  "code": "static void f() {\n    String s = source();\n    sink(new StringBuilder().append(s).append(1).toString());\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/getter_of_another_class",
+  "language": "java",
+  "code": "static class Box {\n    private String v;\n    Box(String v) { this.v = v; }\n    String get() { return v; }\n}\nstatic void f() {\n    Box b = new Box(source());\n    sink(b.get());\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "java/two_objects_through_the_same_methods",
+  "language": "java",
+  "code": "static class Box {\n    private String v;\n    void set(String v) { this.v = v; }\n    String get() { return v; }\n}\nstatic void f() {\n    Box a = new Box();\n    Box b = new Box();\n    a.set(source());\n    b.set(\"x\");\n    sink(b.get());\n}\n",
+  "sinkLine": 11,
+  "want": true
+ },
+ {
+  "id": "java/super_constructor_stores_the_field",
+  "language": "java",
+  "code": "static class B {\n    protected int v;\n    B(int x) { v = x; }\n}\nstatic class D extends B {\n    D(int x) { super(x); }\n    int get() { return v; }\n}\nstatic void f() {\n    sink(new D(source()).get());\n}\n",
+  "sinkLine": 10,
+  "want": true
+ },
+ {
+  "id": "java/nested_class_reads_the_outer_field",
+  "language": "java",
+  "code": "int v;\nclass In {\n    int get() { return v; }\n}\nvoid f() {\n    v = source();\n    sink(new In().get());\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "java/enum_value_of_the_field",
+  "language": "java",
+  "code": "enum E {\n    X(1), Y(2);\n    final int n;\n    E(int n) { this.n = n; }\n    int get() { return n; }\n}\nstatic void f() {\n    source();\n    sink(E.X.get());\n}\n",
+  "sinkLine": 9,
+  "want": false
+ },
+ {
+  "id": "java/interface_default_method",
+  "language": "java",
+  "code": "interface I {\n    default int twice(int x) { return x + x; }\n}\nstatic class C implements I { }\nstatic void f() {\n    sink(new C().twice(source()));\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "java/static_nested_constant",
+  "language": "java",
+  "code": "static final String K = \"k\";\nstatic void f() {\n    source();\n    sink(K);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "java/array_of_objects",
+  "language": "java",
+  "code": "static void f() {\n    String[] a = new String[2];\n    a[0] = source();\n    a[1] = \"x\";\n    sink(a[0]);\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "java/array_element_overwritten_by_another_index",
+  "language": "java",
+  "code": "static void f() {\n    String[] a = new String[2];\n    a[0] = source();\n    a[1] = \"x\";\n    sink(a[1]);\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "java/try_with_resources_value",
+  "language": "java",
+  "code": "static void f() throws Exception {\n    try (java.io.StringReader r = new java.io.StringReader(source())) {\n        sink(r);\n    }\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/ternary_in_an_argument",
+  "language": "java",
+  "code": "static void f(boolean c) {\n    sink(c ? source() : \"x\");\n}\n",
+  "sinkLine": 2,
+  "want": true
+ },
+ {
+  "id": "java/compound_string_append",
+  "language": "java",
+  "code": "static void f() {\n    String s = \"a\";\n    s += source();\n    sink(s);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/synchronized_block",
+  "language": "java",
+  "code": "static void f(Object lock) {\n    int x = source();\n    synchronized (lock) { sink(x); }\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "java/return_in_a_loop",
+  "language": "java",
+  "code": "static int f(int n) {\n    for (int i = 0; i \u003c n; i++) {\n        if (i \u003e 3) return source();\n    }\n    return 0;\n}\nstatic void g() {\n    sink(f(5));\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "java/cast_of_an_object",
+  "language": "java",
+  "code": "static void f() {\n    Object o = source();\n    String s = (String) o;\n    sink(s);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "java/instance_initializer_through_the_constructor",
+  "language": "java",
+  "code": "int v = 1;\nint w;\n$C() { w = source(); }\nint get() { return w; }\nstatic void f() {\n    sink(new $C().get());\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "java/library_split_delimiter",
+  "language": "java",
+  "code": "static void f() {\n    String d = source();\n    String[] parts = \"a,b\".split(d);\n    sink(parts[0]);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/assignment",
+  "language": "javascript",
+  "code": "function f() {\n    var x = source();\n    sink(x);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "javascript-control/constant_is_not_tainted",
+  "language": "javascript",
+  "code": "function f() {\n    var x = 0;\n    source();\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "javascript-control/overwritten",
+  "language": "javascript",
+  "code": "function f() {\n    var x = source();\n    x = 0;\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "javascript-control/let_and_const",
+  "language": "javascript",
+  "code": "function f() {\n    const x = source();\n    let y = x;\n    sink(y);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/if_branch",
+  "language": "javascript",
+  "code": "function f(c) {\n    var x = 0;\n    if (c) {\n        x = source();\n    }\n    sink(x);\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "javascript-control/both_branches_overwrite",
+  "language": "javascript",
+  "code": "function f(c) {\n    var x = source();\n    if (c) { x = 0; } else { x = 1; }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "javascript-control/else_if_chain",
+  "language": "javascript",
+  "code": "function f(c, d) {\n    var x = 0;\n    if (c) { x = 1; } else if (d) { x = source(); } else { x = 2; }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/if_without_braces",
+  "language": "javascript",
+  "code": "function f(c) {\n    var x = 0;\n    if (c) x = source();\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/while_may_not_run",
+  "language": "javascript",
+  "code": "function f(c) {\n    var x = source();\n    while (c) { x = 0; }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/while_sets_the_value",
+  "language": "javascript",
+  "code": "function f(c) {\n    var x = 0;\n    while (c) { x = source(); }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/for_loop_body",
+  "language": "javascript",
+  "code": "function f(n) {\n    var x = 0;\n    for (var i = 0; i \u003c n; i++) {\n        x = source();\n    }\n    sink(x);\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "javascript-control/for_may_not_run",
+  "language": "javascript",
+  "code": "function f(n) {\n    var x = source();\n    for (var i = 0; i \u003c n; i++) { x = 0; }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/for_initializer_runs_first",
+  "language": "javascript",
+  "code": "function f(n) {\n    var x = source();\n    for (x = 0; n \u003e 0; n--) { }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "javascript-control/for_without_condition",
+  "language": "javascript",
+  "code": "function f() {\n    var x = 0;\n    for (;;) {\n        x = source();\n        break;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "javascript-control/for_update_runs_after_the_body",
+  "language": "javascript",
+  "code": "function f(n) {\n    var x = 0;\n    for (var i = 0; i \u003c n; x = source()) {\n        sink(x);\n        i++;\n    }\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/for_update_does_not_run_before_the_body",
+  "language": "javascript",
+  "code": "function f(n) {\n    var x = 0;\n    for (var i = 0; i \u003c 1; x = source()) {\n        sink(x);\n        break;\n    }\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "javascript-control/do_runs_at_least_once",
+  "language": "javascript",
+  "code": "function f(c) {\n    var x = source();\n    do { x = 0; } while (c);\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "javascript-control/do_value_in_condition",
+  "language": "javascript",
+  "code": "function f(c) {\n    var x = 0;\n    do { x = source(); } while (c);\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/break_leaves_the_loop",
+  "language": "javascript",
+  "code": "function f(c) {\n    var x = 0;\n    while (c) {\n        x = source();\n        break;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "javascript-control/code_after_break_is_dead",
+  "language": "javascript",
+  "code": "function f(c) {\n    var x = 0;\n    while (c) {\n        x = source();\n        break;\n        x = 0;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "javascript-control/continue_goes_on",
+  "language": "javascript",
+  "code": "function f(n) {\n    var x = 0;\n    for (var i = 0; i \u003c n; i++) {\n        if (i \u003e 1) continue;\n        x = source();\n    }\n    sink(x);\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "javascript-control/labeled_break_leaves_both_loops",
+  "language": "javascript",
+  "code": "function f(c) {\n    var x = source();\n    outer: do {\n        for (;;) { break outer; }\n        x = 0;\n    } while (c);\n    sink(x);\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "javascript-control/unlabeled_break_leaves_one_loop",
+  "language": "javascript",
+  "code": "function f(c) {\n    var x = source();\n    do {\n        for (;;) { break; }\n        x = 0;\n    } while (c);\n    sink(x);\n}\n",
+  "sinkLine": 7,
+  "want": false
+ },
+ {
+  "id": "javascript-control/labeled_continue_skips_the_rest",
+  "language": "javascript",
+  "code": "function f(n) {\n    var x = 0;\n    outer: for (var i = 0; i \u003c n; i++) {\n        for (;;) { continue outer; }\n        x = source();\n    }\n    sink(x);\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "javascript-control/switch_case",
+  "language": "javascript",
+  "code": "function f(n) {\n    var x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n        break;\n    default:\n        x = 0;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 10,
+  "want": true
+ },
+ {
+  "id": "javascript-control/switch_all_cases_overwrite",
+  "language": "javascript",
+  "code": "function f(n) {\n    var x = source();\n    switch (n) {\n    case 1:\n        x = 0;\n        break;\n    default:\n        x = 1;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 10,
+  "want": false
+ },
+ {
+  "id": "javascript-control/switch_without_default_may_skip",
+  "language": "javascript",
+  "code": "function f(n) {\n    var x = source();\n    switch (n) {\n    case 1:\n        x = 0;\n        break;\n    }\n    sink(x);\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "javascript-control/switch_fallthrough",
+  "language": "javascript",
+  "code": "function f(n) {\n    var x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n    case 2:\n        sink(x);\n    }\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "javascript-control/switch_break_stops_fallthrough",
+  "language": "javascript",
+  "code": "function f(n) {\n    var x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n        break;\n    case 2:\n        sink(x);\n    }\n}\n",
+  "sinkLine": 8,
+  "want": false
+ },
+ {
+  "id": "javascript-control/early_return_leaves",
+  "language": "javascript",
+  "code": "function f(c) {\n    var x = source();\n    if (c) return 0;\n    sink(x);\n    return 1;\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/increment_reads_and_defines",
+  "language": "javascript",
+  "code": "function f() {\n    var x = source();\n    x++;\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/compound_assignment",
+  "language": "javascript",
+  "code": "function f() {\n    var x = 0;\n    x += source();\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/ternary_takes_the_branches",
+  "language": "javascript",
+  "code": "function f(c) {\n    var x = c ? source() : 0;\n    sink(x);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "javascript-control/template_string",
+  "language": "javascript",
+  "code": "function f() {\n    var s = `a${source()}`;\n    sink(s);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "javascript-control/string_concatenation",
+  "language": "javascript",
+  "code": "function f() {\n    var s = \"a\" + source();\n    sink(s);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "javascript-control/array_element",
+  "language": "javascript",
+  "code": "function f() {\n    var a = [];\n    a[0] = source();\n    sink(a[0]);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/array_literal_element",
+  "language": "javascript",
+  "code": "function f() {\n    var a = [source(), 1];\n    sink(a);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "javascript-control/object_property",
+  "language": "javascript",
+  "code": "function f() {\n    var o = {};\n    o.x = source();\n    sink(o.x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/other_object_property",
+  "language": "javascript",
+  "code": "function f() {\n    var o = {};\n    o.x = source();\n    sink(o.y);\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "javascript-control/object_literal_property",
+  "language": "javascript",
+  "code": "function f() {\n    var o = {x: source(), y: 1};\n    sink(o.x);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "javascript-control/destructured_property",
+  "language": "javascript",
+  "code": "function f() {\n    var o = {x: source()};\n    var {x} = o;\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/spread_element",
+  "language": "javascript",
+  "code": "function f() {\n    var a = [source()];\n    var b = [...a];\n    sink(b);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/try_catch",
+  "language": "javascript",
+  "code": "function f() {\n    var x = 0;\n    try { x = source(); throw new Error(); } catch (e) { sink(x); }\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "javascript-control/try_normal_path",
+  "language": "javascript",
+  "code": "function f() {\n    var x = 0;\n    try { x = source(); } catch (e) { x = 1; }\n    sink(x);\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-control/try_finally",
+  "language": "javascript",
+  "code": "function f() {\n    var x = 0;\n    try { x = source(); } finally { sink(x); }\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "javascript-control/for_of_value_before_the_loop",
+  "language": "javascript",
+  "code": "function f(items) {\n    var x = source();\n    for (var item of items) { sink(x); }\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "javascript-control/for_of_element",
+  "language": "javascript",
+  "code": "function f() {\n    var items = source();\n    for (var item of items) { sink(item); }\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "javascript-control/for_of_unrelated_collection",
+  "language": "javascript",
+  "code": "function f() {\n    var items = [];\n    source();\n    for (var item of items) { sink(item); }\n}\n",
+  "sinkLine": 4,
+  "want": false
+ },
+ {
+  "id": "javascript-control/for_in_key",
+  "language": "javascript",
+  "code": "function f() {\n    var o = source();\n    for (var key in o) { sink(key); }\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/function_return_value",
+  "language": "javascript",
+  "code": "function id(a) {\n    return a;\n}\nfunction f() {\n    sink(id(source()));\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/function_return_ignores_the_argument",
+  "language": "javascript",
+  "code": "function id(a) {\n    return 0;\n}\nfunction f() {\n    sink(id(source()));\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "javascript-calls/function_declared_after_the_call",
+  "language": "javascript",
+  "code": "function f() {\n    sink(id(source()));\n}\nfunction id(a) {\n    return a;\n}\n",
+  "sinkLine": 2,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/function_expression",
+  "language": "javascript",
+  "code": "var id = function (a) {\n    return a;\n};\nfunction f() {\n    sink(id(source()));\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/arrow_function",
+  "language": "javascript",
+  "code": "const id = (a) =\u003e {\n    return a;\n};\nfunction f() {\n    sink(id(source()));\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/arrow_function_expression_body",
+  "language": "javascript",
+  "code": "const id = (a) =\u003e a;\nfunction f() {\n    sink(id(source()));\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/argument_reaches_the_sink_in_the_callee",
+  "language": "javascript",
+  "code": "function show(a) {\n    sink(a);\n}\nfunction f() {\n    show(source());\n}\n",
+  "sinkLine": 2,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/constant_argument_does_not",
+  "language": "javascript",
+  "code": "function show(a) {\n    sink(a);\n}\nfunction f() {\n    source();\n    show(0);\n}\n",
+  "sinkLine": 2,
+  "want": false
+ },
+ {
+  "id": "javascript-calls/second_parameter",
+  "language": "javascript",
+  "code": "function pick(a, b) {\n    return b;\n}\nfunction f() {\n    sink(pick(1, source()));\n}\n",
+  "sinkLine": 5,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/first_parameter_is_not_the_second",
+  "language": "javascript",
+  "code": "function pick(a, b) {\n    return a;\n}\nfunction f() {\n    sink(pick(1, source()));\n}\n",
+  "sinkLine": 5,
+  "want": false
+ },
+ {
+  "id": "javascript-calls/recursion",
+  "language": "javascript",
+  "code": "function rec(a, n) {\n    if (n == 0) return a;\n    return rec(a, n - 1);\n}\nfunction f() {\n    sink(rec(source(), 3));\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/nested_calls",
+  "language": "javascript",
+  "code": "function id(a) {\n    return a;\n}\nfunction twice(a) {\n    return id(id(a));\n}\nfunction f() {\n    sink(twice(source()));\n}\n",
+  "sinkLine": 8,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/method_call",
+  "language": "javascript",
+  "code": "class Box {\n    get(a) {\n        return a;\n    }\n}\nfunction f(b) {\n    sink(b.get(source()));\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/method_ignores_the_argument",
+  "language": "javascript",
+  "code": "class Box {\n    get(a) {\n        return 0;\n    }\n}\nfunction f(b) {\n    sink(b.get(source()));\n}\n",
+  "sinkLine": 7,
+  "want": false
+ },
+ {
+  "id": "javascript-calls/object_literal_method",
+  "language": "javascript",
+  "code": "var util = {\n    id: function (a) {\n        return a;\n    }\n};\nfunction f() {\n    sink(util.id(source()));\n}\n",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/constructor_stores_a_field",
+  "language": "javascript",
+  "code": "class Box {\n    constructor(v) {\n        this.v = v;\n    }\n    get() {\n        return this.v;\n    }\n}\nfunction f() {\n    var b = new Box(source());\n    sink(b.get());\n}\n",
+  "sinkLine": 11,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/setter_and_getter",
+  "language": "javascript",
+  "code": "class Box {\n    set(v) {\n        this.v = v;\n    }\n    get() {\n        return this.v;\n    }\n}\nfunction f() {\n    var b = new Box();\n    b.set(source());\n    sink(b.get());\n}\n",
+  "sinkLine": 12,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/function_constructor",
+  "language": "javascript",
+  "code": "function Box(v) {\n    this.v = v;\n}\nfunction f() {\n    var b = new Box(source());\n    sink(b.v);\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/closure_reads_a_captured_variable",
+  "language": "javascript",
+  "code": "function f() {\n    var x = source();\n    var show = function () {\n        sink(x);\n    };\n    show();\n}\n",
+  "sinkLine": 4,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/closure_returns_a_captured_variable",
+  "language": "javascript",
+  "code": "function make(x) {\n    return function () {\n        return x;\n    };\n}\nfunction f() {\n    var get = make(source());\n    sink(get());\n}\n",
+  "sinkLine": 8,
+  "want": false
+ },
+ {
+  "id": "javascript-calls/callback_argument",
+  "language": "javascript",
+  "code": "function each(fn, v) {\n    fn(v);\n}\nfunction f() {\n    each(function (a) {\n        sink(a);\n    }, source());\n}\n",
+  "sinkLine": 6,
+  "want": false
+ },
+ {
+  "id": "javascript-calls/module_variable",
+  "language": "javascript",
+  "code": "var shared = 0;\nfunction put() {\n    shared = source();\n}\nfunction get() {\n    sink(shared);\n}\n",
+  "sinkLine": 6,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/parameter_is_a_fresh_variable",
+  "language": "javascript",
+  "code": "function g(x) {\n    x = 0;\n    sink(x);\n}\nfunction f() {\n    g(source());\n}\n",
+  "sinkLine": 3,
+  "want": false
+ },
+ {
+  "id": "javascript-calls/unresolved_call_passes_its_arguments",
+  "language": "javascript",
+  "code": "function f() {\n    var x = lib.run(source());\n    sink(x);\n}\n",
+  "sinkLine": 3,
+  "want": true
+ },
+ {
+  "id": "javascript-calls/require_is_unresolved",
+  "language": "javascript",
+  "code": "function f() {\n    var m = require('m');\n    sink(m.run(source()));\n}\n",
+  "sinkLine": 3,
+  "want": true
+ }
+]

@@ -1,0 +1,991 @@
+{
+  "goern": "/path/to/goern/bin/goern",
+  "joern_dist": "/private/tmp/goern-joern-v4.0.690/joern-cli",
+  "cases": [
+    {
+      "id": "java/assignment",
+      "language": "java",
+      "code": "static void f() {\n    int x = source();\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/constant_is_not_tainted",
+      "language": "java",
+      "code": "static void f() {\n    int x = 0;\n    source();\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/overwritten",
+      "language": "java",
+      "code": "static void f() {\n    int x = source();\n    x = 0;\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/if_branch",
+      "language": "java",
+      "code": "static void f(boolean c) {\n    int x = 0;\n    if (c) {\n        x = source();\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/both_branches_overwrite",
+      "language": "java",
+      "code": "static void f(boolean c) {\n    int x = source();\n    if (c) { x = 0; } else { x = 1; }\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/else_if_chain",
+      "language": "java",
+      "code": "static void f(boolean c, boolean d) {\n    int x = 0;\n    if (c) { x = 1; } else if (d) { x = source(); } else { x = 2; }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/while_may_not_run",
+      "language": "java",
+      "code": "static void f(boolean c) {\n    int x = source();\n    while (c) { x = 0; }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/while_sets_the_value",
+      "language": "java",
+      "code": "static void f(boolean c) {\n    int x = 0;\n    while (c) { x = source(); }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/for_loop_body",
+      "language": "java",
+      "code": "static void f(int n) {\n    int x = 0;\n    for (int i = 0; i < n; i++) {\n        x = source();\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/for_may_not_run",
+      "language": "java",
+      "code": "static void f(int n) {\n    int x = source();\n    for (int i = 0; i < n; i++) { x = 0; }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/for_initializer_reads_the_value",
+      "language": "java",
+      "code": "static void f(int n) {\n    int x = 0;\n    for (x = source(); n > 0; n--) { }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/for_initializer_runs_first",
+      "language": "java",
+      "code": "static void f(int n) {\n    int x = source();\n    for (x = 0; n > 0; n--) { }\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/for_without_condition",
+      "language": "java",
+      "code": "static void f() {\n    int x = 0;\n    for (;;) {\n        x = source();\n        break;\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/for_update_runs_after_the_body",
+      "language": "java",
+      "code": "static void f(int n) {\n    int x = 0;\n    for (int i = 0; i < n; x = source()) {\n        sink(x);\n        i++;\n    }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/for_update_does_not_run_before_the_body",
+      "language": "java",
+      "code": "static void f(int n) {\n    int x = 0;\n    for (int i = 0; i < 1; x = source()) {\n        sink(x);\n        break;\n    }\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/do_runs_at_least_once",
+      "language": "java",
+      "code": "static void f(boolean c) {\n    int x = source();\n    do { x = 0; } while (c);\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/do_value_in_condition",
+      "language": "java",
+      "code": "static void f(boolean c) {\n    int x = 0;\n    do { x = source(); } while (c);\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/break_leaves_the_loop",
+      "language": "java",
+      "code": "static void f(boolean c) {\n    int x = 0;\n    while (c) {\n        x = source();\n        break;\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/code_after_break_is_dead",
+      "language": "java",
+      "code": "static void f(boolean c) {\n    int x = 0;\n    while (c) {\n        x = source();\n        break;\n        x = 0;\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/continue_goes_on",
+      "language": "java",
+      "code": "static void f(int n) {\n    int x = 0;\n    for (int i = 0; i < n; i++) {\n        if (i > 1) continue;\n        x = source();\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/labeled_break_leaves_both_loops",
+      "language": "java",
+      "code": "static void f(boolean c) {\n    int x = source();\n    outer: do {\n        for (;;) { break outer; }\n        x = 0;\n    } while (c);\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "java/unlabeled_break_leaves_one_loop",
+      "language": "java",
+      "code": "static void f(boolean c) {\n    int x = source();\n    do {\n        for (;;) { break; }\n        x = 0;\n    } while (c);\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/labeled_continue_skips_the_rest",
+      "language": "java",
+      "code": "static void f(int n) {\n    int x = 0;\n    outer: for (int i = 0; i < n; i++) {\n        for (;;) { continue outer; }\n        x = source();\n    }\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/switch_case",
+      "language": "java",
+      "code": "static void f(int n) {\n    int x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n        break;\n    default:\n        x = 0;\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/switch_all_cases_overwrite",
+      "language": "java",
+      "code": "static void f(int n) {\n    int x = source();\n    switch (n) {\n    case 1:\n        x = 0;\n        break;\n    default:\n        x = 1;\n    }\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/switch_without_default_may_skip",
+      "language": "java",
+      "code": "static void f(int n) {\n    int x = source();\n    switch (n) {\n    case 1:\n        x = 0;\n        break;\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/switch_fallthrough",
+      "language": "java",
+      "code": "static void f(int n) {\n    int x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n    case 2:\n        sink(x);\n    }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/switch_break_stops_fallthrough",
+      "language": "java",
+      "code": "static void f(int n) {\n    int x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n        break;\n    case 2:\n        sink(x);\n    }\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/switch_rule_does_not_fall_through",
+      "language": "java",
+      "code": "static void f(int n) {\n    int x = 0;\n    switch (n) {\n    case 1 -> x = source();\n    case 2 -> sink(x);\n    default -> x = 1;\n    }\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": true
+    },
+    {
+      "id": "java/switch_rule_value",
+      "language": "java",
+      "code": "static void f(int n) {\n    int x = 0;\n    switch (n) {\n    case 1 -> x = source();\n    default -> x = 1;\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "java/early_return_leaves",
+      "language": "java",
+      "code": "static int f(boolean c) {\n    int x = source();\n    if (c) return 0;\n    sink(x);\n    return 1;\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/increment_reads_and_defines",
+      "language": "java",
+      "code": "static void f() {\n    int x = source();\n    x++;\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/compound_assignment",
+      "language": "java",
+      "code": "static void f() {\n    int x = 0;\n    x += source();\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/sibling_blocks_reuse_a_name",
+      "language": "java",
+      "code": "static void f() {\n    {\n        int y = source();\n    }\n    {\n        int y = 0;\n        sink(y);\n    }\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/outer_variable_after_the_block",
+      "language": "java",
+      "code": "static void f() {\n    int x = source();\n    {\n        int y = 0;\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/ternary_takes_the_branches",
+      "language": "java",
+      "code": "static void f(boolean c) {\n    int x = c ? source() : 0;\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/cast_keeps_the_value",
+      "language": "java",
+      "code": "static void f() {\n    long x = (long) source();\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/string_concatenation",
+      "language": "java",
+      "code": "static void f() {\n    String s = \"a\" + source();\n    sink(s);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/array_element",
+      "language": "java",
+      "code": "static void f() {\n    int[] a = new int[4];\n    a[0] = source();\n    sink(a[0]);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/other_array_element",
+      "language": "java",
+      "code": "static void f() {\n    int[] a = new int[4];\n    a[0] = source();\n    sink(a[1]);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/whole_array_sees_its_elements",
+      "language": "java",
+      "code": "static void f() {\n    int[] a = new int[4];\n    a[0] = source();\n    sink(a);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/try_catch",
+      "language": "java",
+      "code": "static void f() {\n    int x = 0;\n    try { x = source(); throw new RuntimeException(); } catch (RuntimeException e) { sink(x); }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "java/try_normal_path",
+      "language": "java",
+      "code": "static void f() {\n    int x = 0;\n    try { x = source(); } catch (RuntimeException e) { x = 1; }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/try_finally",
+      "language": "java",
+      "code": "static void f() {\n    int x = 0;\n    try { x = source(); } finally { sink(x); }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/catch_parameter_is_not_the_value",
+      "language": "java",
+      "code": "static void f() {\n    int x = source();\n    try { x = 0; } catch (RuntimeException e) { sink(e); }\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/enhanced_for_value_before_the_loop",
+      "language": "java",
+      "code": "static void f(java.util.List<String> items) {\n    String x = source();\n    for (String item : items) { sink(x); }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/enhanced_for_element",
+      "language": "java",
+      "code": "static void f() {\n    java.util.List<String> items = source();\n    for (String item : items) { sink(item); }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/enhanced_for_array_element",
+      "language": "java",
+      "code": "static void f() {\n    String[] items = source();\n    for (String item : items) { sink(item); }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/enhanced_for_unrelated_collection",
+      "language": "java",
+      "code": "static void f() {\n    java.util.List<String> items = new java.util.ArrayList<>();\n    source();\n    for (String item : items) { sink(item); }\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/static_return_value",
+      "language": "java",
+      "code": "static int id(int a) {\n    return a;\n}\nstatic void f() {\n    sink(id(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/static_return_ignores_the_argument",
+      "language": "java",
+      "code": "static int id(int a) {\n    return 0;\n}\nstatic void f() {\n    sink(id(source()));\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/instance_method",
+      "language": "java",
+      "code": "int id(int a) {\n    return a;\n}\nvoid f() {\n    sink(id(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/qualified_static_call",
+      "language": "java",
+      "code": "static int id(int a) {\n    return a;\n}\nstatic void f() {\n    sink($C.id(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/overload_by_arity",
+      "language": "java",
+      "code": "static int pick(int a) {\n    return a;\n}\nstatic int pick(int a, int b) {\n    return 0;\n}\nstatic void f() {\n    sink(pick(1, source()));\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/overload_by_arity_flows",
+      "language": "java",
+      "code": "static int pick(int a) {\n    return 0;\n}\nstatic int pick(int a, int b) {\n    return b;\n}\nstatic void f() {\n    sink(pick(1, source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/overload_by_declared_type",
+      "language": "java",
+      "code": "static int pick(String a) {\n    return 0;\n}\nstatic int pick(int a) {\n    return a;\n}\nstatic void f() {\n    int x = source();\n    sink(pick(x));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/overload_by_declared_type_other",
+      "language": "java",
+      "code": "static int pick(String a) {\n    return a.length();\n}\nstatic int pick(int a) {\n    return 0;\n}\nstatic void f() {\n    int x = source();\n    sink(pick(x));\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/varargs",
+      "language": "java",
+      "code": "static String first(String... xs) {\n    return xs[0];\n}\nstatic void f() {\n    sink(first(source(), \"a\"));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/recursion",
+      "language": "java",
+      "code": "static int rec(int a, int n) {\n    if (n == 0) return a;\n    return rec(a, n - 1);\n}\nstatic void f() {\n    sink(rec(source(), 3));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/argument_reaches_the_sink_in_the_callee",
+      "language": "java",
+      "code": "static void show(int a) {\n    sink(a);\n}\nstatic void f() {\n    show(source());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/constant_argument_does_not",
+      "language": "java",
+      "code": "static void show(int a) {\n    sink(a);\n}\nstatic void f() {\n    source();\n    show(0);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/callee_stores_into_the_parameter_field",
+      "language": "java",
+      "code": "static class Box { int v; }\nstatic void fill(Box b) {\n    b.v = source();\n}\nstatic void f() {\n    Box b = new Box();\n    fill(b);\n    sink(b.v);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/callee_stores_a_constant",
+      "language": "java",
+      "code": "static class Box { int v; }\nstatic void fill(Box b) {\n    b.v = 0;\n}\nstatic void f() {\n    Box b = new Box();\n    source();\n    fill(b);\n    sink(b.v);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/callee_fills_the_array",
+      "language": "java",
+      "code": "static void fill(int[] a) {\n    a[0] = source();\n}\nstatic void f() {\n    int[] a = new int[2];\n    fill(a);\n    sink(a[0]);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/field_through_methods",
+      "language": "java",
+      "code": "int v;\nvoid set(int x) {\n    v = x;\n}\nint get() {\n    return v;\n}\nvoid f() {\n    set(source());\n    sink(get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/field_constant",
+      "language": "java",
+      "code": "int v;\nvoid set(int x) {\n    v = x;\n}\nint get() {\n    return v;\n}\nvoid f() {\n    source();\n    set(0);\n    sink(get());\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/this_field_same_method",
+      "language": "java",
+      "code": "int v;\nint w;\nvoid f() {\n    this.v = source();\n    sink(this.v);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/other_field_flows_through_the_call_receiver",
+      "language": "java",
+      "code": "int v;\nint w;\nvoid f() {\n    this.v = source();\n    sink(this.w);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/field_by_simple_name",
+      "language": "java",
+      "code": "int v;\nvoid f() {\n    v = source();\n    sink(v);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/field_overwritten",
+      "language": "java",
+      "code": "int v;\nvoid f() {\n    v = source();\n    v = 0;\n    sink(v);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/field_of_an_object",
+      "language": "java",
+      "code": "static class Box { int v; }\nstatic void f() {\n    Box b = new Box();\n    b.v = source();\n    sink(b.v);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/field_of_another_object",
+      "language": "java",
+      "code": "static class Box { int v; }\nstatic void f() {\n    Box a = new Box();\n    Box b = new Box();\n    a.v = source();\n    sink(b.v);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/field_of_the_object_written_by_a_method",
+      "language": "java",
+      "code": "static class Box {\n    int v;\n    void set(int x) { v = x; }\n}\nstatic void f() {\n    Box b = new Box();\n    b.set(source());\n    sink(b.v);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/static_field_same_method",
+      "language": "java",
+      "code": "static int g;\nstatic void f() {\n    g = source();\n    sink(g);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/static_field_overwritten",
+      "language": "java",
+      "code": "static int g;\nstatic void f() {\n    g = source();\n    g = 0;\n    sink(g);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/static_field_through_methods",
+      "language": "java",
+      "code": "static int g;\nstatic void put(int x) {\n    g = x;\n}\nstatic int take() {\n    return g;\n}\nstatic void f() {\n    put(source());\n    sink(take());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "java/static_field_qualified",
+      "language": "java",
+      "code": "static int g;\nstatic void f() {\n    $C.g = source();\n    sink($C.g);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/static_field_constant",
+      "language": "java",
+      "code": "static int g;\nstatic void put(int x) {\n    g = x;\n}\nstatic int take() {\n    return g;\n}\nstatic void f() {\n    source();\n    put(0);\n    sink(take());\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/initializer_of_a_field",
+      "language": "java",
+      "code": "int v = source();\nvoid f() {\n    sink(v);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "java/constructor",
+      "language": "java",
+      "code": "static class P {\n    int v;\n    P(int x) { v = x; }\n    int get() { return v; }\n}\nstatic void f() {\n    P p = new P(source());\n    sink(p.get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/constructor_constant",
+      "language": "java",
+      "code": "static class P {\n    int v;\n    P(int x) { v = x; }\n    int get() { return v; }\n}\nstatic void f() {\n    source();\n    P p = new P(0);\n    sink(p.get());\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/constructor_chain_through_this",
+      "language": "java",
+      "code": "static class P {\n    int v;\n    P(int x) { v = x; }\n    P() { this(source()); }\n    int get() { return v; }\n}\nstatic void f() {\n    sink(new P().get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/fluent_setter",
+      "language": "java",
+      "code": "static class Box {\n    int v;\n    Box set(int x) { v = x; return this; }\n    int get() { return v; }\n}\nstatic void f() {\n    Box b = new Box().set(source());\n    sink(b.get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/inherited_method",
+      "language": "java",
+      "code": "static class B {\n    int v;\n    void set(int x) { v = x; }\n    int get() { return v; }\n}\nstatic class D extends B { }\nstatic void f() {\n    D d = new D();\n    d.set(source());\n    sink(d.get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/override_is_reached",
+      "language": "java",
+      "code": "static class B {\n    int get() { return 0; }\n}\nstatic class D extends B {\n    int get() { return source(); }\n}\nstatic void f(B b) {\n    sink(b.get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/override_in_an_unrelated_class_is_not",
+      "language": "java",
+      "code": "static class B {\n    int get() { return 0; }\n}\nstatic class D {\n    int get() { return source(); }\n}\nstatic void f(B b) {\n    sink(b.get());\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/interface_dispatch",
+      "language": "java",
+      "code": "interface I {\n    int get();\n}\nstatic class Impl implements I {\n    public int get() { return source(); }\n}\nstatic void f(I i) {\n    sink(i.get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/super_call",
+      "language": "java",
+      "code": "static class B {\n    int get(int x) { return x; }\n}\nstatic class D extends B {\n    int get(int x) { return super.get(x); }\n}\nstatic void f(D d) {\n    sink(d.get(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/anonymous_class_captures",
+      "language": "java",
+      "code": "static void f() {\n    final int x = source();\n    Runnable r = new Runnable() {\n        public void run() { sink(x); }\n    };\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "java/lambda_captures",
+      "language": "java",
+      "code": "static void f() {\n    int x = source();\n    Runnable r = () -> sink(x);\n    r.run();\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/lambda_parameter",
+      "language": "java",
+      "code": "static void f() {\n    java.util.function.Function<Integer, Integer> g = a -> { sink(a); return a; };\n    g.apply(source());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "java/lambda_result",
+      "language": "java",
+      "code": "static void f() {\n    java.util.function.Function<Integer, Integer> g = a -> a;\n    sink(g.apply(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/lambda_ignores_its_argument",
+      "language": "java",
+      "code": "static void f() {\n    java.util.function.Function<Integer, Integer> g = a -> 0;\n    sink(g.apply(source()));\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": true
+    },
+    {
+      "id": "java/lambda_passed_to_a_method",
+      "language": "java",
+      "code": "static int twice(java.util.function.Function<Integer, Integer> g, int v) {\n    return g.apply(v);\n}\nstatic void f() {\n    sink(twice(a -> a, source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/unresolved_call_is_assumed_to_store",
+      "language": "java",
+      "code": "static void f() {\n    StringBuilder sb = new StringBuilder();\n    sb.append(source());\n    sink(sb.toString());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/unresolved_call_result",
+      "language": "java",
+      "code": "static void f() {\n    String s = source();\n    sink(s.trim());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/library_split_receiver",
+      "language": "java",
+      "code": "static void f() {\n    String s = source();\n    String[] parts = s.split(\",\");\n    sink(parts[0]);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/library_compare_to_receiver",
+      "language": "java",
+      "code": "static void f() {\n    String s = source();\n    int c = s.compareTo(\"x\");\n    sink(c);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/library_println_does_not_store",
+      "language": "java",
+      "code": "static void f(java.io.PrintStream out) {\n    String s = source();\n    out.println(s);\n    sink(out);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/library_print_does_not_store",
+      "language": "java",
+      "code": "static void f(java.io.PrintStream out) {\n    String s = source();\n    out.print(s);\n    sink(out);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/list_add_and_get",
+      "language": "java",
+      "code": "static void f() {\n    java.util.List<String> l = new java.util.ArrayList<>();\n    l.add(source());\n    sink(l.get(0));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/list_without_the_value",
+      "language": "java",
+      "code": "static void f() {\n    java.util.List<String> l = new java.util.ArrayList<>();\n    source();\n    l.add(\"x\");\n    sink(l.get(0));\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/map_put_and_get",
+      "language": "java",
+      "code": "static void f() {\n    java.util.Map<String, String> m = new java.util.HashMap<>();\n    m.put(\"k\", source());\n    sink(m.get(\"k\"));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/static_method_of_the_library",
+      "language": "java",
+      "code": "static void f() {\n    String s = source();\n    int n = Integer.parseInt(s);\n    sink(n);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/string_format",
+      "language": "java",
+      "code": "static void f() {\n    String s = source();\n    sink(String.format(\"%s\", s));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/string_builder_chain",
+      "language": "java",
+      "code": "static void f() {\n    String s = source();\n    sink(new StringBuilder().append(s).append(1).toString());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/getter_of_another_class",
+      "language": "java",
+      "code": "static class Box {\n    private String v;\n    Box(String v) { this.v = v; }\n    String get() { return v; }\n}\nstatic void f() {\n    Box b = new Box(source());\n    sink(b.get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/two_objects_through_the_same_methods",
+      "language": "java",
+      "code": "static class Box {\n    private String v;\n    void set(String v) { this.v = v; }\n    String get() { return v; }\n}\nstatic void f() {\n    Box a = new Box();\n    Box b = new Box();\n    a.set(source());\n    b.set(\"x\");\n    sink(b.get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "java/super_constructor_stores_the_field",
+      "language": "java",
+      "code": "static class B {\n    protected int v;\n    B(int x) { v = x; }\n}\nstatic class D extends B {\n    D(int x) { super(x); }\n    int get() { return v; }\n}\nstatic void f() {\n    sink(new D(source()).get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "java/nested_class_reads_the_outer_field",
+      "language": "java",
+      "code": "int v;\nclass In {\n    int get() { return v; }\n}\nvoid f() {\n    v = source();\n    sink(new In().get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "java/enum_value_of_the_field",
+      "language": "java",
+      "code": "enum E {\n    X(1), Y(2);\n    final int n;\n    E(int n) { this.n = n; }\n    int get() { return n; }\n}\nstatic void f() {\n    source();\n    sink(E.X.get());\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/interface_default_method",
+      "language": "java",
+      "code": "interface I {\n    default int twice(int x) { return x + x; }\n}\nstatic class C implements I { }\nstatic void f() {\n    sink(new C().twice(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/static_nested_constant",
+      "language": "java",
+      "code": "static final String K = \"k\";\nstatic void f() {\n    source();\n    sink(K);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/array_of_objects",
+      "language": "java",
+      "code": "static void f() {\n    String[] a = new String[2];\n    a[0] = source();\n    a[1] = \"x\";\n    sink(a[0]);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/array_element_overwritten_by_another_index",
+      "language": "java",
+      "code": "static void f() {\n    String[] a = new String[2];\n    a[0] = source();\n    a[1] = \"x\";\n    sink(a[1]);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "java/try_with_resources_value",
+      "language": "java",
+      "code": "static void f() throws Exception {\n    try (java.io.StringReader r = new java.io.StringReader(source())) {\n        sink(r);\n    }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/ternary_in_an_argument",
+      "language": "java",
+      "code": "static void f(boolean c) {\n    sink(c ? source() : \"x\");\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/compound_string_append",
+      "language": "java",
+      "code": "static void f() {\n    String s = \"a\";\n    s += source();\n    sink(s);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/synchronized_block",
+      "language": "java",
+      "code": "static void f(Object lock) {\n    int x = source();\n    synchronized (lock) { sink(x); }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/return_in_a_loop",
+      "language": "java",
+      "code": "static int f(int n) {\n    for (int i = 0; i < n; i++) {\n        if (i > 3) return source();\n    }\n    return 0;\n}\nstatic void g() {\n    sink(f(5));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/cast_of_an_object",
+      "language": "java",
+      "code": "static void f() {\n    Object o = source();\n    String s = (String) o;\n    sink(s);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/instance_initializer_through_the_constructor",
+      "language": "java",
+      "code": "int v = 1;\nint w;\n$C() { w = source(); }\nint get() { return w; }\nstatic void f() {\n    sink(new $C().get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "java/library_split_delimiter",
+      "language": "java",
+      "code": "static void f() {\n    String d = source();\n    String[] parts = \"a,b\".split(d);\n    sink(parts[0]);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    }
+  ],
+  "java_batches": 18
+}

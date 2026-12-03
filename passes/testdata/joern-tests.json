@@ -1,0 +1,65 @@
+[
+ {
+  "id": "joern-tests/DataFlowTest28/find_source_in_caller",
+  "source": "DataFlowTests.scala",
+  "code": "int bar() {\n int x = source();\n foo(x);\n}\n\nvoid foo(int y) {\n  sink(y);\n}",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "joern-tests/DataFlowTest29/find_source_in_callee",
+  "source": "DataFlowTests.scala",
+  "code": "int bar() {\n  return source();\n}\n\nvoid foo(int y) {\n  int y = bar();\n  sink(y);\n}",
+  "sinkLine": 7,
+  "want": true
+ },
+ {
+  "id": "joern-tests/field_sensitivity_on_simplified_struct_members/flow_through_buf_only_not_len",
+  "source": "StructAliasDataflowTests.scala",
+  "code": "struct Data { char *buf; int len; };\nchar *source();\nvoid sink(char *str);\n\nint main() {\n  struct Data d;\n  d.buf = source();\n  d.len = 10;\n  sink(d.buf);\n  return 0;\n}",
+  "sinkLine": 9,
+  "want": true
+ },
+ {
+  "id": "joern-tests/reassignment_drops_stale_pointer_alias/not_report_flow_after_pointer_reassignment",
+  "source": "StructAliasDataflowTests.scala",
+  "code": "struct S1 { int f; };\nstruct S2 { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S1 s1;\n  struct S2 s2;\n  struct S1 *p;\n  p = &s1;\n  p = &s2;\n  p->f = source();\n  sink(s1.f);\n}",
+  "sinkLine": 13,
+  "want": false
+ },
+ {
+  "id": "joern-tests/repeated_address_of_the_same_struct_keeps_the_alias/flow_when_every_assignment_takes_the_address_of_the_same_variable",
+  "source": "StructAliasDataflowTests.scala",
+  "code": "struct S { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S s;\n  struct S *p;\n  p = &s;\n  p->f = source();\n  p = &s;\n  sink(s.f);\n}",
+  "sinkLine": 11,
+  "want": true
+ },
+ {
+  "id": "joern-tests/shadowed_pointer_alias_stays_on_the_inner_variable/flow_from_the_inner_pointer_write_to_the_struct_field",
+  "source": "StructAliasDataflowTests.scala",
+  "code": "struct S { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S s;\n  struct S *p;\n  {\n    struct S *p = &s;\n    p->f = source();\n  }\n  sink(s.f);\n}",
+  "sinkLine": 12,
+  "want": true
+ },
+ {
+  "id": "joern-tests/outer_pointer_does_not_inherit_an_inner_alias/not_flow_from_the_outer_pointer_write_into_the_inner_alias_target",
+  "source": "StructAliasDataflowTests.scala",
+  "code": "struct S { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S s;\n  struct S *p;\n  {\n    struct S *p = &s;\n  }\n  p->f = source();\n  sink(s.f);\n}",
+  "sinkLine": 12,
+  "want": false
+ },
+ {
+  "id": "joern-tests/outer_pointer_read_does_not_use_an_inner_alias/not_flow_from_the_struct_write_into_the_outer_pointer_read",
+  "source": "StructAliasDataflowTests.scala",
+  "code": "struct S { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S s;\n  struct S *p;\n  {\n    struct S *p = &s;\n  }\n  s.f = source();\n  sink(p->f);\n}",
+  "sinkLine": 12,
+  "want": false
+ },
+ {
+  "id": "joern-tests/inner_pointer_write_does_not_reach_an_outer_pointer_read/not_flow_across_shadowed_pointer_names",
+  "source": "StructAliasDataflowTests.scala",
+  "code": "struct S { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S s;\n  struct S *p;\n  {\n    struct S *p = &s;\n    p->f = source();\n  }\n  sink(p->f);\n}",
+  "sinkLine": 12,
+  "want": false
+ }
+]

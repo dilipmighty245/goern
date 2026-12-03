@@ -1,0 +1,367 @@
+{
+ "c/DataFlowTests/DataFlowTest10_Pointer_deref_vs_array_access_actually_find_flows#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no METHOD node for a function that is only declared or only called, so `cpg.method.name(...)` (its parameters or its methodReturn) selects nothing; Joern's FunctionDeclNodePass and MethodStubCreator create them (docs/gaps.md: external method stubs)"
+ },
+ "c/DataFlowTests/DataFlowTest11_PathUnfolding_with_allFlows_work_as_expected#0": {
+  "class": "b",
+  "level": "shorter",
+  "reason": "Joern keeps the longest path between a source and a sink, Goern the shortest representative (docs/gaps.md)"
+ },
+ "c/DataFlowTests/DataFlowTest14_flow_with_pointers#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no METHOD node for a function that is only declared or only called, so `cpg.method.name(...)` (its parameters or its methodReturn) selects nothing; Joern's FunctionDeclNodePass and MethodStubCreator create them (docs/gaps.md: external method stubs)"
+ },
+ "c/DataFlowTests/DataFlowTest15_flow_from_function_call_argument#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no METHOD node for a function that is only declared or only called, so `cpg.method.name(...)` (its parameters or its methodReturn) selects nothing; Joern's FunctionDeclNodePass and MethodStubCreator create them (docs/gaps.md: external method stubs); the source is also a use (see DataFlowTest18)"
+ },
+ "c/DataFlowTests/DataFlowTest18_flow_with_nested_if_statements_from_method_return_to_a#0": {
+  "class": "b",
+  "level": "mismatch",
+  "reason": "the source is a use (an argument of a call); Joern's reaching definitions treat call arguments as definitions, so the flow continues from a use to the later uses of the variable, Goern's definitions are assignments, parameters and output arguments only"
+ },
+ "c/DataFlowTests/DataFlowTest1_find_flows_to_arguments_of_free#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no METHOD node for a function that is only declared or only called, so `cpg.method.name(...)` (its parameters or its methodReturn) selects nothing; Joern's FunctionDeclNodePass and MethodStubCreator create them (docs/gaps.md: external method stubs)"
+ },
+ "c/DataFlowTests/DataFlowTest1_find_flows_to_free#0": {
+  "class": "b",
+  "level": "count",
+  "reason": "Joern counts the paths of 5 flows to the argument of `free`, Goern reports one shortest representative per source, sink and call context (4)"
+ },
+ "c/DataFlowTests/DataFlowTest20_flow_chain_from_function_argument_of_foo_to_a#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no METHOD node for a function that is only declared or only called, so `cpg.method.name(...)` (its parameters or its methodReturn) selects nothing; Joern's FunctionDeclNodePass and MethodStubCreator create them (docs/gaps.md: external method stubs)"
+ },
+ "c/DataFlowTests/DataFlowTest24_flow_with_short_hand_assignment_operator#0": {
+  "class": "b",
+  "level": "shorter",
+  "reason": "Joern keeps the longest path between a source and a sink, Goern the shortest representative (docs/gaps.md)"
+ },
+ "c/DataFlowTests/DataFlowTest25_flow_after_short_hand_assignment#0": {
+  "class": "b",
+  "level": "shorter",
+  "reason": "Joern keeps the longest path between a source and a sink, Goern the shortest representative (docs/gaps.md)"
+ },
+ "c/DataFlowTests/DataFlowTest29_allow_using_formal_parameters_as_sink#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no METHOD node for a function that is only declared or only called, so `cpg.method.name(...)` (its parameters or its methodReturn) selects nothing; Joern's FunctionDeclNodePass and MethodStubCreator create them (docs/gaps.md: external method stubs)"
+ },
+ "c/DataFlowTests/DataFlowTest33_find_flow#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no METHOD node for a function that is only declared or only called, so `cpg.method.name(...)` (its parameters or its methodReturn) selects nothing; Joern's FunctionDeclNodePass and MethodStubCreator create them (docs/gaps.md: external method stubs)"
+ },
+ "c/DataFlowTests/DataFlowTest34_find_flows_pointer_to_struct_arrows_vs_star_dot#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no METHOD node for a function that is only declared or only called, so `cpg.method.name(...)` (its parameters or its methodReturn) selects nothing; Joern's FunctionDeclNodePass and MethodStubCreator create them (docs/gaps.md: external method stubs)"
+ },
+ "c/DataFlowTests/DataFlowTest35_handle_deref_vs_array_access_correctly#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no METHOD node for a function that is only declared or only called, so `cpg.method.name(...)` (its parameters or its methodReturn) selects nothing; Joern's FunctionDeclNodePass and MethodStubCreator create them (docs/gaps.md: external method stubs)"
+ },
+ "c/DataFlowTests/DataFlowTest37_report_flow_if_address_passed_to_source#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no METHOD node for a function that is only declared or only called, so `cpg.method.name(...)` (its parameters or its methodReturn) selects nothing; Joern's FunctionDeclNodePass and MethodStubCreator create them (docs/gaps.md: external method stubs)"
+ },
+ "c/DataFlowTests/DataFlowTest38_not_report_flow#1": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no METHOD node for a function that is only declared or only called, so `cpg.method.name(...)` (its parameters or its methodReturn) selects nothing; Joern's FunctionDeclNodePass and MethodStubCreator create them (docs/gaps.md: external method stubs)"
+ },
+ "c/DataFlowTests/DataFlowTest40_find_that_there_is_a_flow_from_y_1_to_exit_node#0": {
+  "class": "b",
+  "level": "mismatch",
+  "reason": "Joern's own comment: the assignment `y = 1` flows to the exit node of a method without return, so the literal reaches it even after `y` is assigned again; Goern has no flow into the exit node of a method without a return"
+ },
+ "c/DataFlowTests/DataFlowTest42_block_flow_even_if_variable_decl_cannot_be_found#1": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no METHOD node for a function that is only declared or only called, so `cpg.method.name(...)` (its parameters or its methodReturn) selects nothing; Joern's FunctionDeclNodePass and MethodStubCreator create them (docs/gaps.md: external method stubs)"
+ },
+ "c/DataFlowTests/DataFlowTest44_find_flow_from_outer_params_to_inner_params#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no METHOD node for a function that is only declared or only called, so `cpg.method.name(...)` (its parameters or its methodReturn) selects nothing; Joern's FunctionDeclNodePass and MethodStubCreator create them (docs/gaps.md: external method stubs)"
+ },
+ "c/DataFlowTests/DataFlowTest53_find_that_flow_is_blocked_by_assignment#1": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "the program (`int x.y = source();`) is not valid C: CDT recovers from it, tree-sitter produces an ERROR node and no flow"
+ },
+ "c/DataFlowTests/DataFlowTest55_find_flows_to_arguments_of_free#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no METHOD node for a function that is only declared or only called, so `cpg.method.name(...)` (its parameters or its methodReturn) selects nothing; Joern's FunctionDeclNodePass and MethodStubCreator create them (docs/gaps.md: external method stubs)"
+ },
+ "c/DataFlowTests/DataFlowTest55_find_flows_to_free#0": {
+  "class": "b",
+  "level": "count",
+  "reason": "Joern counts the paths of 5 flows to the argument of `free`, Goern reports one shortest representative per source, sink and call context (4)"
+ },
+ "c/DataFlowTests/DataFlowTest8_Exclusions_behind_over_taint_not_kill_flows#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no METHOD node for a function that is only declared or only called, so `cpg.method.name(...)` (its parameters or its methodReturn) selects nothing; Joern's FunctionDeclNodePass and MethodStubCreator create them (docs/gaps.md: external method stubs)"
+ },
+ "c/DataFlowTests/DataFlowTest9_Pointer_to_struct_arrow_vs_star_dot_actually_find_flows#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no METHOD node for a function that is only declared or only called, so `cpg.method.name(...)` (its parameters or its methodReturn) selects nothing; Joern's FunctionDeclNodePass and MethodStubCreator create them (docs/gaps.md: external method stubs)"
+ },
+ "c/DataFlowTests/DataFlowTests66_report_flow_from_method_assignment_to_method_parameter_out#0": {
+  "class": "c",
+  "level": "unsupported",
+  "reason": "the harness does not evaluate `parameter.asOutput` (METHOD_PARAMETER_OUT); not run"
+ },
+ "c/IndirectMemberIndexDataflowTests/dereference_of_assigned_pointer_from_buffer_parameter_flow_from_data_through_int_ptr_deref_to_sink#0": {
+  "class": "b",
+  "level": "shape",
+  "reason": "Goern's path passes through the elements of line 5 (`data + 8`, the cast, `int_ptr = ...`), Joern's skips them: same source and sink"
+ },
+ "c/PureVirtualCallDataflowTests/A_call_through_a_pointer_to_the_base_class_keep_the_path_through_the_pure_virtual_function_when_one_override_returns_a_constant#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "the pure virtual `Op::apply` has no METHOD stub (see external method stubs), so the call through the base pointer has neither a callee nor a path to `sink`; not diagnosed further"
+ },
+ "c/ReachingDefTests/ReachingDefTest5_find_the_flow_from_the_loop_body_to_the_return#0": {
+  "class": "b",
+  "level": "shorter",
+  "reason": "Joern keeps the longest path between a source and a sink, Goern the shortest representative (docs/gaps.md)"
+ },
+ "python/DataFlowTests/DefaultSemantics_cross_taints_arguments_to_external_method_calls#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "a Python name that is never assigned (here `b`) has no symbol, so nothing flows through it; Joern follows variables by name (the C linker now does too)"
+ },
+ "python/DataFlowTests/Exception_block_flow_sample_one#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern does no pysrc2cpg type recovery: a call of an imported function has no methodFullName, so full-name and regex rules of the test's semantics and `methodFullName` queries cannot match (Joern's replay also fails Exception_block, see the Joern column)"
+ },
+ "python/DataFlowTests/Exception_block_flow_sample_two#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern does no pysrc2cpg type recovery: a call of an imported function has no methodFullName, so full-name and regex rules of the test's semantics and `methodFullName` queries cannot match (Joern's replay also fails Exception_block, see the Joern column)"
+ },
+ "python/DataFlowTests/Flow_correctly_from_parent_scope_to_child_function_scope#4": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "closures: a variable of the enclosing function read in a nested function is not linked to its definition (pysrc2cpg captures it)"
+ },
+ "python/DataFlowTests/Flow_correctly_from_parent_scope_to_child_function_scope#6": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "closures: a variable of the enclosing function read in a nested function is not linked to its definition (pysrc2cpg captures it)"
+ },
+ "python/DataFlowTests/Import_statement_with_method_ref_sample_five#0": {
+  "class": "c",
+  "level": "unsupported",
+  "reason": "Goern does no pysrc2cpg type recovery: a call of an imported function has no methodFullName, so full-name and regex rules of the test's semantics and `methodFullName` queries cannot match (Joern's replay also fails Exception_block, see the Joern column)"
+ },
+ "python/DataFlowTests/Import_statement_with_method_ref_sample_four#0": {
+  "class": "c",
+  "level": "unsupported",
+  "reason": "Goern does no pysrc2cpg type recovery: a call of an imported function has no methodFullName, so full-name and regex rules of the test's semantics and `methodFullName` queries cannot match (Joern's replay also fails Exception_block, see the Joern column)"
+ },
+ "python/DataFlowTests/NoCrossTaintSemantics_taints_return_values#0": {
+  "class": "b",
+  "level": "shape",
+  "reason": "the call's code is the source text `bar.foo(X=a, b)`, Joern writes `bar.foo(b, X = a)` (pysrc2cpg prints positional arguments first and keywords as `name = value`)"
+ },
+ "python/DataFlowTests/NoCrossTaintSemantics_works_for_specific_external_method_call#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "a Python name that is never assigned (here `b`) has no symbol, so nothing flows through it; Joern follows variables by name (the C linker now does too)"
+ },
+ "python/DataFlowTests/NoSemantics_cross_taints_arguments_to_external_method_calls#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "a Python name that is never assigned (here `b`) has no symbol, so nothing flows through it; Joern follows variables by name (the C linker now does too)"
+ },
+ "python/DataFlowTests/don_t_taint_the_return_value_when_specifying_a_named_argument#0": {
+  "class": "c",
+  "level": "unsupported",
+  "reason": "the test's semantics use PassThroughMapping or named-argument FlowMappings, which Goern's rule files cannot express (positional (from, to) pairs only); not run"
+ },
+ "python/DataFlowTests/flow_across_interprocedural_module_variables_handle_simple_import_and_aliased_usage_of_a_literal#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "a module-level Python variable read inside a function is not linked to its definition (no flow from the module to the function body); Joern follows it; across files, `import` of a module variable is not followed"
+ },
+ "python/DataFlowTests/flow_across_interprocedural_module_variables_handle_simple_import_and_field_based_usage_of_a_literal#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "a module-level Python variable read inside a function is not linked to its definition (no flow from the module to the function body); Joern follows it; across files, `import` of a module variable is not followed"
+ },
+ "python/DataFlowTests/flow_from_class_variable_to_sink#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no MEMBER nodes for Python class attributes, so `cpg.member(...)` selects nothing"
+ },
+ "python/DataFlowTests/flow_from_class_variable_to_sink#2": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no MEMBER nodes for Python class attributes, so `cpg.member(...)` selects nothing"
+ },
+ "python/DataFlowTests/flow_from_class_variable_to_sink_in_assignment#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no MEMBER nodes for Python class attributes, so `cpg.member(...)` selects nothing"
+ },
+ "python/DataFlowTests/flow_from_class_variable_to_sink_in_assignment#2": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no MEMBER nodes for Python class attributes, so `cpg.member(...)` selects nothing"
+ },
+ "python/DataFlowTests/flow_from_expression_that_taints_global_variable_to_sink#0": {
+  "class": "c",
+  "level": "unsupported",
+  "reason": "Goern does no pysrc2cpg type recovery: a call of an imported function has no methodFullName, so full-name and regex rules of the test's semantics and `methodFullName` queries cannot match (Joern's replay also fails Exception_block, see the Joern column)"
+ },
+ "python/DataFlowTests/flow_from_function_param_to_sink#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no MEMBER nodes for Python class attributes, so `cpg.member(...)` selects nothing"
+ },
+ "python/DataFlowTests/flow_from_function_param_to_sink#1": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no MEMBER nodes for Python class attributes, so `cpg.member(...)` selects nothing"
+ },
+ "python/DataFlowTests/flow_from_global_variable_defined_in_imported_file_and_used_as_argument_to_another_module_s_imported_method#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "a module-level Python variable read inside a function is not linked to its definition (no flow from the module to the function body); Joern follows it; across files, `import` of a module variable is not followed"
+ },
+ "python/DataFlowTests/flow_from_global_variable_defined_in_imported_file_and_used_as_argument_to_print#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "a module-level Python variable read inside a function is not linked to its definition (no flow from the module to the function body); Joern follows it; across files, `import` of a module variable is not followed"
+ },
+ "python/DataFlowTests/flow_from_global_variable_defined_in_imported_file_and_used_as_field_access_to_print#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "a module-level Python variable read inside a function is not linked to its definition (no flow from the module to the function body); Joern follows it; across files, `import` of a module variable is not followed"
+ },
+ "python/DataFlowTests/flow_from_global_variable_defined_in_imported_file_and_used_inside_a_method_as_argument_to_print#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "a module-level Python variable read inside a function is not linked to its definition (no flow from the module to the function body); Joern follows it; across files, `import` of a module variable is not followed"
+ },
+ "python/DataFlowTests/flow_from_global_variable_to_sink#4": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "a module-level Python variable read inside a function is not linked to its definition (no flow from the module to the function body); Joern follows it; across files, `import` of a module variable is not followed"
+ },
+ "python/DataFlowTests/flow_from_instance_variable_in_constructor_MEMBER_to_sink#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no MEMBER nodes for Python class attributes, so `cpg.member(...)` selects nothing"
+ },
+ "python/DataFlowTests/flow_from_instance_variable_in_constructor_MEMBER_to_sink#2": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no MEMBER nodes for Python class attributes, so `cpg.member(...)` selects nothing"
+ },
+ "python/DataFlowTests/flow_from_literal_in_an_imported_dictionary_literal_to_print#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "a module-level Python variable read inside a function is not linked to its definition (no flow from the module to the function body); Joern follows it; across files, `import` of a module variable is not followed"
+ },
+ "python/DataFlowTests/flow_from_literal_in_an_imported_method_returned_dictionary_to_print#0": {
+  "class": "b",
+  "level": "shape",
+  "reason": "dictionary displays are not lowered to `tmp0 = {}; tmp0[k] = v; tmp0` as pysrc2cpg does (Goern keeps one literal with key-value pairs): same flow, different elements"
+ },
+ "python/DataFlowTests/flow_from_literal_in_dictionary_literal_assignment_to_second_argument_using_custom_flows#0": {
+  "class": "c",
+  "level": "unsupported",
+  "reason": "the test's semantics use PassThroughMapping or named-argument FlowMappings, which Goern's rule files cannot express (positional (from, to) pairs only); not run"
+ },
+ "python/DataFlowTests/flow_from_literal_to_an_external_method_s_named_argument_using_two_same_methodFullNamed_semantics#0": {
+  "class": "c",
+  "level": "unsupported",
+  "reason": "the test's semantics use PassThroughMapping or named-argument FlowMappings, which Goern's rule files cannot express (positional (from, to) pairs only); not run"
+ },
+ "python/DataFlowTests/flow_from_literal_to_class_variable_to_sink_in_assignment#2": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern creates no MEMBER nodes for Python class attributes, so `cpg.member(...)` selects nothing"
+ },
+ "python/DataFlowTests/flow_from_literal_used_in_external_call_to_dictionary_value#0": {
+  "class": "b",
+  "level": "shape",
+  "reason": "dictionary displays are not lowered to `tmp0 = {}; tmp0[k] = v; tmp0` as pysrc2cpg does (Goern keeps one literal with key-value pairs): same flow, different elements"
+ },
+ "python/DataFlowTests/flow_from_literal_used_in_external_call_to_dictionary_value_inside_a_method#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "a module-level Python variable read inside a function is not linked to its definition (no flow from the module to the function body); Joern follows it; across files, `import` of a module variable is not followed"
+ },
+ "python/DataFlowTests/flow_from_literal_used_in_external_call_to_dictionary_value_inside_a_try_catch_inside_of_a_method#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "a module-level Python variable read inside a function is not linked to its definition (no flow from the module to the function body); Joern follows it; across files, `import` of a module variable is not followed"
+ },
+ "python/DataFlowTests/flow_from_literal_used_in_imported_member_call_to_dictionary_value_used_as_keyword_argument_to_another_imported_member#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "a module-level Python variable read inside a function is not linked to its definition (no flow from the module to the function body); Joern follows it; across files, `import` of a module variable is not followed"
+ },
+ "python/DataFlowTests/flow_from_literals_in_dictionary_literal_and_first_argument_to_second_argument#0": {
+  "class": "b",
+  "level": "shape",
+  "reason": "dictionary displays are not lowered to `tmp0 = {}; tmp0[k] = v; tmp0` as pysrc2cpg does (Goern keeps one literal with key-value pairs): same flow, different elements"
+ },
+ "python/DataFlowTests/flow_from_literals_into_a_dictionary_literal_used_as_an_argument_to_an_external_call#0": {
+  "class": "b",
+  "level": "shape",
+  "reason": "dictionary displays are not lowered to `tmp0 = {}; tmp0[k] = v; tmp0` as pysrc2cpg does (Goern keeps one literal with key-value pairs): same flow, different elements"
+ },
+ "python/DataFlowTests/flows_from_receivers_be_found#0": {
+  "class": "b",
+  "level": "mismatch",
+  "reason": "Joern's call `Foo.func()` carries a `Foo.func` member-access receiver call and a flow from the receiver to the result even though `func` has no `self`; Goern passes `Foo` as receiver and does not flow it into the result of a resolved callee"
+ },
+ "python/DataFlowTests/flows_from_receivers_directly_be_found#0": {
+  "class": "b",
+  "level": "mismatch",
+  "reason": "Joern's call `Foo.func()` carries a `Foo.func` member-access receiver call and a flow from the receiver to the result even though `func` has no `self`; Goern passes `Foo` as receiver and does not flow it into the result of a resolved callee"
+ },
+ "python/DataFlowTests/flows_through_nested_try_except_structures#0": {
+  "class": "c",
+  "level": "unsupported",
+  "reason": "Goern does no pysrc2cpg type recovery: a call of an imported function has no methodFullName, so full-name and regex rules of the test's semantics and `methodFullName` queries cannot match (Joern's replay also fails Exception_block, see the Joern column)"
+ },
+ "python/DataFlowTests/flows_via_tuple_literal_taint_the_return_value_due_to_pass_through_semantics#0": {
+  "class": "b",
+  "level": "mismatch",
+  "reason": "the tuple display is `<operator>.tuple` in Goern, `<operator>.tupleLiteral` in pysrc2cpg, so the query selects nothing"
+ },
+ "python/DataFlowTests/regex_matched_semantic_for_a_dummy_type_resulting_from_type_recovery_register_that_the_call_off_of_a_return_value_has_no_flow#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern does no pysrc2cpg type recovery: a call of an imported function has no methodFullName, so full-name and regex rules of the test's semantics and `methodFullName` queries cannot match"
+ },
+ "python/DataFlowTests/regex_matched_semantic_for_imported_method_register_that_sanitizer_kills_the_flow_on_the_parameter#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern does no pysrc2cpg type recovery: a call of an imported function has no methodFullName, so full-name and regex rules of the test's semantics and `methodFullName` queries cannot match"
+ },
+ "python/DataFlowTests/regex_matched_semantic_for_more_than_one_imported_method_register_that_all_sanitizers_kill_the_flow_on_the_parameter#0": {
+  "class": "c",
+  "level": "mismatch",
+  "reason": "Goern does no pysrc2cpg type recovery: a call of an imported function has no methodFullName, so full-name and regex rules of the test's semantics and `methodFullName` queries cannot match"
+ }
+}

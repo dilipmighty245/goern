@@ -1,0 +1,983 @@
+{
+  "goern": "bin/goern",
+  "joern_dist": "/private/tmp/goern-joern-v4.0.690/joern-cli",
+  "cases": [
+    {
+      "id": "go/assignment",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := source()\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/constant_is_not_tainted",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := 0\n    source()\n    sink(x)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/overwritten",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := source()\n    x = 0\n    sink(x)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/var_declaration",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    var x = source()\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/if_branch",
+      "language": "go",
+      "code": "package main\nfunc f(c bool) {\n    x := 0\n    if c {\n        x = source()\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/both_branches_overwrite",
+      "language": "go",
+      "code": "package main\nfunc f(c bool) {\n    x := source()\n    if c {\n        x = 0\n    } else {\n        x = 1\n    }\n    sink(x)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/else_branch",
+      "language": "go",
+      "code": "package main\nfunc f(c bool) {\n    x := 0\n    if c {\n        x = 1\n    } else {\n        x = source()\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/else_if_chain",
+      "language": "go",
+      "code": "package main\nfunc f(c, d bool) {\n    x := 0\n    if c {\n        x = 1\n    } else if d {\n        x = source()\n    } else {\n        x = 2\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/if_initializer",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    if x := source(); x > 0 {\n        sink(x)\n    }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/if_initializer_scope",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := 0\n    if x := source(); x > 0 {\n    }\n    sink(x)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/for_loop_body",
+      "language": "go",
+      "code": "package main\nfunc f(n int) {\n    x := 0\n    for i := 0; i < n; i++ {\n        x = source()\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/for_may_not_run",
+      "language": "go",
+      "code": "package main\nfunc f(n int) {\n    x := source()\n    for i := 0; i < n; i++ {\n        x = 0\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/for_update_reads_the_value",
+      "language": "go",
+      "code": "package main\nfunc f(n int) {\n    x := 0\n    for x = source(); n > 0; n-- {\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/for_initializer_runs_first",
+      "language": "go",
+      "code": "package main\nfunc f(n int) {\n    x := source()\n    for x = 0; n > 0; n-- {\n    }\n    sink(x)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/for_update_statement",
+      "language": "go",
+      "code": "package main\nfunc f(n int) {\n    x := 0\n    for i := 0; i < n; x = source() {\n        i++\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/endless_loop_leaves_by_break",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := 0\n    for {\n        x = source()\n        break\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/endless_loop_never_leaves_without_break",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := source()\n    for {\n        x = 0\n    }\n    sink(x)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/while_style_loop",
+      "language": "go",
+      "code": "package main\nfunc f(c bool) {\n    x := 0\n    for c {\n        x = source()\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/break_leaves_the_loop",
+      "language": "go",
+      "code": "package main\nfunc f(c bool) {\n    x := 0\n    for c {\n        x = source()\n        break\n        x = 0\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/continue_goes_on",
+      "language": "go",
+      "code": "package main\nfunc f(n int) {\n    x := 0\n    for i := 0; i < n; i++ {\n        if i > 1 {\n            continue\n        }\n        x = source()\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/labeled_break_leaves_both_loops",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := 0\n    outer:\n    for {\n        for {\n            x = source()\n            break outer\n        }\n        x = 0\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/labeled_continue_goes_to_the_outer_loop",
+      "language": "go",
+      "code": "package main\nfunc f(n int) {\n    x := 0\n    outer:\n    for i := 0; i < n; i++ {\n        for {\n            x = source()\n            continue outer\n        }\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/unlabeled_break_only_leaves_the_inner_loop",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := 0\n    for {\n        for {\n            x = source()\n            break\n        }\n        x = 0\n        break\n    }\n    sink(x)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/range_value",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    items := []int{source()}\n    for _, v := range items {\n        sink(v)\n    }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/range_of_a_constant",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    source()\n    for _, v := range []int{1, 2} {\n        sink(v)\n    }\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/range_without_variables",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := 0\n    for range []int{source()} {\n        sink(x)\n    }\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/range_may_not_run",
+      "language": "go",
+      "code": "package main\nfunc f(items []int) {\n    x := source()\n    for _, v := range items {\n        x = v\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/range_assigns_existing_variables",
+      "language": "go",
+      "code": "package main\nfunc f(items []int) {\n    var v int\n    items[0] = source()\n    for _, v = range items {\n    }\n    sink(v)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/switch_case",
+      "language": "go",
+      "code": "package main\nfunc f(n int) {\n    x := 0\n    switch n {\n    case 1:\n        x = source()\n    default:\n        x = 0\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/switch_all_cases_overwrite",
+      "language": "go",
+      "code": "package main\nfunc f(n int) {\n    x := source()\n    switch n {\n    case 1:\n        x = 0\n    default:\n        x = 1\n    }\n    sink(x)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/switch_without_default_may_skip",
+      "language": "go",
+      "code": "package main\nfunc f(n int) {\n    x := source()\n    switch n {\n    case 1:\n        x = 0\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/switch_has_no_fallthrough",
+      "language": "go",
+      "code": "package main\nfunc f(n int) {\n    x := 0\n    switch n {\n    case 1:\n        x = source()\n    case 2:\n        sink(x)\n    }\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": true
+    },
+    {
+      "id": "go/switch_fallthrough",
+      "language": "go",
+      "code": "package main\nfunc f(n int) {\n    x := 0\n    switch n {\n    case 1:\n        x = source()\n        fallthrough\n    case 2:\n        sink(x)\n    }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/switch_break_leaves",
+      "language": "go",
+      "code": "package main\nfunc f(n int) {\n    x := 0\n    switch n {\n    case 1:\n        x = source()\n        break\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/switch_without_tag",
+      "language": "go",
+      "code": "package main\nfunc f(n int) {\n    x := 0\n    switch {\n    case n > 1:\n        x = source()\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/switch_initializer",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    switch x := source(); x {\n    case 1:\n        sink(x)\n    }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/case_expression_is_evaluated",
+      "language": "go",
+      "code": "package main\nfunc f(n int) {\n    x := source()\n    switch n {\n    case x:\n        sink(x)\n    }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/type_switch_binding",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    var v interface{} = source()\n    switch t := v.(type) {\n    case int:\n        sink(t)\n    }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/select_receive",
+      "language": "go",
+      "code": "package main\nfunc f(ch chan int) {\n    ch <- source()\n    x := 0\n    select {\n    case v := <-ch:\n        x = v\n    default:\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/goto_skips_the_overwrite",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := source()\n    goto done\n    x = 0\ndone:\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/goto_after_overwrite",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := source()\n    x = 0\n    goto done\ndone:\n    sink(x)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/early_return_leaves",
+      "language": "go",
+      "code": "package main\nfunc f(c bool) int {\n    x := source()\n    if c {\n        return 0\n    }\n    sink(x)\n    return 1\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/increment_reads_and_defines",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := source()\n    x++\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/compound_assignment",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := 0\n    x += source()\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/shadowed_variable",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := source()\n    {\n        x := 0\n        sink(x)\n    }\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/outer_variable_after_the_block",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := source()\n    {\n        x := 0\n        _ = x\n    }\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/redeclaration_refers_to_the_outer_variable",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := source()\n    {\n        x := x\n        sink(x)\n    }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/conversion_keeps_the_value",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := int64(source())\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/expression_keeps_the_value",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := source() + 1\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/index_reads_the_container",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    a := []int{source()}\n    sink(a[0])\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/index_does_not_take_the_subscript",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    i := source()\n    a := []int{1, 2}\n    sink(a[i])\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/tuple_assignment_from_a_call",
+      "language": "go",
+      "code": "package main\nfunc two() (int, int) {\n    return source(), 0\n}\nfunc f() {\n    a, b := two()\n    sink(a)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/results_are_one_value",
+      "language": "go",
+      "code": "package main\nfunc two() (int, int) {\n    return source(), 0\n}\nfunc f() {\n    a, b := two()\n    sink(b)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/tuple_assignment_ignores_a_constant_callee",
+      "language": "go",
+      "code": "package main\nfunc two() (int, int) {\n    return 1, 2\n}\nfunc f() {\n    a, b := two()\n    source()\n    sink(b)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/parallel_assignment",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    a, b := source(), 0\n    sink(a)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/parallel_assignment_keeps_them_apart",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    a, b := source(), 0\n    sink(b)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/swap",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    a, b := source(), 0\n    a, b = b, a\n    sink(b)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/swap_moves_the_value",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    a, b := source(), 0\n    a, b = b, a\n    sink(a)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/declaration_with_several_names",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    var a, b = 0, source()\n    sink(b)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/comma_ok_index",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    m := map[string]int{\"k\": source()}\n    v, ok := m[\"k\"]\n    sink(v)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/comma_ok_receive",
+      "language": "go",
+      "code": "package main\nfunc f(ch chan int) {\n    ch <- source()\n    v, ok := <-ch\n    sink(v)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/named_result_bare_return",
+      "language": "go",
+      "code": "package main\nfunc get() (x int) {\n    x = source()\n    return\n}\nfunc f() {\n    sink(get())\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/named_result_explicit_return",
+      "language": "go",
+      "code": "package main\nfunc get() (x int) {\n    return source()\n}\nfunc f() {\n    sink(get())\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/named_result_overwritten",
+      "language": "go",
+      "code": "package main\nfunc get() (x int) {\n    x = source()\n    x = 0\n    return\n}\nfunc f() {\n    sink(get())\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/tuple_pass_through",
+      "language": "go",
+      "code": "package main\nfunc pair(a, b int) (int, int) {\n    return b, a\n}\nfunc f() {\n    x, y := pair(0, source())\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/error_result_of_an_unknown_call",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    v, err := read(source())\n    sink(v)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/return_value",
+      "language": "go",
+      "code": "package main\nfunc id(a int) int {\n    return a\n}\nfunc f() {\n    sink(id(source()))\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/return_value_ignored",
+      "language": "go",
+      "code": "package main\nfunc id(a int) int {\n    return 0\n}\nfunc f() {\n    sink(id(source()))\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/argument_binds_the_parameter",
+      "language": "go",
+      "code": "package main\nfunc second(a, b int) int {\n    return b\n}\nfunc f() {\n    sink(second(source(), 0))\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/second_argument",
+      "language": "go",
+      "code": "package main\nfunc second(a, b int) int {\n    return b\n}\nfunc f() {\n    sink(second(0, source()))\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/variadic_argument",
+      "language": "go",
+      "code": "package main\nfunc first(xs ...int) int {\n    return xs[0]\n}\nfunc f() {\n    sink(first(source(), 2))\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/slice_filled_by_the_callee",
+      "language": "go",
+      "code": "package main\nfunc fill(b []int) {\n    b[0] = source()\n}\nfunc f() {\n    buf := make([]int, 4)\n    fill(buf)\n    sink(buf)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/callee_leaves_the_slice",
+      "language": "go",
+      "code": "package main\nfunc fill(b []int) {\n}\nfunc f() {\n    buf := make([]int, 4)\n    source()\n    fill(buf)\n    sink(buf)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/map_filled_by_the_callee",
+      "language": "go",
+      "code": "package main\nfunc fill(m map[string]int) {\n    m[\"k\"] = source()\n}\nfunc f() {\n    m := map[string]int{}\n    fill(m)\n    sink(m[\"k\"])\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/pointer_to_variable",
+      "language": "go",
+      "code": "package main\nfunc set(p *int) {\n    *p = source()\n}\nfunc f() {\n    x := 0\n    set(&x)\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/pointer_set_to_a_constant",
+      "language": "go",
+      "code": "package main\nfunc set(p *int) {\n    *p = 0\n}\nfunc f() {\n    x := 0\n    source()\n    set(&x)\n    sink(x)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/struct_field",
+      "language": "go",
+      "code": "package main\ntype T struct{ a, b int }\nfunc f(p *T) {\n    p.a = source()\n    sink(p.a)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/other_struct_field",
+      "language": "go",
+      "code": "package main\ntype T struct{ a, b int }\nfunc f(p *T) {\n    p.a = source()\n    sink(p.b)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/struct_value_field",
+      "language": "go",
+      "code": "package main\ntype T struct{ a, b int }\nfunc f() {\n    var v T\n    v.a = source()\n    sink(v.a)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/whole_struct_sees_its_fields",
+      "language": "go",
+      "code": "package main\ntype T struct{ a int }\nfunc f() {\n    var v T\n    v.a = source()\n    sink(v)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/nested_field_path",
+      "language": "go",
+      "code": "package main\ntype In struct{ x int }\ntype T struct{ in In }\nfunc f() {\n    var v T\n    v.in.x = source()\n    sink(v.in.x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/sibling_of_a_nested_field",
+      "language": "go",
+      "code": "package main\ntype In struct{ x, y int }\ntype T struct{ in In }\nfunc f() {\n    var v T\n    v.in.x = source()\n    sink(v.in.y)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/struct_literal_field",
+      "language": "go",
+      "code": "package main\ntype T struct{ a, b int }\nfunc f() {\n    v := T{a: source()}\n    sink(v.a)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/pointer_to_struct_literal",
+      "language": "go",
+      "code": "package main\ntype T struct{ a int }\nfunc f() {\n    v := &T{a: source()}\n    sink(v.a)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/array_element",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    var a [4]int\n    a[0] = source()\n    sink(a[0])\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/other_array_element",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    var a [4]int\n    a[0] = source()\n    sink(a[1])\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/struct_passed_to_callee",
+      "language": "go",
+      "code": "package main\ntype T struct{ a int }\nfunc put(p *T) {\n    p.a = source()\n}\nfunc f() {\n    var v T\n    put(&v)\n    sink(v.a)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/method_stores_into_its_receiver",
+      "language": "go",
+      "code": "package main\ntype Box struct{ v int }\nfunc (b *Box) Set(x int) {\n    b.v = x\n}\nfunc f() {\n    box := &Box{}\n    box.Set(source())\n    sink(box.v)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/method_stores_a_constant",
+      "language": "go",
+      "code": "package main\ntype Box struct{ v int }\nfunc (b *Box) Set(x int) {\n    b.v = 0\n}\nfunc f() {\n    box := &Box{}\n    source()\n    box.Set(1)\n    sink(box.v)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/method_returns_its_receiver_field",
+      "language": "go",
+      "code": "package main\ntype Box struct{ v int }\nfunc (b *Box) Get() int {\n    return b.v\n}\nfunc f() {\n    box := &Box{v: source()}\n    sink(box.Get())\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/receiver_is_argument_zero",
+      "language": "go",
+      "code": "package main\ntype Box struct{ v int }\nfunc (b Box) Get() int {\n    return b.v\n}\nfunc f() {\n    var box Box\n    box.v = source()\n    sink(box.Get())\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/method_chain",
+      "language": "go",
+      "code": "package main\ntype Box struct{ v int }\nfunc (b *Box) With(x int) *Box {\n    b.v = x\n    return b\n}\nfunc (b *Box) Get() int {\n    return b.v\n}\nfunc f() {\n    box := &Box{}\n    sink(box.With(source()).Get())\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/method_of_the_declared_type_only",
+      "language": "go",
+      "code": "package main\ntype A struct{}\ntype B struct{}\nfunc (a *A) Get(x int) int {\n    return x\n}\nfunc (b *B) Get(x int) int {\n    return 0\n}\nfunc f() {\n    b := &B{}\n    sink(b.Get(source()))\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/method_of_the_declared_type_other",
+      "language": "go",
+      "code": "package main\ntype A struct{}\ntype B struct{}\nfunc (a *A) Get(x int) int {\n    return x\n}\nfunc (b *B) Get(x int) int {\n    return 0\n}\nfunc f() {\n    a := &A{}\n    sink(a.Get(source()))\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/nested_store_through_a_callee_is_not_followed_as_in_joern",
+      "language": "go",
+      "code": "package main\ntype Box struct{ v int }\nfunc (b *Box) Set(x int) {\n    b.v = x\n}\nfunc (b *Box) Fill() {\n    b.Set(source())\n}\nfunc f() {\n    box := &Box{}\n    box.Fill()\n    sink(box.v)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/interface_call",
+      "language": "go",
+      "code": "package main\ntype Doer interface {\n    Do(x int) int\n}\ntype Id struct{}\nfunc (i Id) Do(x int) int {\n    return x\n}\nfunc f(d Doer) {\n    sink(d.Do(source()))\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/interface_call_every_implementation",
+      "language": "go",
+      "code": "package main\ntype Doer interface {\n    Do(x int) int\n}\ntype Zero struct{}\nfunc (z Zero) Do(x int) int {\n    return 0\n}\ntype Id struct{}\nfunc (i Id) Do(x int) int {\n    return x\n}\nfunc f(d Doer) {\n    sink(d.Do(source()))\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/closure_reads_a_captured_variable",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := source()\n    g := func() {\n        sink(x)\n    }\n    g()\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/closure_writes_a_captured_variable",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := 0\n    g := func() {\n        x = source()\n    }\n    g()\n    sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/closure_parameter",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    g := func(a int) int {\n        return a\n    }\n    sink(g(source()))\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/closure_result_ignores_a_constant",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    g := func(a int) int {\n        return 0\n    }\n    sink(g(source()))\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": true
+    },
+    {
+      "id": "go/immediately_called_function_literal",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    sink(func(a int) int {\n        return a\n    }(source()))\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/function_passed_as_a_value",
+      "language": "go",
+      "code": "package main\nfunc apply(fn func(int) int, v int) int {\n    return fn(v)\n}\nfunc id(a int) int {\n    return a\n}\nfunc f() {\n    sink(apply(id, source()))\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/literal_passed_as_a_value",
+      "language": "go",
+      "code": "package main\nfunc apply(fn func(int) int, v int) int {\n    return fn(v)\n}\nfunc f() {\n    sink(apply(func(a int) int {\n        return a\n    }, source()))\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/function_stored_in_a_field",
+      "language": "go",
+      "code": "package main\ntype H struct{ run func(int) int }\nfunc id(a int) int {\n    return a\n}\nfunc f() {\n    h := H{run: id}\n    sink(h.run(source()))\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/global_variable_written_in_another_function",
+      "language": "go",
+      "code": "package main\nvar g int\nfunc set() {\n    g = source()\n}\nfunc f() {\n    set()\n    sink(g)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/global_variable_not_written",
+      "language": "go",
+      "code": "package main\nvar g int\nfunc set() {\n    g = 0\n}\nfunc f() {\n    source()\n    set()\n    sink(g)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/global_initializer",
+      "language": "go",
+      "code": "package main\nvar g = source()\nfunc f() {\n    sink(g)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/global_field",
+      "language": "go",
+      "code": "package main\ntype T struct{ a int }\nvar g T\nfunc set() {\n    g.a = source()\n}\nfunc f() {\n    set()\n    sink(g.a)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/local_hides_the_global",
+      "language": "go",
+      "code": "package main\nvar g int\nfunc set() {\n    g = source()\n}\nfunc f() {\n    g := 0\n    set()\n    sink(g)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/unresolved_call_is_assumed_to_store",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    var buf []byte\n    p := source()\n    copy(buf, p)\n    sink(buf)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/unresolved_call_result",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    sink(len(source()))\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/package_qualified_call_result",
+      "language": "go",
+      "code": "package main\nimport \"strings\"\nfunc f() {\n    sink(strings.ToUpper(source()))\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/append_defines_the_slice",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    var s []int\n    s = append(s, source())\n    sink(s)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "go/channel_send_and_receive",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    ch := make(chan int, 1)\n    ch <- source()\n    sink(<-ch)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/channel_receive_of_a_constant",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    ch := make(chan int, 1)\n    source()\n    ch <- 1\n    sink(<-ch)\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/deferred_call",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := source()\n    defer sink(x)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/deferred_call_evaluates_arguments_at_the_defer",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := 0\n    defer sink(x)\n    x = source()\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "go/deferred_closure",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := source()\n    defer func() {\n        sink(x)\n    }()\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/go_statement",
+      "language": "go",
+      "code": "package main\nfunc work(a int) {\n    sink(a)\n}\nfunc f() {\n    go work(source())\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/go_closure",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    x := source()\n    go func() {\n        sink(x)\n    }()\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "go/type_assertion_keeps_the_value",
+      "language": "go",
+      "code": "package main\nfunc f() {\n    var v interface{} = source()\n    n := v.(int)\n    sink(n)\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    }
+  ],
+  "go_batches": 15
+}

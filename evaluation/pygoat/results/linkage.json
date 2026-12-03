@@ -1,0 +1,42 @@
+{
+  "application_call": {
+    "id": "30064780752",
+    "file": "dockerized_labs/ssrf_lab/app.py",
+    "line": 37,
+    "name": "get",
+    "code": "requests.get(url)",
+    "method": "dockerized_labs/ssrf_lab/app.py:<module>.lab2",
+    "callee": "requests/__init__.py:<module>.get",
+    "resolvedCallees": [
+      {
+        "fullName": "requests/__init__.py:<module>.get",
+        "external": true,
+        "file": "<empty>"
+      }
+    ],
+    "arguments": [
+      {
+        "index": 0,
+        "name": "",
+        "code": "requests"
+      },
+      {
+        "index": 1,
+        "name": "",
+        "code": "url"
+      }
+    ]
+  },
+  "implementation": {
+    "file": "requests/api.py",
+    "method": "get",
+    "line": 62
+  },
+  "re_export": {
+    "file": "requests/__init__.py",
+    "line": 160,
+    "name": "get",
+    "module": ".api"
+  },
+  "interpretation": "The application call points to an external re-export placeholder instead of the parsed implementation. This blocks the tested end-to-end dependency paths."
+}

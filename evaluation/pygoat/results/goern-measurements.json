@@ -1,0 +1,94 @@
+{
+  "date": "2026-11-24",
+  "host": "Apple M4 Pro; darwin/arm64; Go 1.27.0; CGO_ENABLED=1",
+  "workers": 4,
+  "scope": "Fresh process parse/enrich/full storage touch; optional candidate scan; timings are local samples, not a Joern speed comparison.",
+  "runs": {
+    "app": {
+      "Mode": "python",
+      "Elapsed": "83.153959ms",
+      "Checksum": 936707863,
+      "HeapAlloc": 4450872,
+      "HeapInuse": 5423104,
+      "PeakRSS": 22544384,
+      "Graph": {
+        "Nodes": 25307,
+        "Edges": 151960,
+        "Strings": 10450,
+        "StringBytes": 606739,
+        "PropertyBytes": 1058889,
+        "AdjacencyBytes": 1787024,
+        "StorageBytes": 3494624
+      }
+    },
+    "http": {
+      "Mode": "python",
+      "Elapsed": "151.738541ms",
+      "Checksum": 6352606112,
+      "HeapAlloc": 10230352,
+      "HeapInuse": 11264000,
+      "PeakRSS": 36995072,
+      "Graph": {
+        "Nodes": 65403,
+        "Edges": 388861,
+        "Strings": 26989,
+        "StringBytes": 1366955,
+        "PropertyBytes": 2724029,
+        "AdjacencyBytes": 4593932,
+        "StorageBytes": 8793044
+      }
+    },
+    "http-churn": {
+      "Mode": "python",
+      "Elapsed": "1.460014917s",
+      "Checksum": 6352606112,
+      "HeapAlloc": 10316784,
+      "HeapInuse": 11231232,
+      "PeakRSS": 47726592,
+      "Graph": {
+        "Nodes": 65403,
+        "Edges": 388861,
+        "Strings": 26989,
+        "StringBytes": 1366955,
+        "PropertyBytes": 2724029,
+        "AdjacencyBytes": 4593932,
+        "StorageBytes": 8793044
+      }
+    },
+    "scan": {
+      "Mode": "python",
+      "Elapsed": "118.228416ms",
+      "Checksum": 936707863,
+      "HeapAlloc": 4448336,
+      "HeapInuse": 5406720,
+      "PeakRSS": 24035328,
+      "Graph": {
+        "Nodes": 25307,
+        "Edges": 151960,
+        "Strings": 10450,
+        "StringBytes": 606739,
+        "PropertyBytes": 1058889,
+        "AdjacencyBytes": 1787024,
+        "StorageBytes": 3494624
+      },
+      "candidates": 11
+    },
+    "core": {
+      "Mode": "build",
+      "Elapsed": "208.194583ms",
+      "Checksum": 3000061500000,
+      "HeapAlloc": 77486304,
+      "HeapInuse": 78012416,
+      "PeakRSS": 129859584,
+      "Graph": {
+        "Nodes": 1000000,
+        "Edges": 5000000,
+        "Strings": 7,
+        "StringBytes": 53,
+        "PropertyBytes": 33000000,
+        "AdjacencyBytes": 44000020,
+        "StorageBytes": 77000273
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+rules:
+  - id: cve-2021-44228-direct-reachability
+    mode: taint
+    languages: [java]
+    severity: ERROR
+    message: >
+      Untrusted HTTP input reaches Log4j sink (CVE-2021-44228).
+    metadata:
+      cve: CVE-2021-44228
+      vulnerableComponent: "org.apache.logging.log4j:log4j-core:2.14.1"
+    pattern-sources:
+      - pattern-either:
+          # Matches @RequestBody User newUser, @PathVariable Long id, etc. (annotations without parens)
+          - patterns:
+              - pattern: |
+                  $RET $METHOD(..., @$ANNOTATION $TYPE $SOURCE, ...) {
+                    ...
+                  }
+              - focus-metavariable: $SOURCE
+          # Matches @RequestParam("...") String x, @RequestHeader("...") String h, etc. (annotations with parens)
+          - patterns:
+              - pattern: |
+                  $RET $METHOD(..., @$ANNOTATION(...) $TYPE $SOURCE, ...) {
+                    ...
+                  }
+              - focus-metavariable: $SOURCE
+          - pattern: '$REQ.getParameter(...)'
+          - pattern: '$REQ.getHeader(...)'
+    pattern-sinks:
+      - pattern-either:
+          - pattern: '(org.apache.logging.log4j.Logger $LOGGER).trace(...)'
+          - pattern: '(org.apache.logging.log4j.Logger $LOGGER).debug(...)'
+          - pattern: '(org.apache.logging.log4j.Logger $LOGGER).info(...)'
+          - pattern: '(org.apache.logging.log4j.Logger $LOGGER).warn(...)'
+          - pattern: '(org.apache.logging.log4j.Logger $LOGGER).error(...)'
+          - pattern: '(org.apache.logging.log4j.Logger $LOGGER).fatal(...)'

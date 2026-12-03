@@ -1,0 +1,10567 @@
+{
+ "joern_dist": "/private/tmp/goern-joern-v4.0.690/joern-cli",
+ "joern_unparsed": [],
+ "rows": [
+  {
+   "id": "c/ConditionalOperatorDataflowTests/conditional_operator_condition_use_still_find_flow_to_sink_1",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_1 = source_copy",
+       5
+      ]
+     ],
+     [
+      [
+       "source = 0",
+       3
+      ],
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_1 = source_copy",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "source = 0",
+       3
+      ],
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_1 = source_copy",
+       5
+      ]
+     ],
+     [
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_1 = source_copy",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "source = 0@3 -> source_copy = source@4 -> sink_1 = source_copy@5",
+    "source_copy = source@4 -> sink_1 = source_copy@5"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/ConditionalOperatorDataflowTests/conditional_operator_condition_use_find_flow_to_sink_2_after_ternary_condition_use",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_2 = source_copy",
+       7
+      ]
+     ],
+     [
+      [
+       "source = 0",
+       3
+      ],
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_2 = source_copy",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_2 = source_copy",
+       7
+      ]
+     ],
+     [
+      [
+       "source = 0",
+       3
+      ],
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_2 = source_copy",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "source = 0@3 -> source_copy = source@4 -> sink_2 = source_copy@7",
+    "source_copy = source@4 -> sink_2 = source_copy@7"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/ConditionalOperatorDataflowTests/Statement_form_ternary_without_assignment_find_flow_to_sink_2_after_statement_ternary",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source = 0",
+       3
+      ],
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_2 = source_copy",
+       7
+      ]
+     ],
+     [
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_2 = source_copy",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_2 = source_copy",
+       7
+      ]
+     ],
+     [
+      [
+       "source = 0",
+       3
+      ],
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_2 = source_copy",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "source = 0@3 -> source_copy = source@4 -> sink_2 = source_copy@7",
+    "source_copy = source@4 -> sink_2 = source_copy@7"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/ConditionalOperatorDataflowTests/Logical_AND_short_circuit_condition_use_find_flow_to_sink_2_after_logical_and_condition_use",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source = 0",
+       3
+      ],
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_2 = source_copy",
+       7
+      ]
+     ],
+     [
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_2 = source_copy",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_2 = source_copy",
+       7
+      ]
+     ],
+     [
+      [
+       "source = 0",
+       3
+      ],
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_2 = source_copy",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "source = 0@3 -> source_copy = source@4 -> sink_2 = source_copy@7",
+    "source_copy = source@4 -> sink_2 = source_copy@7"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/ConditionalOperatorDataflowTests/Logical_OR_short_circuit_condition_use_find_flow_to_sink_2_after_logical_or_condition_use",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source = 0",
+       3
+      ],
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_2 = source_copy",
+       7
+      ]
+     ],
+     [
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_2 = source_copy",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_2 = source_copy",
+       7
+      ]
+     ],
+     [
+      [
+       "source = 0",
+       3
+      ],
+      [
+       "source_copy = source",
+       4
+      ],
+      [
+       "sink_2 = source_copy",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "source = 0@3 -> source_copy = source@4 -> sink_2 = source_copy@7",
+    "source_copy = source@4 -> sink_2 = source_copy@7"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/ConditionalOperatorDataflowTests/Nested_assignments_in_ternary_branches_flow_into_x_through_then_branch_assignment",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source = 1",
+       3
+      ],
+      [
+       "x = source",
+       7
+      ],
+      [
+       "sink_x = x",
+       8
+      ]
+     ],
+     [
+      [
+       "x = source",
+       7
+      ],
+      [
+       "sink_x = x",
+       8
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "source = 1",
+       3
+      ],
+      [
+       "x = source",
+       7
+      ],
+      [
+       "sink_x = x",
+       8
+      ]
+     ],
+     [
+      [
+       "x = source",
+       7
+      ],
+      [
+       "sink_x = x",
+       8
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "source = 1@3 -> x = source@7 -> sink_x = x@8",
+    "x = source@7 -> sink_x = x@8"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/ConditionalOperatorDataflowTests/Nested_assignments_in_ternary_branches_flow_into_y_through_else_branch_assignment",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source = 1",
+       3
+      ],
+      [
+       "y = source",
+       7
+      ],
+      [
+       "sink_y = y",
+       9
+      ]
+     ],
+     [
+      [
+       "y = source",
+       7
+      ],
+      [
+       "sink_y = y",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "y = source",
+       7
+      ],
+      [
+       "sink_y = y",
+       9
+      ]
+     ],
+     [
+      [
+       "source = 1",
+       3
+      ],
+      [
+       "y = source",
+       7
+      ],
+      [
+       "sink_y = y",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "source = 1@3 -> y = source@7 -> sink_y = y@9",
+    "y = source@7 -> sink_y = y@9"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest1_identify_all_calls_to_free",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "cpg.call.name(\"free\").code.toSetMutable shouldBe Set(\"free(p)\")"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest1_find_flows_to_arguments_of_free",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 5,
+    "distinct": true
+   },
+   "joern_binary": {
+    "n": 8,
+    "pairs": [
+     [
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = q",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = head",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = q",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "q = p->next",
+       10
+      ],
+      [
+       "p = q",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = head",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest1_find_flows_to_free",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 5,
+    "distinct": true
+   },
+   "joern_binary": {
+    "n": 8,
+    "pairs": [
+     [
+      [
+       "p = head",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = head",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "q = p->next",
+       10
+      ],
+      [
+       "p = q",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = q",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = q",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "count",
+   "goern_observed": 4,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest1_find_flows_from_identifiers_to_return_values_of_flow",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 8,
+    "distinct": true
+   },
+   "joern_binary": {
+    "n": 12,
+    "pairs": [
+     [
+      [
+       "a = p0",
+       16
+      ],
+      [
+       "b=a",
+       17
+      ],
+      [
+       "b + c",
+       19
+      ],
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "b=a",
+       17
+      ],
+      [
+       "b + c",
+       19
+      ],
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "b + c",
+       19
+      ],
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "b + c",
+       19
+      ],
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "a = p0",
+       16
+      ],
+      [
+       "b=a",
+       17
+      ],
+      [
+       "b + c",
+       19
+      ],
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "b=a",
+       17
+      ],
+      [
+       "b + c",
+       19
+      ],
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "c=0x31",
+       18
+      ],
+      [
+       "b + c",
+       19
+      ],
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 8,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest1_find_flows_from_z_to_method_returns_of_flow",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 3,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 3,
+    "pairs": [
+     [
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 3,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest2_Test_ParameterToReturn1_have_a_flow_from_input_parameter_to_return",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "main(int x)",
+       2
+      ],
+      [
+       "return x;",
+       3
+      ],
+      [
+       "RET",
+       2
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "main(int x)",
+       2
+      ],
+      [
+       "return x;",
+       3
+      ],
+      [
+       "RET",
+       2
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "main(int x)@2 -> return x;@3 -> RET@2"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest3_Test_ParameterToReturn2_have_a_flow_from_input_parameter_to_return",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "main(int x)",
+       2
+      ],
+      [
+       "x + 1",
+       3
+      ],
+      [
+       "k = x + 1",
+       3
+      ],
+      [
+       "k + 2",
+       4
+      ],
+      [
+       "y = k + 2",
+       4
+      ],
+      [
+       "y + 3",
+       5
+      ],
+      [
+       "return y + 3;",
+       5
+      ],
+      [
+       "RET",
+       2
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "main(int x)",
+       2
+      ],
+      [
+       "x + 1",
+       3
+      ],
+      [
+       "k = x + 1",
+       3
+      ],
+      [
+       "k + 2",
+       4
+      ],
+      [
+       "y = k + 2",
+       4
+      ],
+      [
+       "y + 3",
+       5
+      ],
+      [
+       "return y + 3;",
+       5
+      ],
+      [
+       "RET",
+       2
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "main(int x)@2 -> x + 1@3 -> k = x + 1@3 -> k + 2@4 -> y = k + 2@4 -> y + 3@5 -> return y + 3;@5 -> RET@2"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest4_Test_StructDataFlow_have_a_flow_from_input_parameter_to_return",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "RET",
+       7
+      ],
+      [
+       "source(2)",
+       16
+      ],
+      [
+       "k = source(2)",
+       16
+      ],
+      [
+       "point.x = k",
+       18
+      ],
+      [
+       "sink(point.x)",
+       20
+      ],
+      [
+       "sink(int x)",
+       11
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "RET",
+       7
+      ],
+      [
+       "source(2)",
+       16
+      ],
+      [
+       "k = source(2)",
+       16
+      ],
+      [
+       "point.x = k",
+       18
+      ],
+      [
+       "sink(point.x)",
+       20
+      ],
+      [
+       "sink(int x)",
+       11
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "RET@7 -> source(2)@16 -> k = source(2)@16 -> point.x = k@18 -> sink(point.x)@20 -> sink(int x)@11"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest5_Test_Interprocedural_have_a_flow_from_input_parameter_to_return",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "RET",
+       2
+      ],
+      [
+       "source()",
+       11
+      ],
+      [
+       "k = source()",
+       11
+      ],
+      [
+       "foo(k)",
+       12
+      ],
+      [
+       "foo(int par)",
+       15
+      ],
+      [
+       "sink(par)",
+       16
+      ],
+      [
+       "sink(int x)",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "RET",
+       2
+      ],
+      [
+       "source()",
+       11
+      ],
+      [
+       "k = source()",
+       11
+      ],
+      [
+       "foo(k)",
+       12
+      ],
+      [
+       "foo(int par)",
+       15
+      ],
+      [
+       "sink(par)",
+       16
+      ],
+      [
+       "sink(int x)",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "RET@2 -> source()@11 -> k = source()@11 -> foo(k)@12 -> foo(int par)@15 -> sink(par)@16 -> sink(int x)@6"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest6_Test_TaintedStruct_have_a_flow_from_input_parameter_to_return",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "RET",
+       7
+      ],
+      [
+       "source(2)",
+       17
+      ],
+      [
+       "point = source(2)",
+       17
+      ],
+      [
+       "sink(point.x)",
+       18
+      ],
+      [
+       "sink(int x)",
+       12
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "RET",
+       7
+      ],
+      [
+       "source(2)",
+       17
+      ],
+      [
+       "point = source(2)",
+       17
+      ],
+      [
+       "sink(point.x)",
+       18
+      ],
+      [
+       "sink(int x)",
+       12
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "RET@7 -> source(2)@17 -> point = source(2)@17 -> sink(point.x)@18 -> sink(int x)@12"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest7_Overtaint_behind_exclusion_not_find_any_flows",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest8_Exclusions_behind_over_taint_not_kill_flows",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "RET",
+       2
+      ],
+      [
+       "source()",
+       6
+      ],
+      [
+       "c[1][2] = source()",
+       6
+      ],
+      [
+       "sink(c[1])",
+       8
+      ],
+      [
+       "sink(int* cont)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "RET",
+       2
+      ],
+      [
+       "source()",
+       6
+      ],
+      [
+       "c[1][2] = source()",
+       6
+      ],
+      [
+       "sink(c[1])",
+       8
+      ],
+      [
+       "sink(int* cont)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest9_Pointer_to_struct_arrow_vs_star_dot_actually_find_flows",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "RET",
+       3
+      ],
+      [
+       "source()",
+       7
+      ],
+      [
+       "arg->field = source()",
+       7
+      ],
+      [
+       "sink((*arg).field)",
+       8
+      ],
+      [
+       "sink(int i)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "RET",
+       3
+      ],
+      [
+       "source()",
+       7
+      ],
+      [
+       "arg->field = source()",
+       7
+      ],
+      [
+       "sink((*arg).field)",
+       8
+      ],
+      [
+       "sink(int i)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest10_Pointer_deref_vs_array_access_actually_find_flows",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "RET",
+       2
+      ],
+      [
+       "source()",
+       6
+      ],
+      [
+       "arg[0] = source()",
+       6
+      ],
+      [
+       "sink(*arg)",
+       7
+      ],
+      [
+       "sink(int i)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "RET",
+       2
+      ],
+      [
+       "source()",
+       6
+      ],
+      [
+       "arg[0] = source()",
+       6
+      ],
+      [
+       "sink(*arg)",
+       7
+      ],
+      [
+       "sink(int i)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest11_PathUnfolding_with_allFlows_work_as_expected",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "getpid()",
+       8
+      ],
+      [
+       "a = getpid()",
+       8
+      ],
+      [
+       "a == 666",
+       10
+      ],
+      [
+       "a * 666",
+       11
+      ],
+      [
+       "a = a * 666",
+       11
+      ],
+      [
+       "return a;",
+       16
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "getpid()",
+       8
+      ],
+      [
+       "a = getpid()",
+       8
+      ],
+      [
+       "a == 666",
+       10
+      ],
+      [
+       "a * 666",
+       11
+      ],
+      [
+       "a = a * 666",
+       11
+      ],
+      [
+       "return a;",
+       16
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "shorter",
+   "goern_observed": [
+    "getpid()@8 -> a = getpid()@8 -> a * 666@11 -> a = a * 666@11 -> return a;@16"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest12_NOP_on_overtaint_not_widen_the_search",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest13_flow_from_function_call_read_to_multiple_versions_of_the_same_variable",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "sz = 20",
+       5
+      ],
+      [
+       "read(fd, buff, sz)",
+       9
+      ]
+     ],
+     [
+      [
+       "sz = 0",
+       4
+      ],
+      [
+       "read(fd, buff, sz)",
+       9
+      ]
+     ],
+     [
+      [
+       "sz = 200",
+       6
+      ],
+      [
+       "read(fd, buff, sz)",
+       9
+      ]
+     ],
+     [
+      [
+       "read(fd, buff, sz)",
+       9
+      ]
+     ],
+     [
+      [
+       "sz = -5",
+       8
+      ],
+      [
+       "read(fd, buff, sz)",
+       9
+      ]
+     ],
+     [
+      [
+       "sz = 41",
+       7
+      ],
+      [
+       "read(fd, buff, sz)",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 6,
+    "pairs": [
+     [
+      [
+       "sz = 41",
+       7
+      ],
+      [
+       "read(fd, buff, sz)",
+       9
+      ]
+     ],
+     [
+      [
+       "sz = 20",
+       5
+      ],
+      [
+       "read(fd, buff, sz)",
+       9
+      ]
+     ],
+     [
+      [
+       "sz = 0",
+       4
+      ],
+      [
+       "read(fd, buff, sz)",
+       9
+      ]
+     ],
+     [
+      [
+       "read(fd, buff, sz)",
+       9
+      ]
+     ],
+     [
+      [
+       "sz = -5",
+       8
+      ],
+      [
+       "read(fd, buff, sz)",
+       9
+      ]
+     ],
+     [
+      [
+       "sz = 200",
+       6
+      ],
+      [
+       "read(fd, buff, sz)",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "read(fd, buff, sz)@9",
+    "sz = -5@8 -> read(fd, buff, sz)@9",
+    "sz = 0@4 -> read(fd, buff, sz)@9",
+    "sz = 200@6 -> read(fd, buff, sz)@9",
+    "sz = 20@5 -> read(fd, buff, sz)@9",
+    "sz = 41@7 -> read(fd, buff, sz)@9"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest14_flow_with_pointers",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 5,
+    "distinct": true
+   },
+   "joern_binary": {
+    "n": 8,
+    "pairs": [
+     [
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = q",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = head",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = head",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "q = p->next",
+       10
+      ],
+      [
+       "p = q",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = q",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest15_flow_from_function_call_argument",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "a = 10",
+       3
+      ],
+      [
+       "a < y",
+       4
+      ],
+      [
+       "foo(a)",
+       5
+      ]
+     ],
+     [
+      [
+       "a < y",
+       4
+      ],
+      [
+       "foo(a)",
+       5
+      ]
+     ],
+     [
+      [
+       "foo(a)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 3,
+    "pairs": [
+     [
+      [
+       "foo(a)",
+       5
+      ]
+     ],
+     [
+      [
+       "a = 10",
+       3
+      ],
+      [
+       "a < y",
+       4
+      ],
+      [
+       "foo(a)",
+       5
+      ]
+     ],
+     [
+      [
+       "a < y",
+       4
+      ],
+      [
+       "foo(a)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest16_flow_chains_from_x_to_a",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "a = 0x37",
+       3
+      ],
+      [
+       "b=a",
+       4
+      ],
+      [
+       "b + c",
+       6
+      ],
+      [
+       "z = b + c",
+       6
+      ],
+      [
+       "z++",
+       7
+      ],
+      [
+       "x = z",
+       9
+      ]
+     ],
+     [
+      [
+       "b=a",
+       4
+      ],
+      [
+       "b + c",
+       6
+      ],
+      [
+       "z = b + c",
+       6
+      ],
+      [
+       "z++",
+       7
+      ],
+      [
+       "x = z",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "b=a",
+       4
+      ],
+      [
+       "b + c",
+       6
+      ],
+      [
+       "z = b + c",
+       6
+      ],
+      [
+       "z++",
+       7
+      ],
+      [
+       "x = z",
+       9
+      ]
+     ],
+     [
+      [
+       "a = 0x37",
+       3
+      ],
+      [
+       "b=a",
+       4
+      ],
+      [
+       "b + c",
+       6
+      ],
+      [
+       "z = b + c",
+       6
+      ],
+      [
+       "z++",
+       7
+      ],
+      [
+       "x = z",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "a = 0x37@3 -> b=a@4 -> b + c@6 -> z = b + c@6 -> z++@7 -> x = z@9",
+    "b=a@4 -> b + c@6 -> z = b + c@6 -> z++@7 -> x = z@9"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest17_flow_from_method_return_to_a",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "z = a",
+       3
+      ],
+      [
+       "b = z",
+       4
+      ],
+      [
+       "return b;",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "z = a",
+       3
+      ],
+      [
+       "b = z",
+       4
+      ],
+      [
+       "return b;",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "z = a@3 -> b = z@4 -> return b;@5"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest18_flow_with_nested_if_statements_from_method_return_to_a",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "a < 10",
+       5
+      ],
+      [
+       "a < 5",
+       6
+      ],
+      [
+       "a < 2",
+       7
+      ],
+      [
+       "x = a",
+       8
+      ],
+      [
+       "return x;",
+       12
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "a < 10",
+       5
+      ],
+      [
+       "a < 5",
+       6
+      ],
+      [
+       "a < 2",
+       7
+      ],
+      [
+       "x = a",
+       8
+      ],
+      [
+       "return x;",
+       12
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest19_flow_with_nested_if_statements_to_return_x",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x = a",
+       8
+      ],
+      [
+       "return x;",
+       12
+      ]
+     ],
+     [
+      [
+       "x = z",
+       11
+      ],
+      [
+       "return x;",
+       12
+      ]
+     ],
+     [
+      [
+       "return x;",
+       12
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 3,
+    "pairs": [
+     [
+      [
+       "x = a",
+       8
+      ],
+      [
+       "return x;",
+       12
+      ]
+     ],
+     [
+      [
+       "x = z",
+       11
+      ],
+      [
+       "return x;",
+       12
+      ]
+     ],
+     [
+      [
+       "return x;",
+       12
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "return x;@12",
+    "x = a@8 -> return x;@12",
+    "x = z@11 -> return x;@12"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest20_flow_chain_from_function_argument_of_foo_to_a",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "a = x",
+       3
+      ],
+      [
+       "b = a",
+       4
+      ],
+      [
+       "foo(b)",
+       5
+      ]
+     ],
+     [
+      [
+       "b = a",
+       4
+      ],
+      [
+       "foo(b)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "b = a",
+       4
+      ],
+      [
+       "foo(b)",
+       5
+      ]
+     ],
+     [
+      [
+       "a = x",
+       3
+      ],
+      [
+       "b = a",
+       4
+      ],
+      [
+       "foo(b)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest21_flow_from_function_foo_to_a",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "a = x",
+       3
+      ],
+      [
+       "b = a",
+       4
+      ],
+      [
+       "foo(b)",
+       5
+      ]
+     ],
+     [
+      [
+       "b = a",
+       4
+      ],
+      [
+       "foo(b)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "a = x",
+       3
+      ],
+      [
+       "b = a",
+       4
+      ],
+      [
+       "foo(b)",
+       5
+      ]
+     ],
+     [
+      [
+       "b = a",
+       4
+      ],
+      [
+       "foo(b)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "a = x@3 -> b = a@4 -> foo(b)@5",
+    "b = a@4 -> foo(b)@5"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest22_flow_with_member_access_in_expression_to_identifier_x",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x = 10",
+       8
+      ],
+      [
+       "n.value1 = x",
+       10
+      ],
+      [
+       "n.value2 = n.value1",
+       11
+      ]
+     ],
+     [
+      [
+       "n.value1 = x",
+       10
+      ],
+      [
+       "n.value2 = n.value1",
+       11
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "n.value1 = x",
+       10
+      ],
+      [
+       "n.value2 = n.value1",
+       11
+      ]
+     ],
+     [
+      [
+       "x = 10",
+       8
+      ],
+      [
+       "n.value1 = x",
+       10
+      ],
+      [
+       "n.value2 = n.value1",
+       11
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "n.value1 = x@10 -> n.value2 = n.value1@11",
+    "x = 10@8 -> n.value1 = x@10 -> n.value2 = n.value1@11"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest23_flow_chain_from_x_to_literal_0x37",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "a = 0x37",
+       3
+      ],
+      [
+       "b=a",
+       4
+      ],
+      [
+       "b + c",
+       6
+      ],
+      [
+       "z = b + c",
+       6
+      ],
+      [
+       "z++",
+       7
+      ],
+      [
+       "x = z",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "a = 0x37",
+       3
+      ],
+      [
+       "b=a",
+       4
+      ],
+      [
+       "b + c",
+       6
+      ],
+      [
+       "z = b + c",
+       6
+      ],
+      [
+       "z++",
+       7
+      ],
+      [
+       "x = z",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "a = 0x37@3 -> b=a@4 -> b + c@6 -> z = b + c@6 -> z++@7 -> x = z@9"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest24_flow_with_short_hand_assignment_operator",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "a = 0x37",
+       3
+      ],
+      [
+       "b = a",
+       4
+      ],
+      [
+       "z = b",
+       5
+      ],
+      [
+       "z+=a",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "a = 0x37",
+       3
+      ],
+      [
+       "b = a",
+       4
+      ],
+      [
+       "z = b",
+       5
+      ],
+      [
+       "z+=a",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "shorter",
+   "goern_observed": [
+    "a = 0x37@3 -> z+=a@6"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest25_flow_after_short_hand_assignment",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "a = 0x37",
+       3
+      ],
+      [
+       "b = a",
+       4
+      ],
+      [
+       "z = b",
+       5
+      ],
+      [
+       "z+=a",
+       6
+      ],
+      [
+       "w = z",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "a = 0x37",
+       3
+      ],
+      [
+       "b = a",
+       4
+      ],
+      [
+       "z = b",
+       5
+      ],
+      [
+       "z+=a",
+       6
+      ],
+      [
+       "w = z",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "shorter",
+   "goern_observed": [
+    "a = 0x37@3 -> z+=a@6 -> w = z@7"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest26_flow_from_array_method_parameter_to_identifier",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "main(int argc, char** argv)",
+       2
+      ],
+      [
+       "x = argv[1]",
+       3
+      ],
+      [
+       "y = x",
+       4
+      ],
+      [
+       "z = y",
+       5
+      ]
+     ],
+     [
+      [
+       "main(int argc, char** argv)",
+       2
+      ],
+      [
+       "x = argv[1]",
+       3
+      ],
+      [
+       "y = x",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "main(int argc, char** argv)",
+       2
+      ],
+      [
+       "x = argv[1]",
+       3
+      ],
+      [
+       "y = x",
+       4
+      ],
+      [
+       "z = y",
+       5
+      ]
+     ],
+     [
+      [
+       "main(int argc, char** argv)",
+       2
+      ],
+      [
+       "x = argv[1]",
+       3
+      ],
+      [
+       "y = x",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "main(int argc, char** argv)@2 -> x = argv[1]@3 -> y = x@4",
+    "main(int argc, char** argv)@2 -> x = argv[1]@3 -> y = x@4 -> z = y@5"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest27_conditional_expressions_joern_issue_91",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "foo(bool x, void* y)",
+       2
+      ],
+      [
+       "f(y)",
+       3
+      ],
+      [
+       "x ? f(y) : g(y)",
+       3
+      ],
+      [
+       "z =  x ? f(y) : g(y)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest28_find_source_in_caller",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source()",
+       3
+      ],
+      [
+       "x = source()",
+       3
+      ],
+      [
+       "foo(x)",
+       4
+      ],
+      [
+       "foo(int y)",
+       7
+      ],
+      [
+       "sink(y)",
+       8
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "source()",
+       3
+      ],
+      [
+       "x = source()",
+       3
+      ],
+      [
+       "foo(x)",
+       4
+      ],
+      [
+       "foo(int y)",
+       7
+      ],
+      [
+       "sink(y)",
+       8
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "source()@3 -> x = source()@3 -> foo(x)@4 -> foo(int y)@7 -> sink(y)@8"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest29_find_source_in_callee",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source()",
+       3
+      ],
+      [
+       "return source();",
+       3
+      ],
+      [
+       "RET",
+       2
+      ],
+      [
+       "bar()",
+       7
+      ],
+      [
+       "y = bar()",
+       7
+      ],
+      [
+       "sink(y)",
+       8
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "source()",
+       3
+      ],
+      [
+       "return source();",
+       3
+      ],
+      [
+       "RET",
+       2
+      ],
+      [
+       "bar()",
+       7
+      ],
+      [
+       "y = bar()",
+       7
+      ],
+      [
+       "sink(y)",
+       8
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "source()@3 -> return source();@3 -> RET@2 -> bar()@7 -> y = bar()@7 -> sink(y)@8"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest29_allow_using_formal_parameters_as_sink",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source()",
+       3
+      ],
+      [
+       "return source();",
+       3
+      ],
+      [
+       "RET",
+       2
+      ],
+      [
+       "bar()",
+       7
+      ],
+      [
+       "y = bar()",
+       7
+      ],
+      [
+       "sink(y)",
+       8
+      ],
+      [
+       "sink(p1)",
+       -1
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "source()",
+       3
+      ],
+      [
+       "return source();",
+       3
+      ],
+      [
+       "RET",
+       2
+      ],
+      [
+       "bar()",
+       7
+      ],
+      [
+       "y = bar()",
+       7
+      ],
+      [
+       "sink(y)",
+       8
+      ],
+      [
+       "sink(p1)",
+       -1
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest30_struct_data_flow",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "RET",
+       7
+      ],
+      [
+       "source(2)",
+       16
+      ],
+      [
+       "k = source(2)",
+       16
+      ],
+      [
+       "point.x = k",
+       18
+      ],
+      [
+       "sink(point.x)",
+       20
+      ],
+      [
+       "sink(int x)",
+       11
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "RET",
+       7
+      ],
+      [
+       "source(2)",
+       16
+      ],
+      [
+       "k = source(2)",
+       16
+      ],
+      [
+       "point.x = k",
+       18
+      ],
+      [
+       "sink(point.x)",
+       20
+      ],
+      [
+       "sink(int x)",
+       11
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "RET@7 -> source(2)@16 -> k = source(2)@16 -> point.x = k@18 -> sink(point.x)@20 -> sink(int x)@11"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest31_tainted_struct",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "RET",
+       7
+      ],
+      [
+       "source(2)",
+       17
+      ],
+      [
+       "point = source(2)",
+       17
+      ],
+      [
+       "sink(point.x)",
+       18
+      ],
+      [
+       "sink(int x)",
+       12
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "RET",
+       7
+      ],
+      [
+       "source(2)",
+       17
+      ],
+      [
+       "point = source(2)",
+       17
+      ],
+      [
+       "sink(point.x)",
+       18
+      ],
+      [
+       "sink(int x)",
+       12
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "RET@7 -> source(2)@17 -> point = source(2)@17 -> sink(point.x)@18 -> sink(int x)@12"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest32_not_find_any_flows",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest33_find_flow",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "RET",
+       2
+      ],
+      [
+       "source()",
+       6
+      ],
+      [
+       "c[1][2] = source()",
+       6
+      ],
+      [
+       "sink(c[1])",
+       8
+      ],
+      [
+       "sink(int* cont)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest34_find_flows_pointer_to_struct_arrows_vs_star_dot",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "RET",
+       3
+      ],
+      [
+       "source()",
+       7
+      ],
+      [
+       "arg->field = source()",
+       7
+      ],
+      [
+       "sink((*arg).field)",
+       8
+      ],
+      [
+       "sink(int i)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest35_handle_deref_vs_array_access_correctly",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "RET",
+       2
+      ],
+      [
+       "source()",
+       6
+      ],
+      [
+       "arg[0] = source()",
+       6
+      ],
+      [
+       "sink(*arg)",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest36_not_report_flow_if_access_path_differs",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest37_report_flow_if_address_passed_to_source",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source(&a->b)",
+       3
+      ],
+      [
+       "sink(a->b)",
+       4
+      ],
+      [
+       "sink(p1)",
+       -1
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "source(&a->b)",
+       3
+      ],
+      [
+       "sink(a->b)",
+       4
+      ],
+      [
+       "sink(p1)",
+       -1
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest38_not_report_flow",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest38_not_report_flow",
+   "check": 1,
+   "language": "c",
+   "kind": "reachableBy",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "n": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest40_find_that_there_is_a_flow_from_y_1_to_exit_node",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "y = 1",
+       3
+      ],
+      [
+       "RET",
+       2
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest41_find_that_there_is_no_flow_from_free_y_to_exit_node",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest42_block_flow_even_if_variable_decl_cannot_be_found",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest42_block_flow_even_if_variable_decl_cannot_be_found",
+   "check": 1,
+   "language": "c",
+   "kind": "reachableBy",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "n": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest43_not_create_edges_from_call_to_ret_twice",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "cpg .call(\"bar\") .outE(EdgeTypes.REACHING_DEF) .count(_.dst == cpg.ret.head) shouldBe 1"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest44_find_flow_from_outer_params_to_inner_params",
+   "check": 0,
+   "language": "c",
+   "kind": "reachableBy",
+   "joern_test_expects": {
+    "n": 4
+   },
+   "joern_binary": {
+    "n": 4
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest45_provide_correct_flow_for_source_in_sibling_callee",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "source()",
+       4
+      ],
+      [
+       "x + source()",
+       4
+      ],
+      [
+       "y = x + source()",
+       4
+      ],
+      [
+       "return y;",
+       5
+      ],
+      [
+       "RET",
+       2
+      ],
+      [
+       "bar(x)",
+       9
+      ],
+      [
+       "y = bar(x)",
+       9
+      ],
+      [
+       "sink(y)",
+       10
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest46_find_flow_via_assignment",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source()",
+       3
+      ],
+      [
+       "x = source()",
+       3
+      ],
+      [
+       "sink(x)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "source()",
+       3
+      ],
+      [
+       "x = source()",
+       3
+      ],
+      [
+       "sink(x)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "source()@3 -> x = source()@3 -> sink(x)@4"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest47_find_flow_of_call_in_call",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source()",
+       6
+      ],
+      [
+       "sink(int arg)",
+       2
+      ],
+      [
+       "return arg;",
+       2
+      ],
+      [
+       "RET",
+       2
+      ],
+      [
+       "sink(source())",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "source()",
+       6
+      ],
+      [
+       "sink(int arg)",
+       2
+      ],
+      [
+       "return arg;",
+       2
+      ],
+      [
+       "RET",
+       2
+      ],
+      [
+       "sink(source())",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "source()@6 -> sink(int arg)@2 -> return arg;@2 -> RET@2 -> sink(source())@6"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest49_find_flow_via_assignment_for_global",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source()",
+       3
+      ],
+      [
+       "x = source()",
+       3
+      ],
+      [
+       "sink(x)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "source()",
+       3
+      ],
+      [
+       "x = source()",
+       3
+      ],
+      [
+       "sink(x)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "source()@3 -> x = source()@3 -> sink(x)@4"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest50_find_that_flow_is_blocked_by_assignment",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest50_find_that_flow_is_blocked_by_assignment",
+   "check": 1,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x = y",
+       4
+      ],
+      [
+       "sink(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x = y",
+       4
+      ],
+      [
+       "sink(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "x = y@4 -> sink(x)@5"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest51_find_via_assignment_with_field_access",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source()",
+       3
+      ],
+      [
+       "x.y = source()",
+       3
+      ],
+      [
+       "sink(x.y)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "source()",
+       3
+      ],
+      [
+       "x.y = source()",
+       3
+      ],
+      [
+       "sink(x.y)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "source()@3 -> x.y = source()@3 -> sink(x.y)@4"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest52_find_flow_via_assignment_with_indirect_field_access",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source()",
+       3
+      ],
+      [
+       "x->y = source()",
+       3
+      ],
+      [
+       "sink(x->y)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "source()",
+       3
+      ],
+      [
+       "x->y = source()",
+       3
+      ],
+      [
+       "sink(x->y)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "source()@3 -> x->y = source()@3 -> sink(x->y)@4"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest53_find_that_flow_is_blocked_by_assignment",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest53_find_that_flow_is_blocked_by_assignment",
+   "check": 1,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x.y = z",
+       4
+      ],
+      [
+       "sink(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x.y = z",
+       4
+      ],
+      [
+       "sink(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest54_find_flow_via_fscanf",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "fscanf(stdin, \"%d\", &data)",
+       4
+      ],
+      [
+       "data + 1",
+       5
+      ],
+      [
+       "result = data + 1",
+       5
+      ],
+      [
+       "printf(\"%d\\n\", result)",
+       6
+      ]
+     ],
+     [
+      [
+       "fscanf(stdin, \"%d\", &data)",
+       4
+      ],
+      [
+       "data + 1",
+       5
+      ],
+      [
+       "result = data + 1",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 6,
+    "pairs": [
+     [
+      [
+       "fscanf(stdin, \"%d\", &data)",
+       4
+      ],
+      [
+       "data + 1",
+       5
+      ],
+      [
+       "result = data + 1",
+       5
+      ],
+      [
+       "printf(\"%d\\n\", result)",
+       6
+      ]
+     ],
+     [
+      [
+       "fscanf(stdin, \"%d\", &data)",
+       4
+      ],
+      [
+       "data + 1",
+       5
+      ],
+      [
+       "result = data + 1",
+       5
+      ]
+     ],
+     [
+      [
+       "fscanf(stdin, \"%d\", &data)",
+       4
+      ],
+      [
+       "data + 1",
+       5
+      ],
+      [
+       "result = data + 1",
+       5
+      ]
+     ],
+     [
+      [
+       "fscanf(stdin, \"%d\", &data)",
+       4
+      ],
+      [
+       "data + 1",
+       5
+      ],
+      [
+       "result = data + 1",
+       5
+      ],
+      [
+       "printf(\"%d\\n\", result)",
+       6
+      ]
+     ],
+     [
+      [
+       "fscanf(stdin, \"%d\", &data)",
+       4
+      ],
+      [
+       "data + 1",
+       5
+      ],
+      [
+       "result = data + 1",
+       5
+      ]
+     ],
+     [
+      [
+       "fscanf(stdin, \"%d\", &data)",
+       4
+      ],
+      [
+       "data + 1",
+       5
+      ],
+      [
+       "result = data + 1",
+       5
+      ],
+      [
+       "printf(\"%d\\n\", result)",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "fscanf(stdin, \"%d\", &data)@4 -> data + 1@5 -> result = data + 1@5",
+    "fscanf(stdin, \"%d\", &data)@4 -> data + 1@5 -> result = data + 1@5 -> printf(\"%d\\n\", result)@6"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest55_identify_all_calls_to_free",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "cpg.call.name(\"free\").code.toSetMutable shouldBe Set(\"free(p)\")"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest55_find_flows_to_arguments_of_free",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 5,
+    "distinct": true
+   },
+   "joern_binary": {
+    "n": 8,
+    "pairs": [
+     [
+      [
+       "p = head",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "q = p->next",
+       10
+      ],
+      [
+       "p = q",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = q",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = q",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = head",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest55_find_flows_to_free",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 5,
+    "distinct": true
+   },
+   "joern_binary": {
+    "n": 8,
+    "pairs": [
+     [
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "q = p->next",
+       10
+      ],
+      [
+       "p = q",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = q",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = head",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = q",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p = head",
+       9
+      ],
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ],
+     [
+      [
+       "p != NULL",
+       9
+      ],
+      [
+       "free(p)",
+       11
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "count",
+   "goern_observed": 4,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest55_find_flows_from_identifiers_to_return_values_of_flow",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 8,
+    "distinct": true
+   },
+   "joern_binary": {
+    "n": 12,
+    "pairs": [
+     [
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "a = p0",
+       16
+      ],
+      [
+       "b=a",
+       17
+      ],
+      [
+       "b + c",
+       19
+      ],
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "c=0x31",
+       18
+      ],
+      [
+       "b + c",
+       19
+      ],
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "b=a",
+       17
+      ],
+      [
+       "b + c",
+       19
+      ],
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "a = p0",
+       16
+      ],
+      [
+       "b=a",
+       17
+      ],
+      [
+       "b + c",
+       19
+      ],
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "b=a",
+       17
+      ],
+      [
+       "b + c",
+       19
+      ],
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "b + c",
+       19
+      ],
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "b + c",
+       19
+      ],
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 8,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest55_find_flows_from_z_to_method_returns_of_flow",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 3,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 3,
+    "pairs": [
+     [
+      [
+       "z = b + c",
+       19
+      ],
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "z++",
+       20
+      ],
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ],
+     [
+      [
+       "x = z",
+       21
+      ],
+      [
+       "return x;",
+       22
+      ],
+      [
+       "RET",
+       15
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 3,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest56_find_flow_from_operator_indirectIndexAccess",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "fgets(inputBuffer, 0x100, stdin)",
+       6
+      ],
+      [
+       "atoi(inputBuffer)",
+       7
+      ],
+      [
+       "data = atoi(inputBuffer)",
+       7
+      ],
+      [
+       "strncpy(buffer, \"hello\", data)",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "fgets(inputBuffer, 0x100, stdin)",
+       6
+      ],
+      [
+       "atoi(inputBuffer)",
+       7
+      ],
+      [
+       "data = atoi(inputBuffer)",
+       7
+      ],
+      [
+       "strncpy(buffer, \"hello\", data)",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "fgets(inputBuffer, 0x100, stdin)@6 -> atoi(inputBuffer)@7 -> data = atoi(inputBuffer)@7 -> strncpy(buffer, \"hello\", data)@9"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest56_find_flow_from_operator_indirectIndexAccess",
+   "check": 1,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "fgets(inputBuffer, 0x100, stdin)",
+       6
+      ],
+      [
+       "atoi(inputBuffer)",
+       7
+      ],
+      [
+       "data = atoi(inputBuffer)",
+       7
+      ],
+      [
+       "buffer[data] = 1",
+       8
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "fgets(inputBuffer, 0x100, stdin)",
+       6
+      ],
+      [
+       "atoi(inputBuffer)",
+       7
+      ],
+      [
+       "data = atoi(inputBuffer)",
+       7
+      ],
+      [
+       "buffer[data] = 1",
+       8
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "fgets(inputBuffer, 0x100, stdin)@6 -> atoi(inputBuffer)@7 -> data = atoi(inputBuffer)@7 -> buffer[data] = 1@8"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest57_not_find_a_flow_from_a_at_foo_to_sink",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest58_not_find_a_flow_from_parameter_a_to_sink",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest59_find_flow_from_local_to_doFoo",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "doFoo(&foo)",
+       10
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTests60_not_return_flow",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTests61_find_flow_from_free_to_free",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "inside(flow.elements) { case List(i1: Identifier, i2: Identifier) => i1.name shouldBe \"data\" i1.lineNumber shouldBe Option(16) i2.name shouldBe \"data\" i2.lineNumber shouldBe Option(17) }"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTests62_not_report_flow",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "sink.reachableByFlows(source).count(path => path.elements.sizeIs > 1) shouldBe 0"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTests63_not_report_flow",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "sink.reachableByFlows(source).count(path => path.elements.sizeIs > 1) shouldBe 0"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTests64_report_flow",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "sink.reachableByFlows(source).count(path => path.elements.sizeIs > 1) shouldBe 1"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTests65_not_report_flow_from_free_to_free",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "sink.reachableByFlows(source).count(path => path.elements.sizeIs > 1) shouldBe 0"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTests66_report_flow_from_method_assignment_to_method_parameter_out",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x = 10",
+       3
+      ],
+      [
+       "RET",
+       2
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "unsupported",
+   "goern_observed": null,
+   "goern_detail": "sink \"cpg.method(\\\"foo\\\").parameter.asOutput\": asOutput: unsupported step"
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTests69_find_a_flow_where_the_first_element_is_a_literal",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "literal.code shouldBe \"\\\"firstName\\\"\""
+   ],
+   "note": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest70_Test_Interprocedural_have_a_flow_from_argument_which_itself_is_a_call_to_return",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "return 42;",
+       3
+      ],
+      [
+       "RET",
+       2
+      ],
+      [
+       "source()",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest71_not_find_a_flow_from_a_at_fgets_to_system",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTests67_find_flow_for_maxCallDepth_1",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "freeArg.reachableByFlows(freeArg).count(path => path.elements.sizeIs > 1) shouldBe 1"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTests68_find_flow_for_maxCallDepth_1",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "freeArg.reachableByFlows(freeArg).count(path => path.elements.sizeIs > 1) shouldBe 1"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest69_find_flows",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "sink.reachableBy(src).method.name.toSet shouldBe Set(\"foo\", \"bar\")"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest70_find_flows",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "sink.reachableByFlows(source).l.map(flowToResultPairs).toSet shouldBe Set( List((\"v2 <= 3\", 4), (\"(v1 = 1, v2 == 2) || v2 <= 3\", 4), (\"RET\", 2)), List((\"v2 == 2\", 4), (\"(v1 = 1, v2 == 2) || v2 <= 3\", 4), (\"RET\", 2)), List((\"return v2;\", 4), (\"RET\", 2)), List((\"v2 = 0\", 3), (\"v2 == 2\", 4), (\"(v1 = 1, v2 == 2) || v2 <= 3\", 4), (\"RET\", 2)) )"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest71_find_flows",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "sink.reachableByFlows(source).l.map(flowToResultPairs).toSet shouldBe Set( List((\"v1 = 0\", 5), (\"BAR(v1)\", 6), (\"RET\", 4)), List((\"v1 = 1\", 6), (\"RET\", 4)), List((\"BAR(v1)\", 6), (\"RET\", 4)) )"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest72_find_flows",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "sink.reachableByFlows(source).l.map(flowToResultPairs).toSet shouldBe Set( List( (\"source(struct wraping_struct w_struct)\", 20), (\"level1(w_struct->s_len)\", 21), (\"level1(struct struct_length s_len)\", 17), (\"level2(s_len->plen)\", 18), (\"level2(unsigned int *plen2)\", 14), (\"level3(plen2)\", 15), (\"level3(unsigned int *plen3)\", 11), (\"sink(plen3)\", 12) ) )"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest73_the_literal_in_x_2_should_taint_the_outer_expression",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x%=2",
+       4
+      ],
+      [
+       "call1(x%=2)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x%=2",
+       4
+      ],
+      [
+       "call1(x%=2)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "x%=2@4 -> call1(x%=2)@4"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest73_the_literal_in_x_2_should_taint_the_next_occurrence_of_x",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x%=2",
+       4
+      ],
+      [
+       "call2(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x%=2",
+       4
+      ],
+      [
+       "call2(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "x%=2@4 -> call2(x)@5"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest74_the_literal_in_x_2_should_taint_the_outer_expression",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x^=2",
+       4
+      ],
+      [
+       "call1(x^=2)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x^=2",
+       4
+      ],
+      [
+       "call1(x^=2)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "x^=2@4 -> call1(x^=2)@4"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest74_the_literal_in_x_2_should_taint_the_next_occurrence_of_x",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x^=2",
+       4
+      ],
+      [
+       "call2(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x^=2",
+       4
+      ],
+      [
+       "call2(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "x^=2@4 -> call2(x)@5"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest75_the_literal_in_x_2_should_taint_the_outer_expression",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x|=2",
+       4
+      ],
+      [
+       "call1(x|=2)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x|=2",
+       4
+      ],
+      [
+       "call1(x|=2)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "x|=2@4 -> call1(x|=2)@4"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest75_the_literal_in_x_2_should_taint_the_next_occurrence_of_x",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x|=2",
+       4
+      ],
+      [
+       "call2(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x|=2",
+       4
+      ],
+      [
+       "call2(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "x|=2@4 -> call2(x)@5"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest76_the_literal_in_x_2_should_taint_the_outer_expression",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x&=2",
+       4
+      ],
+      [
+       "call1(x&=2)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x&=2",
+       4
+      ],
+      [
+       "call1(x&=2)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "x&=2@4 -> call1(x&=2)@4"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest76_the_literal_in_x_2_should_taint_the_next_occurrence_of_x",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x&=2",
+       4
+      ],
+      [
+       "call2(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x&=2",
+       4
+      ],
+      [
+       "call2(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "x&=2@4 -> call2(x)@5"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest77_the_literal_in_x_2_should_taint_the_outer_expression",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x<<=2",
+       4
+      ],
+      [
+       "call1(x<<=2)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x<<=2",
+       4
+      ],
+      [
+       "call1(x<<=2)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "x<<=2@4 -> call1(x<<=2)@4"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest77_the_literal_in_x_2_should_taint_the_next_occurrence_of_x",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x<<=2",
+       4
+      ],
+      [
+       "call2(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x<<=2",
+       4
+      ],
+      [
+       "call2(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "x<<=2@4 -> call2(x)@5"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest78_the_literal_in_x_2_should_taint_the_outer_expression",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x>>=2",
+       4
+      ],
+      [
+       "call1(x>>=2)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x>>=2",
+       4
+      ],
+      [
+       "call1(x>>=2)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "x>>=2@4 -> call1(x>>=2)@4"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest78_the_literal_in_x_2_should_taint_the_next_occurrence_of_x",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x>>=2",
+       4
+      ],
+      [
+       "call2(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x>>=2",
+       4
+      ],
+      [
+       "call2(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "x>>=2@4 -> call2(x)@5"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest79_the_first_argument_in_a_operation_should_not_taint_its_second_argument",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest79_the_second_argument_in_a_operation_should_not_taint_its_first_argument",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest79_the_arguments_in_a_operation_should_taint_its_return_value",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x = 5",
+       3
+      ],
+      [
+       "x % y",
+       5
+      ],
+      [
+       "z = x % y",
+       5
+      ],
+      [
+       "call1(z)",
+       6
+      ]
+     ],
+     [
+      [
+       "y = 2",
+       4
+      ],
+      [
+       "x % y",
+       5
+      ],
+      [
+       "z = x % y",
+       5
+      ],
+      [
+       "call1(z)",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "y = 2",
+       4
+      ],
+      [
+       "x % y",
+       5
+      ],
+      [
+       "z = x % y",
+       5
+      ],
+      [
+       "call1(z)",
+       6
+      ]
+     ],
+     [
+      [
+       "x = 5",
+       3
+      ],
+      [
+       "x % y",
+       5
+      ],
+      [
+       "z = x % y",
+       5
+      ],
+      [
+       "call1(z)",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "x = 5@3 -> x % y@5 -> z = x % y@5 -> call1(z)@6",
+    "y = 2@4 -> x % y@5 -> z = x % y@5 -> call1(z)@6"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest80_elements_of_an_arrayInitializer_should_not_taint_each_other",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest80_elements_of_an_arrayInitializer_should_not_taint_each_other",
+   "check": 1,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest80_elements_of_an_arrayInitializer_should_not_taint_each_other",
+   "check": 2,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest80_elements_of_an_arrayInitializer_should_taint_its_return_value",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x = 10",
+       3
+      ],
+      [
+       "{x, y, 30}",
+       5
+      ],
+      [
+       "z[] = {x, y, 30}",
+       5
+      ],
+      [
+       "call1(z)",
+       6
+      ]
+     ],
+     [
+      [
+       "y = 20",
+       4
+      ],
+      [
+       "{x, y, 30}",
+       5
+      ],
+      [
+       "z[] = {x, y, 30}",
+       5
+      ],
+      [
+       "call1(z)",
+       6
+      ]
+     ],
+     [
+      [
+       "{x, y, 30}",
+       5
+      ],
+      [
+       "z[] = {x, y, 30}",
+       5
+      ],
+      [
+       "call1(z)",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 3,
+    "pairs": [
+     [
+      [
+       "{x, y, 30}",
+       5
+      ],
+      [
+       "z[] = {x, y, 30}",
+       5
+      ],
+      [
+       "call1(z)",
+       6
+      ]
+     ],
+     [
+      [
+       "x = 10",
+       3
+      ],
+      [
+       "{x, y, 30}",
+       5
+      ],
+      [
+       "z[] = {x, y, 30}",
+       5
+      ],
+      [
+       "call1(z)",
+       6
+      ]
+     ],
+     [
+      [
+       "y = 20",
+       4
+      ],
+      [
+       "{x, y, 30}",
+       5
+      ],
+      [
+       "z[] = {x, y, 30}",
+       5
+      ],
+      [
+       "call1(z)",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "x = 10@3 -> {x, y, 30}@5 -> z[] = {x, y, 30}@5 -> call1(z)@6",
+    "y = 20@4 -> {x, y, 30}@5 -> z[] = {x, y, 30}@5 -> call1(z)@6",
+    "{x, y, 30}@5 -> z[] = {x, y, 30}@5 -> call1(z)@6"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest81_not_find_a_flow_from_top_level_identifiers_to_call_inside_function",
+   "check": 0,
+   "language": "c",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest81_not_find_a_flow_from_top_level_identifiers_to_call_inside_function",
+   "check": 1,
+   "language": "c",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest81_not_find_a_flow_from_top_level_identifiers_to_call_inside_function",
+   "check": 2,
+   "language": "c",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DataFlowTests/DataFlowTest81_not_find_a_flow_from_top_level_identifiers_to_call_inside_function",
+   "check": 3,
+   "language": "c",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 3
+   },
+   "joern_binary": {
+    "size": 3
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 3,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DoublePointerDataflowTests/Issue5580_double_pointer_via_address_of_and_dereference_find_flow_from_colors_to_blue",
+   "check": 0,
+   "language": "c",
+   "kind": "nonempty",
+   "joern_test_expects": {},
+   "joern_binary": {
+    "n": 4,
+    "pairs": [
+     [
+      [
+       "colors[] = {\"red\", \"green\", \"blue\"}",
+       5
+      ],
+      [
+       "color_list = colors",
+       9
+      ],
+      [
+       "blue = *blue_pointer",
+       13
+      ],
+      [
+       "printf(\"B:%s\\n\", blue)",
+       17
+      ]
+     ],
+     [
+      [
+       "color_list = colors",
+       9
+      ],
+      [
+       "blue = *blue_pointer",
+       13
+      ]
+     ],
+     [
+      [
+       "colors[] = {\"red\", \"green\", \"blue\"}",
+       5
+      ],
+      [
+       "color_list = colors",
+       9
+      ],
+      [
+       "blue = *blue_pointer",
+       13
+      ]
+     ],
+     [
+      [
+       "color_list = colors",
+       9
+      ],
+      [
+       "blue = *blue_pointer",
+       13
+      ],
+      [
+       "printf(\"B:%s\\n\", blue)",
+       17
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 4,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DoublePointerDataflowTests/Issue5580_double_pointer_via_address_of_and_dereference_still_find_flow_from_colors_to_red",
+   "check": 0,
+   "language": "c",
+   "kind": "nonempty",
+   "joern_test_expects": {},
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "colors[] = {\"red\", \"green\", \"blue\"}",
+       5
+      ],
+      [
+       "red = colors[0]",
+       7
+      ],
+      [
+       "printf(\"R:%s\\n\", red)",
+       15
+      ]
+     ],
+     [
+      [
+       "colors[] = {\"red\", \"green\", \"blue\"}",
+       5
+      ],
+      [
+       "red = colors[0]",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 4,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DoublePointerDataflowTests/Issue5580_double_pointer_via_address_of_and_dereference_still_find_flow_from_colors_to_green",
+   "check": 0,
+   "language": "c",
+   "kind": "nonempty",
+   "joern_test_expects": {},
+   "joern_binary": {
+    "n": 4,
+    "pairs": [
+     [
+      [
+       "color_list = colors",
+       9
+      ],
+      [
+       "green = color_list[1]",
+       10
+      ]
+     ],
+     [
+      [
+       "colors[] = {\"red\", \"green\", \"blue\"}",
+       5
+      ],
+      [
+       "color_list = colors",
+       9
+      ],
+      [
+       "green = color_list[1]",
+       10
+      ]
+     ],
+     [
+      [
+       "colors[] = {\"red\", \"green\", \"blue\"}",
+       5
+      ],
+      [
+       "color_list = colors",
+       9
+      ],
+      [
+       "green = color_list[1]",
+       10
+      ],
+      [
+       "printf(\"G:%s\\n\", green)",
+       16
+      ]
+     ],
+     [
+      [
+       "color_list = colors",
+       9
+      ],
+      [
+       "green = color_list[1]",
+       10
+      ],
+      [
+       "printf(\"G:%s\\n\", green)",
+       16
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 4,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DoublePointerDataflowTests/direct_address_of_to_identifier_then_dereference_find_flow_from_colors_to_b",
+   "check": 0,
+   "language": "c",
+   "kind": "nonempty",
+   "joern_test_expects": {},
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "p = &colors",
+       6
+      ],
+      [
+       "b = *p",
+       7
+      ]
+     ],
+     [
+      [
+       "p = &colors",
+       6
+      ],
+      [
+       "b = *p",
+       7
+      ],
+      [
+       "use(b)",
+       8
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 2,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DoublePointerDataflowTests/reassigned_pointer_drops_stale_address_of_not_flow_from_a_to_x_after_reassignment",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DoublePointerDataflowTests/address_of_into_MethodParameterIn_then_dereference_find_flow_from_src_to_b",
+   "check": 0,
+   "language": "c",
+   "kind": "nonempty",
+   "joern_test_expects": {},
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "p = &src",
+       6
+      ],
+      [
+       "b = *p",
+       7
+      ],
+      [
+       "use(b)",
+       8
+      ]
+     ],
+     [
+      [
+       "p = &src",
+       6
+      ],
+      [
+       "b = *p",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 2,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DoublePointerDataflowTests/shadowed_locals_with_same_name_in_different_blocks_flow_from_a_to_x_then_and_not_to_x_else",
+   "check": 0,
+   "language": "c",
+   "kind": "nonempty",
+   "joern_test_expects": {},
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "p = &a",
+       8
+      ],
+      [
+       "x_then = *p",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DoublePointerDataflowTests/shadowed_locals_with_same_name_in_different_blocks_flow_from_a_to_x_then_and_not_to_x_else",
+   "check": 1,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DoublePointerDataflowTests/shadowed_locals_with_same_name_in_different_blocks_flow_from_b_to_x_else_and_not_to_x_then",
+   "check": 0,
+   "language": "c",
+   "kind": "nonempty",
+   "joern_test_expects": {},
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "p = &b",
+       11
+      ],
+      [
+       "x_else = *p",
+       12
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DoublePointerDataflowTests/shadowed_locals_with_same_name_in_different_blocks_flow_from_b_to_x_else_and_not_to_x_then",
+   "check": 1,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/DoublePointerDataflowTests/unrelated_sink_not_flow_from_a_to_sink_argument_b",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/IndirectMemberIndexDataflowTests/direct_indirect_field_access_from_parameter_flow_from_info_to_attrs_sink",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "direct_member(void *a1, struct xxx_t *info)",
+       8
+      ],
+      [
+       "sink(info->attrs)",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "direct_member(void *a1, struct xxx_t *info)",
+       8
+      ],
+      [
+       "sink(info->attrs)",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "direct_member(void *a1, struct xxx_t *info)@8 -> sink(info->attrs)@9"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/IndirectMemberIndexDataflowTests/nested_indirect_field_and_index_access_from_parameter_flow_from_info_to_nested_attrs_index_sink",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "nested_member_index(void *a1, struct xxx_t *info)",
+       8
+      ],
+      [
+       "sink(info->attrs[1])",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "nested_member_index(void *a1, struct xxx_t *info)",
+       8
+      ],
+      [
+       "sink(info->attrs[1])",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "nested_member_index(void *a1, struct xxx_t *info)@8 -> sink(info->attrs[1])@9"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/IndirectMemberIndexDataflowTests/nested_indirect_field_and_index_access_from_parameter_not_flow_from_a1_to_nested_attrs_index_sink",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/IndirectMemberIndexDataflowTests/dereference_of_assigned_pointer_from_buffer_parameter_flow_from_data_through_int_ptr_deref_to_sink",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "deref_assigned_pointer(int a1, int *array, unsigned char *data)",
+       4
+      ],
+      [
+       "idx = *int_ptr",
+       6
+      ],
+      [
+       "sink(idx)",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "deref_assigned_pointer(int a1, int *array, unsigned char *data)",
+       4
+      ],
+      [
+       "idx = *int_ptr",
+       6
+      ],
+      [
+       "sink(idx)",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "shape",
+   "goern_observed": [
+    "deref_assigned_pointer(int a1, int *array, unsigned char *data)@4 -> data + 8@5 -> (int *)(data + 8)@5 -> int_ptr = (int *)(data + 8)@5 -> idx = *int_ptr@6 -> sink(idx)@7"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/IndirectMemberIndexDataflowTests/dereference_of_assigned_pointer_from_buffer_parameter_not_flow_from_a1_to_sink_argument",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/LogicalOperatorDataflowTests/operands_of_a_logical_AND_in_a_condition_not_depend_on_each_other",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "a.ddgIn.collectAll[Identifier].map(id => (id.name, id.lineNumber.get)).l shouldBe List((\"a\", 5))",
+    "b.ddgIn.collectAll[Identifier].map(id => (id.name, id.lineNumber.get)).l shouldBe List((\"b\", 6))"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/LogicalOperatorDataflowTests/operands_of_a_logical_AND_in_a_condition_still_let_both_operands_flow_into_the_logical_expression",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "andCall.ddgIn.collectAll[Identifier].map(_.name).toSet shouldBe Set(\"a\", \"b\")"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/LogicalOperatorDataflowTests/operands_of_a_logical_OR_in_a_condition_not_depend_on_each_other",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "a.ddgIn.collectAll[Identifier].map(id => (id.name, id.lineNumber.get)).l shouldBe List((\"a\", 5))",
+    "b.ddgIn.collectAll[Identifier].map(id => (id.name, id.lineNumber.get)).l shouldBe List((\"b\", 6))"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/LogicalOperatorDataflowTests/a_value_defined_by_a_logical_AND_still_depend_on_the_left_operand",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "a = 1",
+       3
+      ],
+      [
+       "a && 0",
+       5
+      ],
+      [
+       "c = a && 0",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "a = 1",
+       3
+      ],
+      [
+       "a && 0",
+       5
+      ],
+      [
+       "c = a && 0",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "a = 1@3 -> a && 0@5 -> c = a && 0@5"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/LogicalOperatorDataflowTests/a_value_defined_by_a_logical_AND_still_depend_on_the_right_operand",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "b = 2",
+       4
+      ],
+      [
+       "1 && b",
+       6
+      ],
+      [
+       "d = 1 && b",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "b = 2",
+       4
+      ],
+      [
+       "1 && b",
+       6
+      ],
+      [
+       "d = 1 && b",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "b = 2@4 -> 1 && b@6 -> d = 1 && b@6"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/LogicalOperatorDataflowTests/a_call_as_the_right_operand_of_a_logical_AND_not_make_the_left_operand_depend_on_the_call",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "a.ddgIn.collectAll[Call].isEmpty shouldBe true"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/PureVirtualCallDataflowTests/A_call_on_an_object_of_a_class_that_overrides_a_pure_virtual_function_not_pass_taint_through_the_pure_virtual_function_when_the_override_returns_a_constant",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/PureVirtualCallDataflowTests/A_call_on_an_object_of_a_class_that_overrides_a_pure_virtual_function_find_the_path_through_the_override_when_it_returns_its_argument",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "test(char *src)",
+       5
+      ],
+      [
+       "impl.apply(src)",
+       7
+      ],
+      [
+       "apply(this, char *s)",
+       3
+      ],
+      [
+       "return s;",
+       3
+      ],
+      [
+       "RET",
+       3
+      ],
+      [
+       "impl.apply(src)",
+       7
+      ],
+      [
+       "sink(char *s)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "test(char *src)",
+       5
+      ],
+      [
+       "impl.apply(src)",
+       7
+      ],
+      [
+       "apply(this, char *s)",
+       3
+      ],
+      [
+       "return s;",
+       3
+      ],
+      [
+       "RET",
+       3
+      ],
+      [
+       "impl.apply(src)",
+       7
+      ],
+      [
+       "sink(char *s)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "test(char *src)@5 -> impl.apply(src)@7 -> apply(this, char *s)@3 -> return s;@3 -> RET@3 -> impl.apply(src)@7 -> sink(char *s)@4"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/PureVirtualCallDataflowTests/A_call_through_a_pointer_to_the_base_class_keep_the_path_through_the_pure_virtual_function_when_one_override_returns_a_constant",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "test(Op *op, char *src)",
+       5
+      ],
+      [
+       "op->apply(src)",
+       6
+      ],
+      [
+       "sink(char *s)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "test(Op *op, char *src)",
+       5
+      ],
+      [
+       "op->apply(src)",
+       6
+      ],
+      [
+       "sink(char *s)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "c/ReachingDefTests/ReachingDefTest1_create_ReachingDefFlowGraph_with_correct_entry_exit",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "flowGraph.entryNode shouldBe fooMethod",
+    "flowGraph.exitNode shouldBe fooMethod.methodReturn"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/ReachingDefTests/ReachingDefTest1_create_ReachingDefFlowGraph_with_correct_successors",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "id.name shouldBe \"y\"",
+    "flowGraph.succ(fooMethod.methodReturn) shouldBe List()",
+    "flowGraph.succ(ret) shouldBe List(fooMethod.methodReturn)"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/ReachingDefTests/ReachingDefTest1_create_ReachingDefFlowGraph_with_correct_predecessors",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "flowGraph.pred(id) shouldBe List(fooMethod)",
+    "flowGraph.pred(fooMethod.methodReturn) shouldBe List(ret)"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/ReachingDefTests/ReachingDefTest2_create_ReachingDefFlowGraph_with_correct_successors",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "flowGraph.succ(fooMethod) shouldBe List(param1)",
+    "flowGraph.succ(param1) shouldBe List(param2)",
+    "id.name shouldBe \"y\"",
+    "flowGraph.succ(ret).iterator.to(Set) shouldBe Set(paramOut1)",
+    "flowGraph.succ(paramOut1) shouldBe List(paramOut2)",
+    "flowGraph.succ(paramOut2) shouldBe List(fooMethod.methodReturn)"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/ReachingDefTests/ReachingDefTest2_create_ReachingDefFlowGraph_with_correct_predecessors",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "flowGraph.pred(param2) shouldBe List(param1)",
+    "flowGraph.pred(param1) shouldBe List(fooMethod)",
+    "flowGraph.pred(paramOut1) shouldBe List(ret)",
+    "flowGraph.pred(paramOut2) shouldBe List(paramOut1)",
+    "flowGraph.pred(fooMethod.methodReturn) shouldBe List(paramOut2)"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/ReachingDefTests/ReachingDefTest3_create_ReachingDefFlowGraph_with_correct_successors",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "flowGraph.succ(param1) shouldBe List(param2)",
+    "id.name shouldBe \"y\"",
+    "flowGraph.succ(cpg.call.codeExact(\"y = x + 1\").head) shouldBe List(paramOut1)",
+    "flowGraph.succ(paramOut1) shouldBe List(paramOut2)",
+    "flowGraph.succ(paramOut2) shouldBe List(fooMethod.methodReturn)"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/ReachingDefTests/ReachingDefTest3_create_ReachingDefFlowGraph_with_correct_predecessors",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "flowGraph.pred(param1) shouldBe List(fooMethod)",
+    "flowGraph.pred(param2) shouldBe List(param1)",
+    "flowGraph.pred(paramOut1) shouldBe List(call)",
+    "flowGraph.pred(paramOut2) shouldBe List(paramOut1)",
+    "flowGraph.pred(fooMethod.methodReturn) shouldBe List(paramOut2)"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/ReachingDefTests/ReachingDefTest4_number_every_CFG_node_once_those_no_path_reaches_after_the_reachable_ones",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "reachable should not contain assignment",
+    "flowGraph.nodeToNumber.keySet shouldBe (reachable ++ fooMethod.cfgNode.l).toSet",
+    "flowGraph.numberToNode.size shouldBe flowGraph.nodeToNumber.size",
+    "reachable.map(flowGraph.nodeToNumber) shouldBe reachable.indices.toList",
+    "flowGraph.nodeToNumber(assignment) should be >= reachable.size"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/ReachingDefTests/ReachingDefTest5_give_the_first_node_of_the_body_the_loop_s_back_edge_as_a_predecessor",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "fooMethod.cfgFirst.l shouldBe List(condition)",
+    "flowGraph.pred(condition).iterator.to(Set) shouldBe Set(fooMethod.parameter.head, assignment)"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/ReachingDefTests/ReachingDefTest5_let_the_definition_in_the_loop_reach_the_loop_condition",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "condition.ddgIn.l should contain(assignment.argument(1))"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/ReachingDefTests/ReachingDefTest5_find_the_flow_from_the_loop_body_to_the_return",
+   "check": 0,
+   "language": "c",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "n - 1",
+       4
+      ],
+      [
+       "n = n - 1",
+       4
+      ],
+      [
+       "n > 0",
+       3
+      ],
+      [
+       "return n;",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "n - 1",
+       4
+      ],
+      [
+       "n = n - 1",
+       4
+      ],
+      [
+       "n > 0",
+       3
+      ],
+      [
+       "return n;",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "shorter",
+   "goern_observed": [
+    "n - 1@4 -> n = n - 1@4 -> return n;@6"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/StructAliasDataflowTests/pointer_field_write_read_through_the_struct_flow_from_one_through_direct_struct_field_access",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "nums.number_1 = one",
+       12
+      ],
+      [
+       "printf(\"%d\", nums.number_1)",
+       13
+      ]
+     ],
+     [
+      [
+       "one = 1",
+       11
+      ],
+      [
+       "nums.number_1 = one",
+       12
+      ],
+      [
+       "printf(\"%d\", nums.number_1)",
+       13
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "nums.number_1 = one",
+       12
+      ],
+      [
+       "printf(\"%d\", nums.number_1)",
+       13
+      ]
+     ],
+     [
+      [
+       "one = 1",
+       11
+      ],
+      [
+       "nums.number_1 = one",
+       12
+      ],
+      [
+       "printf(\"%d\", nums.number_1)",
+       13
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "nums.number_1 = one@12 -> printf(\"%d\", nums.number_1)@13",
+    "one = 1@11 -> nums.number_1 = one@12 -> printf(\"%d\", nums.number_1)@13"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/StructAliasDataflowTests/pointer_field_write_read_through_the_struct_flow_from_two_through_pointer_write_and_struct_field_read",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "nums_p->number_2 = two",
+       17
+      ],
+      [
+       "printf(\"%d\", nums.number_2)",
+       18
+      ]
+     ],
+     [
+      [
+       "two = 2",
+       15
+      ],
+      [
+       "nums_p->number_2 = two",
+       17
+      ],
+      [
+       "printf(\"%d\", nums.number_2)",
+       18
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "nums_p->number_2 = two",
+       17
+      ],
+      [
+       "printf(\"%d\", nums.number_2)",
+       18
+      ]
+     ],
+     [
+      [
+       "two = 2",
+       15
+      ],
+      [
+       "nums_p->number_2 = two",
+       17
+      ],
+      [
+       "printf(\"%d\", nums.number_2)",
+       18
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "nums_p->number_2 = two@17 -> printf(\"%d\", nums.number_2)@18",
+    "two = 2@15 -> nums_p->number_2 = two@17 -> printf(\"%d\", nums.number_2)@18"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/StructAliasDataflowTests/struct_write_pointer_field_read_flow_from_struct_assignment_to_pointer_field_read",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "two = 2",
+       12
+      ],
+      [
+       "nums.number_2 = two",
+       13
+      ],
+      [
+       "printf(\"%d\", nums_p->number_2)",
+       14
+      ]
+     ],
+     [
+      [
+       "nums.number_2 = two",
+       13
+      ],
+      [
+       "printf(\"%d\", nums_p->number_2)",
+       14
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "two = 2",
+       12
+      ],
+      [
+       "nums.number_2 = two",
+       13
+      ],
+      [
+       "printf(\"%d\", nums_p->number_2)",
+       14
+      ]
+     ],
+     [
+      [
+       "nums.number_2 = two",
+       13
+      ],
+      [
+       "printf(\"%d\", nums_p->number_2)",
+       14
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "nums.number_2 = two@13 -> printf(\"%d\", nums_p->number_2)@14",
+    "two = 2@12 -> nums.number_2 = two@13 -> printf(\"%d\", nums_p->number_2)@14"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/StructAliasDataflowTests/field_sensitivity_across_pointer_alias_not_flow_into_a_different_struct_field",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/StructAliasDataflowTests/field_sensitivity_on_simplified_struct_members_flow_through_buf_only_not_len",
+   "check": 0,
+   "language": "c",
+   "kind": "nonempty",
+   "joern_test_expects": {},
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "source()",
+       8
+      ],
+      [
+       "d.buf = source()",
+       8
+      ],
+      [
+       "sink(d.buf)",
+       10
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "c/StructAliasDataflowTests/field_sensitivity_on_simplified_struct_members_not_flow_from_buf_assignment_into_len",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/StructAliasDataflowTests/reassignment_drops_stale_pointer_alias_not_report_flow_after_pointer_reassignment",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/StructAliasDataflowTests/repeated_address_of_the_same_struct_keeps_the_alias_flow_when_every_assignment_takes_the_address_of_the_same_variable",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source()",
+       10
+      ],
+      [
+       "p->f = source()",
+       10
+      ],
+      [
+       "sink(s.f)",
+       12
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "source()",
+       10
+      ],
+      [
+       "p->f = source()",
+       10
+      ],
+      [
+       "sink(s.f)",
+       12
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "source()@10 -> p->f = source()@10 -> sink(s.f)@12"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/StructAliasDataflowTests/shadowed_pointer_alias_stays_on_the_inner_variable_flow_from_the_inner_pointer_write_to_the_struct_field",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source()",
+       11
+      ],
+      [
+       "p->f = source()",
+       11
+      ],
+      [
+       "sink(s.f)",
+       13
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "source()",
+       11
+      ],
+      [
+       "p->f = source()",
+       11
+      ],
+      [
+       "sink(s.f)",
+       13
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "source()@11 -> p->f = source()@11 -> sink(s.f)@13"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/StructAliasDataflowTests/outer_pointer_does_not_inherit_an_inner_alias_not_flow_from_the_outer_pointer_write_into_the_inner_alias_target",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/StructAliasDataflowTests/outer_pointer_read_does_not_use_an_inner_alias_not_flow_from_the_struct_write_into_the_outer_pointer_read",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/StructAliasDataflowTests/inner_pointer_write_does_not_reach_an_outer_pointer_read_not_flow_across_shadowed_pointer_names",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/TernaryPointerCallTests/ternary_function_designators_invoked_via_pointer_call_not_treat_bare_designators_as_direct_calls",
+   "check": 0,
+   "language": "c",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 0
+   },
+   "joern_binary": {
+    "size": 0
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/TernaryPointerCallTests/ternary_function_designators_invoked_via_pointer_call_not_treat_bare_designators_as_direct_calls",
+   "check": 1,
+   "language": "c",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 0
+   },
+   "joern_binary": {
+    "size": 0
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/TernaryPointerCallTests/ternary_function_designators_invoked_via_pointer_call_flow_source_into_printf_via_either_branch_callee",
+   "check": 0,
+   "language": "c",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "source = \"source\"",
+       15
+      ],
+      [
+       "(cond ? open_file_1 : open_file_2)(source)",
+       16
+      ],
+      [
+       "open_file_1(char *arg)",
+       5
+      ],
+      [
+       "printf(arg)",
+       6
+      ]
+     ],
+     [
+      [
+       "source = \"source\"",
+       15
+      ],
+      [
+       "(cond ? open_file_1 : open_file_2)(source)",
+       16
+      ],
+      [
+       "open_file_2(char *arg)",
+       9
+      ],
+      [
+       "printf(arg)",
+       10
+      ]
+     ],
+     [
+      [
+       "(cond ? open_file_1 : open_file_2)(source)",
+       16
+      ],
+      [
+       "open_file_1(char *arg)",
+       5
+      ],
+      [
+       "printf(arg)",
+       6
+      ]
+     ],
+     [
+      [
+       "(cond ? open_file_1 : open_file_2)(source)",
+       16
+      ],
+      [
+       "open_file_2(char *arg)",
+       9
+      ],
+      [
+       "printf(arg)",
+       10
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 4,
+    "pairs": [
+     [
+      [
+       "(cond ? open_file_1 : open_file_2)(source)",
+       16
+      ],
+      [
+       "open_file_2(char *arg)",
+       9
+      ],
+      [
+       "printf(arg)",
+       10
+      ]
+     ],
+     [
+      [
+       "(cond ? open_file_1 : open_file_2)(source)",
+       16
+      ],
+      [
+       "open_file_1(char *arg)",
+       5
+      ],
+      [
+       "printf(arg)",
+       6
+      ]
+     ],
+     [
+      [
+       "source = \"source\"",
+       15
+      ],
+      [
+       "(cond ? open_file_1 : open_file_2)(source)",
+       16
+      ],
+      [
+       "open_file_1(char *arg)",
+       5
+      ],
+      [
+       "printf(arg)",
+       6
+      ]
+     ],
+     [
+      [
+       "source = \"source\"",
+       15
+      ],
+      [
+       "(cond ? open_file_1 : open_file_2)(source)",
+       16
+      ],
+      [
+       "open_file_2(char *arg)",
+       9
+      ],
+      [
+       "printf(arg)",
+       10
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "(cond ? open_file_1 : open_file_2)(source)@16 -> open_file_1(char *arg)@5 -> printf(arg)@6",
+    "(cond ? open_file_1 : open_file_2)(source)@16 -> open_file_2(char *arg)@9 -> printf(arg)@10",
+    "source = \"source\"@15 -> (cond ? open_file_1 : open_file_2)(source)@16 -> open_file_1(char *arg)@5 -> printf(arg)@6",
+    "source = \"source\"@15 -> (cond ? open_file_1 : open_file_2)(source)@16 -> open_file_2(char *arg)@9 -> printf(arg)@10"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "c/TernaryPointerCallTests/ternary_function_designators_invoked_via_pointer_call_not_flow_unrelated_identifiers_into_printf",
+   "check": 0,
+   "language": "c",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "c/TernaryPointerCallTests/pointer_call_through_a_function_name_the_graph_has_no_method_for_still_link_the_other_pointer_calls_to_the_functions_their_receivers_name",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "call._callOut.cast[Method].name.toSetMutable shouldBe Set(\"first\", \"second\")"
+   ],
+   "note": null
+  },
+  {
+   "id": "c/TernaryPointerCallTests/chained_calls_after_ternary_function_designator_not_link_method_references_from_inner_receiver_expressions_in_chained_calls",
+   "language": "c",
+   "status": "unsupported",
+   "untranscribed": [
+    "bazTargets.shouldNot(contain(\"foo\"))",
+    "bazTargets.shouldNot(contain(\"bar\"))"
+   ],
+   "note": null
+  },
+  {
+   "id": "python/DataFlowTests/intra_procedural",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "a = 42",
+       2
+      ],
+      [
+       "foo(a, b)",
+       3
+      ],
+      [
+       "c = foo(a, b)",
+       3
+      ],
+      [
+       "print(c)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/intra_procedural_2",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "foo(20)",
+       2
+      ],
+      [
+       "x = foo(20)",
+       2
+      ],
+      [
+       "print(x)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "foo(20)",
+       2
+      ],
+      [
+       "x = foo(20)",
+       2
+      ],
+      [
+       "print(x)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "foo(20)@2 -> x = foo(20)@2 -> print(x)@3"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_aliased_literal_to_imported_external_method_call_return_value",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "a = 20",
+       3
+      ],
+      [
+       "foo(a)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "a = 20",
+       3
+      ],
+      [
+       "foo(a)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "a = 20@3 -> foo(a)@4"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literal_directly_used_in_imported_external_method_call_return_value",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "foo(20)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "foo(20)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "foo(20)@3"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/no_flow_from_aliased_literal_to_imported_external_method_call_return_value_given_empty_semantics",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/no_flow_from_aliased_literal_to_imported_external_method_call_return_value_given_receiver_only_semantics",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/no_flow_from_aliased_literal_to_imported_external_method_call_return_value_given_argument1_only_semantics",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/no_flow_from_literal_to_imported_external_method_return_value_given_empty_semantics",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/no_flow_from_literal_to_imported_external_method_return_value_given_receiver_only_semantics",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/no_flow_from_literal_to_imported_external_method_return_value_given_argument1_only_semantics",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/no_flow_from_aliased_literal_to_method_call_return_value_given_empty_semantics",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/no_flow_from_aliased_literal_to_method_call_return_value_given_receiver_only_semantics",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/don_t_taint_the_return_value_when_specifying_a_named_argument",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "foo.baz(A = 1)",
+       3
+      ],
+      [
+       "foo.bar(foo.baz(A = 1))",
+       3
+      ],
+      [
+       "foo.baz(A = 1)",
+       3
+      ]
+     ],
+     [
+      [
+       "foo.baz(A = 1)",
+       3
+      ],
+      [
+       "foo.bar(foo.baz(A = 1))",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "fail",
+   "goern_level": "unsupported",
+   "goern_observed": null,
+   "goern_detail": "the test's semantics use PassThroughMapping or named-argument FlowMappings, which Goern's rule files cannot express (positional (from, to) pairs only); not run"
+  },
+  {
+   "id": "python/DataFlowTests/chained_call",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "a = 42",
+       2
+      ],
+      [
+       "foo(a)",
+       3
+      ],
+      [
+       "tmp0 = foo(a)",
+       3
+      ],
+      [
+       "foo(a).bar()",
+       3
+      ],
+      [
+       "c = tmp0 = foo(a)\nfoo(a).bar()",
+       3
+      ],
+      [
+       "sink(c)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/inter_procedural_call_1",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "return 42",
+       3
+      ],
+      [
+       "RET",
+       2
+      ],
+      [
+       "foo()",
+       4
+      ],
+      [
+       "bar = foo()",
+       4
+      ],
+      [
+       "print(bar)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/inter_procedural_call_2",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "source = 42",
+       5
+      ],
+      [
+       "foo(source)",
+       6
+      ],
+      [
+       "foo(input)",
+       2
+      ],
+      [
+       "sink(input)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_class_variable_to_sink",
+   "check": 0,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_class_variable_to_sink",
+   "check": 1,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_class_variable_to_sink",
+   "check": 2,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x",
+       3
+      ],
+      [
+       "sink(self.x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_class_variable_to_sink_in_assignment",
+   "check": 0,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_class_variable_to_sink_in_assignment",
+   "check": 1,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_class_variable_to_sink_in_assignment",
+   "check": 2,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x",
+       3
+      ],
+      [
+       "sink(self.x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literal_to_class_variable_to_sink_in_assignment",
+   "check": 0,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literal_to_class_variable_to_sink_in_assignment",
+   "check": 1,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literal_to_class_variable_to_sink_in_assignment",
+   "check": 2,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x = 'sensitive'",
+       3
+      ],
+      [
+       "sink(self.x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_instance_variable_in_constructor_MEMBER_to_sink",
+   "check": 0,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_instance_variable_in_constructor_MEMBER_to_sink",
+   "check": 1,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_instance_variable_in_constructor_MEMBER_to_sink",
+   "check": 2,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x",
+       4
+      ],
+      [
+       "sink(self.x)",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literal_to_instance_variable_in_constructor_MEMBER_to_sink",
+   "check": 0,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literal_to_instance_variable_in_constructor_MEMBER_to_sink",
+   "check": 1,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literal_to_instance_variable_in_constructor_MEMBER_to_sink",
+   "check": 2,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "self.x = 'sensitive'",
+       4
+      ],
+      [
+       "sink(self.x)",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_global_variable_to_sink",
+   "check": 0,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 2
+   },
+   "joern_binary": {
+    "size": 2
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 2,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_global_variable_to_sink",
+   "check": 1,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_global_variable_to_sink",
+   "check": 2,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 2,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "requests.post(url, json = {\"isloop\":True, \"data\":accountId}, auth = data.password)",
+       8
+      ],
+      [
+       "requests.post(url, json = {\"isloop\":True, \"data\":accountId}, auth = data.password)",
+       7
+      ]
+     ],
+     [
+      [
+       "url = \"https://app.commissionly.io/api/public/opportunity\"",
+       3
+      ],
+      [
+       "requests.post(url, json = {\"isloop\":True, \"data\":accountId}, auth = data.password)",
+       8
+      ],
+      [
+       "requests.post(url, json = {\"isloop\":True, \"data\":accountId}, auth = data.password)",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 2,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_global_variable_to_sink",
+   "check": 3,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_global_variable_to_sink",
+   "check": 4,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "url = \"https://app.commissionly.io/api/public/opportunity\"",
+       3
+      ],
+      [
+       "requests.post(url, json = {\"isloop\":True, \"data\":accountId}, auth = data.password)",
+       8
+      ],
+      [
+       "requests.post(url, json = {\"isloop\":True, \"data\":accountId}, auth = data.password)",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/Flow_correctly_from_parent_scope_to_child_function_scope",
+   "check": 0,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/Flow_correctly_from_parent_scope_to_child_function_scope",
+   "check": 1,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/Flow_correctly_from_parent_scope_to_child_function_scope",
+   "check": 2,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/Flow_correctly_from_parent_scope_to_child_function_scope",
+   "check": 3,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/Flow_correctly_from_parent_scope_to_child_function_scope",
+   "check": 4,
+   "language": "python",
+   "kind": "reachableBy",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "n": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/Flow_correctly_from_parent_scope_to_child_function_scope",
+   "check": 5,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "size": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/Flow_correctly_from_parent_scope_to_child_function_scope",
+   "check": 6,
+   "language": "python",
+   "kind": "reachableBy",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "n": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_function_param_to_sink",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "password",
+       14
+      ],
+      [
+       "(self.user, self.password)",
+       14
+      ],
+      [
+       "requests.post(\"https://app.commissionly.io/api/public/opportunity\", json = {\"isloop\":True, \"data\":chunk}, auth = (self.user,self.password))",
+       12
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_function_param_to_sink",
+   "check": 1,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 2,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "get_event_data(self, accountId)",
+       5
+      ],
+      [
+       "tmp0[\"accountId\"] = accountId",
+       6
+      ],
+      [
+       "tmp0",
+       6
+      ],
+      [
+       "payload = tmp0 = {}\ntmp0[\"accountId\"] = accountId\ntmp0",
+       6
+      ],
+      [
+       "requests.get(\"https://www.eventbriteapi.com/v3/users/me\", params = payload)",
+       9
+      ],
+      [
+       "requests.get(\"https://www.eventbriteapi.com/v3/users/me\", params = payload)",
+       8
+      ]
+     ],
+     [
+      [
+       "tmp0[\"accountId\"] = accountId",
+       6
+      ],
+      [
+       "tmp0",
+       6
+      ],
+      [
+       "payload = tmp0 = {}\ntmp0[\"accountId\"] = accountId\ntmp0",
+       6
+      ],
+      [
+       "requests.get(\"https://www.eventbriteapi.com/v3/users/me\", params = payload)",
+       9
+      ],
+      [
+       "requests.get(\"https://www.eventbriteapi.com/v3/users/me\", params = payload)",
+       8
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_index_access_to_index_access",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "y = dict()",
+       4
+      ],
+      [
+       "sink(y)",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_expression_that_taints_global_variable_to_sink",
+   "check": 0,
+   "language": "python",
+   "kind": "nonempty",
+   "joern_test_expects": {},
+   "joern_binary": {
+    "n": 3,
+    "pairs": [
+     [
+      [
+       "tmp0['y'] = F.sum('y')",
+       2
+      ],
+      [
+       "tmp0",
+       2
+      ],
+      [
+       "d = tmp0 = {}\ntmp0['x'] = F.sum('x')\ntmp0['y'] = F.sum('y')\ntmp0['z'] = F.sum('z')\ntmp0",
+       2
+      ],
+      [
+       "sink(d)",
+       10
+      ]
+     ],
+     [
+      [
+       "tmp0['z'] = F.sum('z')",
+       2
+      ],
+      [
+       "tmp0",
+       2
+      ],
+      [
+       "d = tmp0 = {}\ntmp0['x'] = F.sum('x')\ntmp0['y'] = F.sum('y')\ntmp0['z'] = F.sum('z')\ntmp0",
+       2
+      ],
+      [
+       "sink(d)",
+       10
+      ]
+     ],
+     [
+      [
+       "tmp0['x'] = F.sum('x')",
+       2
+      ],
+      [
+       "tmp0",
+       2
+      ],
+      [
+       "d = tmp0 = {}\ntmp0['x'] = F.sum('x')\ntmp0['y'] = F.sum('y')\ntmp0['z'] = F.sum('z')\ntmp0",
+       2
+      ],
+      [
+       "sink(d)",
+       10
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "unsupported",
+   "goern_observed": null,
+   "goern_detail": "source \"cpg.call(Operators.indexAccess).where(_.code(\\\".*['(x|y|z)'].*\\\")).l\": unsupported argument at \"Operators.indexAccess).where(_.code(\\\".*['(x|y|z)'].*\\\")).l\""
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_expression_that_taints_global_variable_to_specifically_imported_sink",
+   "language": "python",
+   "status": "unsupported",
+   "untranscribed": [
+    "flow shouldBe List( (\"tmp0['x'] = 123\", 4), (\"tmp0['x'] = 123\", 3), (\"tmp0\", 3), ( \"\"\"d = tmp0 = {} |tmp0['x'] = 123 |tmp0\"\"\".stripMargin, 3 ), (\"bar(d)\", 9) )"
+   ],
+   "note": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_expression_that_taints_global_variable_to_imported_member_sink",
+   "language": "python",
+   "status": "unsupported",
+   "untranscribed": [
+    "flow shouldBe List( (\"tmp0['x'] = 123\", 4), (\"tmp0['x'] = 123\", 3), (\"tmp0\", 3), ( \"\"\"d = tmp0 = {} |tmp0['x'] = 123 |tmp0\"\"\".stripMargin, 3 ), (\"bar.baz(d)\", 9) )"
+   ],
+   "note": null
+  },
+  {
+   "id": "python/DataFlowTests/lookup_of_init_call",
+   "language": "python",
+   "status": "unsupported",
+   "untranscribed": [
+    "method.fullName shouldBe \"models.py:<module>.Foo.__init__\"",
+    "typeDeclFullName shouldBe \"models.py:<module>.Foo\""
+   ],
+   "note": null
+  },
+  {
+   "id": "python/DataFlowTests/lookup_of_init_call_even_when_hidden_in_base_class",
+   "language": "python",
+   "status": "unsupported",
+   "untranscribed": [
+    "method.fullName shouldBe \"models.py:<module>.Foo.__init__\"",
+    "typeDeclFullName shouldBe \"models.py:<module>.Foo\""
+   ],
+   "note": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literal_used_in_external_call_to_dictionary_value",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "foo(\"X\")",
+       2
+      ],
+      [
+       "x = foo(\"X\")",
+       2
+      ],
+      [
+       "tmp0[\"x\"] = x",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "foo(\"X\")",
+       2
+      ],
+      [
+       "x = foo(\"X\")",
+       2
+      ],
+      [
+       "tmp0[\"x\"] = x",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "shape",
+   "goern_observed": [
+    "foo(\"X\")@2 -> x = foo(\"X\")@2 -> \"x\": x@3"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literal_used_in_external_call_to_dictionary_value_inside_a_method",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "foo(\"X\")",
+       2
+      ],
+      [
+       "x = foo(\"X\")",
+       2
+      ],
+      [
+       "tmp0[\"x\"] = x",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "foo(\"X\")",
+       2
+      ],
+      [
+       "x = foo(\"X\")",
+       2
+      ],
+      [
+       "tmp0[\"x\"] = x",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literal_used_in_external_call_to_dictionary_value_inside_a_try_catch_inside_of_a_method",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "foo(\"X\")",
+       2
+      ],
+      [
+       "x = foo(\"X\")",
+       2
+      ],
+      [
+       "tmp0[\"x\"] = x",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "foo(\"X\")",
+       2
+      ],
+      [
+       "x = foo(\"X\")",
+       2
+      ],
+      [
+       "tmp0[\"x\"] = x",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literal_used_in_imported_member_call_to_dictionary_value_used_as_keyword_argument_to_another_imported_member",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "a.run(\"X\")",
+       4
+      ],
+      [
+       "x = a.run(\"X\")",
+       4
+      ],
+      [
+       "tmp0[\"x\"] = x",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "a.run(\"X\")",
+       4
+      ],
+      [
+       "x = a.run(\"X\")",
+       4
+      ],
+      [
+       "tmp0[\"x\"] = x",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literals_in_dictionary_literal_assignment_and_first_argument_to_second_argument",
+   "language": "python",
+   "status": "unsupported",
+   "untranscribed": [
+    "flow1 shouldBe List((\"print(1, x)\", 3))",
+    "flow10 shouldBe List( (\"tmp0['x'] = 10\", 2), (\"tmp0\", 2), (\"x = tmp0 = {}\\ntmp0['x'] = 10\\ntmp0\", 2), (\"print(1, x)\", 3) )"
+   ],
+   "note": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literal_in_dictionary_literal_assignment_to_second_argument_using_custom_flows",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "tmp0['x'] = 10",
+       2
+      ],
+      [
+       "tmp0",
+       2
+      ],
+      [
+       "x = tmp0 = {}\ntmp0['x'] = 10\ntmp0",
+       2
+      ],
+      [
+       "print(1, x)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "print(1, x)",
+       3
+      ]
+     ],
+     [
+      [
+       "tmp0['x'] = 10",
+       2
+      ],
+      [
+       "tmp0",
+       2
+      ],
+      [
+       "x = tmp0 = {}\ntmp0['x'] = 10\ntmp0",
+       2
+      ],
+      [
+       "print(1, x)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "fail",
+   "goern_level": "unsupported",
+   "goern_observed": null,
+   "goern_detail": "the test's semantics use PassThroughMapping or named-argument FlowMappings, which Goern's rule files cannot express (positional (from, to) pairs only); not run"
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literals_in_dictionary_literal_and_first_argument_to_second_argument",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "tmp0['x'] = 10",
+       2
+      ],
+      [
+       "tmp0",
+       2
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "tmp0['x'] = 10",
+       2
+      ],
+      [
+       "tmp0",
+       2
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "shape",
+   "goern_observed": [
+    "'x': 10@2 -> {'x': 10}@2"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literals_into_a_dictionary_literal_used_as_an_argument_to_an_external_call",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x = 100",
+       3
+      ],
+      [
+       "tmp0['Property'] = x",
+       4
+      ],
+      [
+       "tmp0",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x = 100",
+       3
+      ],
+      [
+       "tmp0['Property'] = x",
+       4
+      ],
+      [
+       "tmp0",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "shape",
+   "goern_observed": [
+    "'Property': x@4 -> {'Property': x}@4",
+    "x = 100@3 -> 'Property': x@4 -> {'Property': x}@4"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literal_in_an_imported_dictionary_literal_to_print",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "tmp0[\"Property1\"] = \"foo\"",
+       2
+      ],
+      [
+       "baz = from p1.bar import baz",
+       2
+      ],
+      [
+       "print(baz)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "tmp0[\"Property1\"] = \"foo\"",
+       2
+      ],
+      [
+       "baz = from p1.bar import baz",
+       2
+      ],
+      [
+       "print(baz)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literal_in_an_imported_method_returned_dictionary_to_print",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "tmp0[\"Property\"] = \"foo\"",
+       3
+      ],
+      [
+       "tmp0",
+       3
+      ],
+      [
+       "return {\"Property\": \"foo\"}",
+       3
+      ],
+      [
+       "RET",
+       2
+      ],
+      [
+       "bar.baz()",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "tmp0[\"Property\"] = \"foo\"",
+       3
+      ],
+      [
+       "tmp0",
+       3
+      ],
+      [
+       "return {\"Property\": \"foo\"}",
+       3
+      ],
+      [
+       "RET",
+       2
+      ],
+      [
+       "bar.baz()",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "shape",
+   "goern_observed": [
+    "\"Property\": \"foo\"@3 -> {\"Property\": \"foo\"}@3 -> return {\"Property\": \"foo\"}@3 -> RET@2 -> bar.baz()@3"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_global_variable_defined_in_imported_file_and_used_as_argument_to_print",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "FOOBAR = \"XYZ\"",
+       2
+      ],
+      [
+       "FOOBAR = from models import FOOBAR",
+       2
+      ],
+      [
+       "print(FOOBAR)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "fail",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_global_variable_defined_in_imported_file_and_used_inside_a_method_as_argument_to_print",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "FOOBAR = \"XYZ\"",
+       2
+      ],
+      [
+       "FOOBAR = from models import FOOBAR",
+       2
+      ],
+      [
+       "print(FOOBAR)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "fail",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_global_variable_defined_in_imported_file_and_used_as_argument_to_another_module_s_imported_method",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "FOOBAR = \"XYZ\"",
+       2
+      ],
+      [
+       "FOOBAR = from models import FOOBAR",
+       3
+      ],
+      [
+       "service.doThing(FOOBAR)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "fail",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_global_variable_defined_in_imported_file_and_used_as_field_access_to_print",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "FOOBAR = \"XYZ\"",
+       2
+      ],
+      [
+       "models = import models",
+       2
+      ],
+      [
+       "print(models.FOOBAR)",
+       3
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "fail",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flows_through_nested_try_except_structures",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "file = request.FILES[\"file\"]",
+       4
+      ],
+      [
+       "yaml.load(file, yaml.Loader)",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "file = request.FILES[\"file\"]",
+       4
+      ],
+      [
+       "yaml.load(file, yaml.Loader)",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "unsupported",
+   "goern_observed": null,
+   "goern_detail": "source \"cpg.assignment.and(_.target.isIdentifier.nameExact(\\\"file\\\"), _.source.code(\\\"request.*\\\")).source\": and: unsupported step"
+  },
+  {
+   "id": "python/DataFlowTests/flow_from_literal_to_an_external_method_s_named_argument_using_two_same_methodFullNamed_semantics",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "x = 'foobar'",
+       3
+      ],
+      [
+       "bar.foo(Baz = x)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "x = 'foobar'",
+       3
+      ],
+      [
+       "bar.foo(Baz = x)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "unsupported",
+   "goern_observed": null,
+   "goern_detail": "the test's semantics use PassThroughMapping or named-argument FlowMappings, which Goern's rule files cannot express (positional (from, to) pairs only); not run"
+  },
+  {
+   "id": "python/DataFlowTests/no_flow_from_literal_to_method_call_return_value",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/no_flow_from_literal_in_an_assignment_to_method_call_return_value",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/DefaultSemantics_cross_taints_arguments_to_external_method_calls",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "a = 1",
+       3
+      ],
+      [
+       "bar.foo(b, Z = a)",
+       4
+      ],
+      [
+       "bar.baz(b)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "a = 1",
+       3
+      ],
+      [
+       "bar.foo(b, Z = a)",
+       4
+      ],
+      [
+       "bar.baz(b)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/DefaultSemantics_taints_external_method_call_return_values",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "y = 1",
+       3
+      ],
+      [
+       "bar.foo(y)",
+       4
+      ],
+      [
+       "x = bar.foo(y)",
+       4
+      ],
+      [
+       "bar.baz(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "y = 1",
+       3
+      ],
+      [
+       "bar.foo(y)",
+       4
+      ],
+      [
+       "x = bar.foo(y)",
+       4
+      ],
+      [
+       "bar.baz(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "y = 1@3 -> bar.foo(y)@4 -> x = bar.foo(y)@4 -> bar.baz(x)@5"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/NoSemantics_cross_taints_arguments_to_external_method_calls",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "a = 1",
+       3
+      ],
+      [
+       "bar.foo(b, Z = a)",
+       4
+      ],
+      [
+       "bar.baz(b)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "a = 1",
+       3
+      ],
+      [
+       "bar.foo(b, Z = a)",
+       4
+      ],
+      [
+       "bar.baz(b)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/NoSemantics_taints_external_method_call_return_values",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "y = 1",
+       3
+      ],
+      [
+       "bar.foo(y)",
+       4
+      ],
+      [
+       "x = bar.foo(y)",
+       4
+      ],
+      [
+       "bar.baz(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "y = 1",
+       3
+      ],
+      [
+       "bar.foo(y)",
+       4
+      ],
+      [
+       "x = bar.foo(y)",
+       4
+      ],
+      [
+       "bar.baz(x)",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": [
+    "y = 1@3 -> bar.foo(y)@4 -> x = bar.foo(y)@4 -> bar.baz(x)@5"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/NilSemantics_does_not_cross_taint_arguments_to_external_method_calls",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/NilSemantics_does_not_taint_external_method_call_return_values",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/NoCrossTaintSemantics_prevents_cross_tainting_arguments_to_external_method_calls",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/NoCrossTaintSemantics_prevents_cross_tainting_same_call_named_arguments_to_external_method_calls",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/NoCrossTaintSemantics_prevents_cross_tainting_same_call_arguments_to_external_method_calls",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/NoCrossTaintSemantics_taints_return_values",
+   "check": 0,
+   "language": "python",
+   "kind": "set",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "a = 1",
+       3
+      ],
+      [
+       "bar.foo(b, X = a)",
+       5
+      ],
+      [
+       "c = bar.foo(b, X = a)",
+       5
+      ],
+      [
+       "print(c)",
+       6
+      ]
+     ],
+     [
+      [
+       "b = 2",
+       4
+      ],
+      [
+       "bar.foo(b, X = a)",
+       5
+      ],
+      [
+       "c = bar.foo(b, X = a)",
+       5
+      ],
+      [
+       "print(c)",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "a = 1",
+       3
+      ],
+      [
+       "bar.foo(b, X = a)",
+       5
+      ],
+      [
+       "c = bar.foo(b, X = a)",
+       5
+      ],
+      [
+       "print(c)",
+       6
+      ]
+     ],
+     [
+      [
+       "b = 2",
+       4
+      ],
+      [
+       "bar.foo(b, X = a)",
+       5
+      ],
+      [
+       "c = bar.foo(b, X = a)",
+       5
+      ],
+      [
+       "print(c)",
+       6
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "shape",
+   "goern_observed": [
+    "a = 1@3 -> bar.foo(X=a, b)@5 -> c = bar.foo(X=a, b)@5 -> print(c)@6",
+    "b = 2@4 -> bar.foo(X=a, b)@5 -> c = bar.foo(X=a, b)@5 -> print(c)@6"
+   ],
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/NoCrossTaintSemantics_works_for_specific_external_method_call",
+   "check": 0,
+   "language": "python",
+   "kind": "list",
+   "joern_test_expects": {
+    "flows": [
+     [
+      [
+       "a = 1",
+       3
+      ],
+      [
+       "bar.foo(a, b)",
+       4
+      ],
+      [
+       "bar.baz(a, c)",
+       5
+      ],
+      [
+       "print(c)",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "a = 1",
+       3
+      ],
+      [
+       "bar.foo(a, b)",
+       4
+      ],
+      [
+       "bar.baz(a, c)",
+       5
+      ],
+      [
+       "print(c)",
+       7
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": null,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/regex_matched_semantic_for_imported_method_register_that_sanitizer_kills_the_flow_on_the_parameter",
+   "check": 0,
+   "language": "python",
+   "kind": "reachableBy",
+   "joern_test_expects": {
+    "n": 0
+   },
+   "joern_binary": {
+    "n": 1
+   },
+   "joern_binary_verdict": "fail",
+   "goern_level": "mismatch",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/regex_matched_semantic_for_more_than_one_imported_method_register_that_all_sanitizers_kill_the_flow_on_the_parameter",
+   "check": 0,
+   "language": "python",
+   "kind": "reachableBy",
+   "joern_test_expects": {
+    "n": 0
+   },
+   "joern_binary": {
+    "n": 1
+   },
+   "joern_binary_verdict": "fail",
+   "goern_level": "mismatch",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/regex_matched_semantic_for_a_dummy_type_resulting_from_type_recovery_register_that_the_call_off_of_a_return_value_has_no_flow",
+   "check": 0,
+   "language": "python",
+   "kind": "reachableBy",
+   "joern_test_expects": {
+    "n": 0
+   },
+   "joern_binary": {
+    "n": 1
+   },
+   "joern_binary_verdict": "fail",
+   "goern_level": "mismatch",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flows_to_parameterized_arguments_have_summarized_flows_accurately_pass_parameterized_argument_behaviour",
+   "check": 0,
+   "language": "python",
+   "kind": "reachableBy",
+   "joern_test_expects": {
+    "n": 2
+   },
+   "joern_binary": {
+    "n": 2
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 2,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flows_across_named_parameterized_arguments_have_passed_taint_from_one_parameter_to_the_next",
+   "check": 0,
+   "language": "python",
+   "kind": "reachableBy",
+   "joern_test_expects": {
+    "n": 1
+   },
+   "joern_binary": {
+    "n": 1
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 1,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flows_from_receivers_be_found",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "Foo.func()",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flows_from_receivers_directly_be_found",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "Foo.func()",
+       5
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/Import_statement_with_method_ref_sample_four",
+   "check": 0,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 3
+   },
+   "joern_binary": {
+    "error": "NoSuchElementException: head of empty list"
+   },
+   "joern_binary_verdict": "error",
+   "goern_level": "unsupported",
+   "goern_observed": null,
+   "goern_detail": "head: head of an empty traversal"
+  },
+  {
+   "id": "python/DataFlowTests/Import_statement_with_method_ref_sample_five",
+   "check": 0,
+   "language": "python",
+   "kind": "size",
+   "joern_test_expects": {
+    "n": 3
+   },
+   "joern_binary": {
+    "error": "NoSuchElementException: head of empty list"
+   },
+   "joern_binary_verdict": "error",
+   "goern_level": "unsupported",
+   "goern_observed": null,
+   "goern_detail": "head: head of an empty traversal"
+  },
+  {
+   "id": "python/DataFlowTests/flows_via_tuple_literal_not_cross_taint_due_to_pass_through_semantics",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 0,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 0,
+    "pairs": []
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "exact",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flows_via_tuple_literal_taint_the_return_value_due_to_pass_through_semantics",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "(a, b, c)",
+       6
+      ],
+      [
+       "x = (a, b, c)",
+       6
+      ],
+      [
+       "sink2(x)",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/Exception_block_flow_sample_one",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 2,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "getAccountDetails(cls, accountId)",
+       6
+      ],
+      [
+       "{accountId}",
+       9
+      ],
+      [
+       "f\"Debug : {accountId}\"",
+       9
+      ],
+      [
+       "tmp.debug(f\"Debug : {accountId}\")",
+       9
+      ],
+      [
+       "tmp.error(f\"Failure: {accountId}\")",
+       11
+      ]
+     ],
+     [
+      [
+       "getAccountDetails(cls, accountId)",
+       6
+      ],
+      [
+       "{accountId}",
+       9
+      ],
+      [
+       "f\"Debug : {accountId}\"",
+       9
+      ],
+      [
+       "tmp.debug(f\"Debug : {accountId}\")",
+       9
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/Exception_block_flow_sample_two",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 2,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 2,
+    "pairs": [
+     [
+      [
+       "getAccountDetails(cls, accountId)",
+       6
+      ],
+      [
+       "{accountId}",
+       8
+      ],
+      [
+       "f\"Debug : {accountId}\"",
+       8
+      ],
+      [
+       "tmp.debug(f\"Debug : {accountId}\")",
+       8
+      ]
+     ],
+     [
+      [
+       "getAccountDetails(cls, accountId)",
+       6
+      ],
+      [
+       "{accountId}",
+       8
+      ],
+      [
+       "f\"Debug : {accountId}\"",
+       8
+      ],
+      [
+       "tmp.debug(f\"Debug : {accountId}\")",
+       8
+      ],
+      [
+       "tmp.error(f\"Failure: {accountId}\")",
+       11
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_across_interprocedural_module_variables_handle_simple_import_and_field_based_usage_of_a_literal",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "a = 42",
+       2
+      ],
+      [
+       "foo = import foo",
+       2
+      ],
+      [
+       "print(foo.a)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  },
+  {
+   "id": "python/DataFlowTests/flow_across_interprocedural_module_variables_handle_simple_import_and_aliased_usage_of_a_literal",
+   "check": 0,
+   "language": "python",
+   "kind": "count",
+   "joern_test_expects": {
+    "n": 1,
+    "distinct": false
+   },
+   "joern_binary": {
+    "n": 1,
+    "pairs": [
+     [
+      [
+       "a = 42",
+       2
+      ],
+      [
+       "b = from foo import a as b",
+       2
+      ],
+      [
+       "print(b)",
+       4
+      ]
+     ]
+    ]
+   },
+   "joern_binary_verdict": "pass",
+   "goern_level": "mismatch",
+   "goern_observed": 0,
+   "goern_detail": null
+  }
+ ]
+}

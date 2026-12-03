@@ -1,0 +1,35 @@
+rules:
+  - id: java-log4j-taint-call-path
+    mode: taint
+    languages:
+      - java
+    severity: ERROR
+    message: "Untrusted user input reaches Log4j sink (CVE-2021-44228 reachability)."
+    pattern-sources:
+      - pattern-either:
+          - pattern: |
+              $RET $METHOD(..., @RequestBody $TYPE $PARAM, ...) {
+                ...
+              }
+          - pattern: |
+              $RET $METHOD(..., @RequestParam(...) $TYPE $PARAM, ...) {
+                ...
+              }
+          - pattern: |
+              $RET $METHOD(..., @PathVariable(...) $TYPE $PARAM, ...) {
+                ...
+              }
+          - pattern: $REQ.getParameter(...)
+          - pattern: $REQ.getHeader(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $LOGGER.info(...)
+              - pattern: $LOGGER.error(...)
+              - pattern: $LOGGER.warn(...)
+              - pattern: $LOGGER.debug(...)
+              - pattern: $LOGGER.trace(...)
+              - pattern: $LOGGER.fatal(...)
+          - metavariable-type:
+              metavariable: $LOGGER
+              type: org.apache.logging.log4j.Logger

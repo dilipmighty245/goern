@@ -1,0 +1,20 @@
+{
+  "cve": "CVE-2022-22965",
+  "component": {"group": "org.springframework", "artifact": "spring-beans"},
+  "sources": [
+    {"kind": "METHOD_PARAMETER_IN", "code_regex": "@(RequestParam|RequestBody|PathVariable|RequestHeader|CookieValue|InputArgument)\\b"},
+    {"kind": "CALL", "name": "getParameter"},
+    {"kind": "CALL", "name": "getHeader"},
+    {"kind": "CALL", "name": "getQueryString"},
+    {"kind": "CALL", "name": "getParameterValues"},
+    {"kind": "CALL", "name": "getParameterMap"},
+    {"kind": "CALL", "name": "getCookies"},
+    {"kind": "CALL", "name": "getReader"},
+    {"kind": "CALL", "name": "getInputStream"}
+  ],
+  "sinks": [
+    {"full_name_regex": "org[.]springframework[.]beans[.](BeanWrapperImpl|BeanWrapper|AbstractPropertyAccessor)[.]setPropertyValues?:.*", "label": "bean-wrapper-set"},
+    {"full_name_regex": "org[.]springframework[.](validation[.]DataBinder|web[.]bind[.]WebDataBinder|web[.]bind[.]ServletRequestDataBinder)[.]bind:.*", "label": "data-binder-bind"}
+  ],
+  "flow": {"max_states": 1000000, "max_paths": 5000, "scratch_bytes": 2147483648}
+}

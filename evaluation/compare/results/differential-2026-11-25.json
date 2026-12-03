@@ -1,0 +1,865 @@
+{
+  "goern": "/path/to/goern/bin/goern",
+  "joern_dist": "/private/tmp/goern-joern-v4.0.690/joern-cli",
+  "cases": [
+    {
+      "id": "c-control/assignment",
+      "language": "c",
+      "code": "void f(void) {\n    int x = source();\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/constant_is_not_tainted",
+      "language": "c",
+      "code": "void f(void) {\n    int x = 0;\n    source();\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "c-control/overwritten",
+      "language": "c",
+      "code": "void f(void) {\n    int x = source();\n    x = 0;\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "c-control/if_branch",
+      "language": "c",
+      "code": "void f(int c) {\n    int x = 0;\n    if (c) {\n        x = source();\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/both_branches_overwrite",
+      "language": "c",
+      "code": "void f(int c) {\n    int x = source();\n    if (c) { x = 0; } else { x = 1; }\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "c-control/else_if_chain",
+      "language": "c",
+      "code": "void f(int c, int d) {\n    int x = 0;\n    if (c) { x = 1; } else if (d) { x = source(); } else { x = 2; }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/while_may_not_run",
+      "language": "c",
+      "code": "void f(int c) {\n    int x = source();\n    while (c) { x = 0; }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/while_sets_the_value",
+      "language": "c",
+      "code": "void f(int c) {\n    int x = 0;\n    while (c) { x = source(); }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/for_loop_body",
+      "language": "c",
+      "code": "void f(int n) {\n    int x = 0;\n    for (int i = 0; i < n; i++) {\n        x = source();\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/for_may_not_run",
+      "language": "c",
+      "code": "void f(int n) {\n    int x = source();\n    for (int i = 0; i < n; i++) { x = 0; }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/for_update_reads_the_value",
+      "language": "c",
+      "code": "void f(int n) {\n    int x = 0;\n    for (x = source(); n; n--) { }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/for_initializer_runs_first",
+      "language": "c",
+      "code": "void f(int n) {\n    int x = source();\n    for (x = 0; n; n--) { }\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "c-control/do_runs_at_least_once",
+      "language": "c",
+      "code": "void f(int c) {\n    int x = source();\n    do { x = 0; } while (c);\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "c-control/do_value_in_condition",
+      "language": "c",
+      "code": "void f(int c) {\n    int x = 0;\n    do { x = source(); } while (c);\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/break_leaves_the_loop",
+      "language": "c",
+      "code": "void f(int c) {\n    int x = 0;\n    while (c) {\n        x = source();\n        break;\n        x = 0;\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/continue_goes_on",
+      "language": "c",
+      "code": "void f(int n) {\n    int x = 0;\n    for (int i = 0; i < n; i++) {\n        if (i) continue;\n        x = source();\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/switch_case",
+      "language": "c",
+      "code": "void f(int n) {\n    int x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n        break;\n    default:\n        x = 0;\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/switch_all_cases_overwrite",
+      "language": "c",
+      "code": "void f(int n) {\n    int x = source();\n    switch (n) {\n    case 1:\n        x = 0;\n        break;\n    default:\n        x = 1;\n    }\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "c-control/switch_without_default_may_skip",
+      "language": "c",
+      "code": "void f(int n) {\n    int x = source();\n    switch (n) {\n    case 1:\n        x = 0;\n        break;\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/switch_fallthrough",
+      "language": "c",
+      "code": "void f(int n) {\n    int x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n    case 2:\n        sink(x);\n    }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/switch_break_stops_fallthrough",
+      "language": "c",
+      "code": "void f(int n) {\n    int x = 0;\n    switch (n) {\n    case 1:\n        x = source();\n        break;\n    case 2:\n        sink(x);\n    }\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "c-control/goto_skips_the_overwrite",
+      "language": "c",
+      "code": "void f(void) {\n    int x = source();\n    goto done;\n    x = 0;\ndone:\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/goto_after_overwrite",
+      "language": "c",
+      "code": "void f(void) {\n    int x = source();\n    x = 0;\n    goto done;\ndone:\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "c-control/early_return_leaves",
+      "language": "c",
+      "code": "int f(int c) {\n    int x = source();\n    if (c) return 0;\n    sink(x);\n    return 1;\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/increment_reads_and_defines",
+      "language": "c",
+      "code": "void f(void) {\n    int x = source();\n    x++;\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/compound_assignment",
+      "language": "c",
+      "code": "void f(void) {\n    int x = 0;\n    x += source();\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/shadowed_variable",
+      "language": "c",
+      "code": "void f(void) {\n    int x = source();\n    {\n        int x = 0;\n        sink(x);\n    }\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "c-control/outer_variable_after_the_block",
+      "language": "c",
+      "code": "void f(void) {\n    int x = source();\n    {\n        int x = 0;\n    }\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "c-control/ternary_takes_the_branches",
+      "language": "c",
+      "code": "void f(int c) {\n    int x = c ? source() : 0;\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-control/cast_keeps_the_value",
+      "language": "c",
+      "code": "void f(void) {\n    long x = (long)source();\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-calls/return_value",
+      "language": "c",
+      "code": "int id(int a) {\n    return a;\n}\nvoid f(void) {\n    sink(id(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-calls/return_value_ignored",
+      "language": "c",
+      "code": "int id(int a) {\n    return 0;\n}\nvoid f(void) {\n    sink(id(source()));\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "c-calls/buffer_filled_by_the_callee",
+      "language": "c",
+      "code": "void fill(char *b) {\n    b[0] = source();\n}\nvoid f(void) {\n    char buf[8];\n    fill(buf);\n    sink(buf);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-calls/callee_leaves_the_buffer",
+      "language": "c",
+      "code": "void fill(char *b) {\n}\nvoid f(void) {\n    char buf[8];\n    source();\n    fill(buf);\n    sink(buf);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "c-calls/address_of_variable",
+      "language": "c",
+      "code": "void set(int *p) {\n    *p = source();\n}\nvoid f(void) {\n    int x = 0;\n    set(&x);\n    sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-calls/address_of_with_constant",
+      "language": "c",
+      "code": "void set(int *p) {\n    *p = 0;\n}\nvoid f(void) {\n    int x = 0;\n    source();\n    set(&x);\n    sink(x);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "c-calls/struct_field",
+      "language": "c",
+      "code": "struct s { int a; int b; };\nvoid f(struct s *p) {\n    p->a = source();\n    sink(p->a);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-calls/other_struct_field",
+      "language": "c",
+      "code": "struct s { int a; int b; };\nvoid f(struct s *p) {\n    p->a = source();\n    sink(p->b);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "c-calls/struct_value_field",
+      "language": "c",
+      "code": "struct s { int a; int b; };\nvoid f(void) {\n    struct s v;\n    v.a = source();\n    sink(v.a);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-calls/whole_struct_sees_its_fields",
+      "language": "c",
+      "code": "struct s { int a; };\nvoid f(void) {\n    struct s v;\n    v.a = source();\n    sink(v);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-calls/array_element",
+      "language": "c",
+      "code": "void f(void) {\n    int a[4];\n    a[0] = source();\n    sink(a[0]);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-calls/other_array_element",
+      "language": "c",
+      "code": "void f(void) {\n    int a[4];\n    a[0] = source();\n    sink(a[1]);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "c-calls/dereference",
+      "language": "c",
+      "code": "void f(int *p) {\n    *p = source();\n    sink(*p);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-calls/struct_passed_to_callee",
+      "language": "c",
+      "code": "struct s { int a; };\nvoid put(struct s *p) {\n    p->a = source();\n}\nvoid f(void) {\n    struct s v;\n    put(&v);\n    sink(v.a);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "c-calls/unresolved_call_is_assumed_to_store",
+      "language": "c",
+      "code": "void f(char *src) {\n    char buf[8];\n    char *p = source();\n    strcpy(buf, p);\n    sink(buf);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-calls/unresolved_call_result",
+      "language": "c",
+      "code": "void f(void) {\n    sink(strlen(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-calls/library_atoi",
+      "language": "c",
+      "code": "void f(char *s) {\n    char *t = source();\n    int n = atoi(t);\n    sink(n);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-calls/library_strlen",
+      "language": "c",
+      "code": "void f(void) {\n    char *t = source();\n    int n = strlen(t);\n    sink(n);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-calls/library_strncpy_source_stays",
+      "language": "c",
+      "code": "void f(void) {\n    char buf[8];\n    char *t = source();\n    strncpy(buf, t, 8);\n    sink(buf);\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "c-calls/library_free_keeps_the_pointer",
+      "language": "c",
+      "code": "void f(void) {\n    char *t = source();\n    free(t);\n    sink(t);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "c-calls/library_memcpy_is_assumed",
+      "language": "c",
+      "code": "void f(void) {\n    char buf[8];\n    char *t = source();\n    memcpy(buf, t, 8);\n    sink(buf);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "joern-own-tests/joern-tests/DataFlowTest28/find_source_in_caller",
+      "language": "c",
+      "code": "int bar() {\n int x = source();\n foo(x);\n}\n\nvoid foo(int y) {\n  sink(y);\n}",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "joern-own-tests/joern-tests/DataFlowTest29/find_source_in_callee",
+      "language": "c",
+      "code": "int bar() {\n  return source();\n}\n\nvoid foo(int y) {\n  int y = bar();\n  sink(y);\n}",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "joern-own-tests/joern-tests/field_sensitivity_on_simplified_struct_members/flow_through_buf_only_not_len",
+      "language": "c",
+      "code": "struct Data { char *buf; int len; };\nchar *source();\nvoid sink(char *str);\n\nint main() {\n  struct Data d;\n  d.buf = source();\n  d.len = 10;\n  sink(d.buf);\n  return 0;\n}",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "joern-own-tests/joern-tests/reassignment_drops_stale_pointer_alias/not_report_flow_after_pointer_reassignment",
+      "language": "c",
+      "code": "struct S1 { int f; };\nstruct S2 { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S1 s1;\n  struct S2 s2;\n  struct S1 *p;\n  p = &s1;\n  p = &s2;\n  p->f = source();\n  sink(s1.f);\n}",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "joern-own-tests/joern-tests/repeated_address_of_the_same_struct_keeps_the_alias/flow_when_every_assignment_takes_the_address_of_the_same_variable",
+      "language": "c",
+      "code": "struct S { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S s;\n  struct S *p;\n  p = &s;\n  p->f = source();\n  p = &s;\n  sink(s.f);\n}",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "joern-own-tests/joern-tests/shadowed_pointer_alias_stays_on_the_inner_variable/flow_from_the_inner_pointer_write_to_the_struct_field",
+      "language": "c",
+      "code": "struct S { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S s;\n  struct S *p;\n  {\n    struct S *p = &s;\n    p->f = source();\n  }\n  sink(s.f);\n}",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "joern-own-tests/joern-tests/outer_pointer_does_not_inherit_an_inner_alias/not_flow_from_the_outer_pointer_write_into_the_inner_alias_target",
+      "language": "c",
+      "code": "struct S { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S s;\n  struct S *p;\n  {\n    struct S *p = &s;\n  }\n  p->f = source();\n  sink(s.f);\n}",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "joern-own-tests/joern-tests/outer_pointer_read_does_not_use_an_inner_alias/not_flow_from_the_struct_write_into_the_outer_pointer_read",
+      "language": "c",
+      "code": "struct S { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S s;\n  struct S *p;\n  {\n    struct S *p = &s;\n  }\n  s.f = source();\n  sink(p->f);\n}",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "joern-own-tests/joern-tests/inner_pointer_write_does_not_reach_an_outer_pointer_read/not_flow_across_shadowed_pointer_names",
+      "language": "c",
+      "code": "struct S { int f; };\nint source();\nvoid sink(int i);\n\nvoid foo() {\n  struct S s;\n  struct S *p;\n  {\n    struct S *p = &s;\n    p->f = source();\n  }\n  sink(p->f);\n}",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "cpp/local",
+      "language": "cpp",
+      "code": "void f() {\n  int x = source();\n  sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/method_call_argument",
+      "language": "cpp",
+      "code": "struct A { int id(int a) { return a; } };\nvoid f() {\n  A a;\n  int x = source();\n  sink(a.id(x));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/free_function_return",
+      "language": "cpp",
+      "code": "int id(int a) { return a; }\nvoid f() {\n  int x = source();\n  sink(id(x));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/overload_by_arity",
+      "language": "cpp",
+      "code": "int pick(int a) { return a; }\nint pick(int a, int b) { return 0; }\nvoid f() {\n  int x = source();\n  sink(pick(1, x));\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "cpp/overload_by_arity_flows",
+      "language": "cpp",
+      "code": "int pick(int a) { return 0; }\nint pick(int a, int b) { return b; }\nvoid f() {\n  int x = source();\n  sink(pick(1, x));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/default_argument",
+      "language": "cpp",
+      "code": "int pick(int a, int b = 0) { return a; }\nvoid f() {\n  int x = source();\n  sink(pick(x));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/field_through_methods",
+      "language": "cpp",
+      "code": "class Box {\npublic:\n  int v;\n  void set(int x) { v = x; }\n  int get() { return v; }\n};\nvoid f() {\n  Box b;\n  b.set(source());\n  sink(b.get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/field_constant",
+      "language": "cpp",
+      "code": "class Box {\npublic:\n  int v;\n  void set(int x) { v = x; }\n  int get() { return v; }\n};\nvoid f() {\n  Box b;\n  source();\n  b.set(0);\n  sink(b.get());\n}\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "cpp/constructor_initializer",
+      "language": "cpp",
+      "code": "class P {\n  int v;\npublic:\n  P(int x) : v(x) {}\n  int get() { return v; }\n};\nvoid f() {\n  P p(source());\n  sink(p.get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/new_expression",
+      "language": "cpp",
+      "code": "class Box {\npublic:\n  int v;\n  void set(int x) { v = x; }\n  int get() { return v; }\n};\nvoid f() {\n  Box* b = new Box();\n  b->set(source());\n  sink(b->get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/lambda_capture",
+      "language": "cpp",
+      "code": "void f() {\n  int x = source();\n  auto g = [&]() { sink(x); };\n  g();\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/lambda_parameter",
+      "language": "cpp",
+      "code": "void f() {\n  auto g = [](int a) { sink(a); };\n  g(source());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "cpp/range_for",
+      "language": "cpp",
+      "code": "void f(int* items) {\n  int x = source();\n  for (auto item : items) { sink(x); }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/try_catch",
+      "language": "cpp",
+      "code": "void f() {\n  int x = 0;\n  try { x = source(); throw 1; } catch (int e) { sink(x); }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "cpp/if_initializer",
+      "language": "cpp",
+      "code": "void f() {\n  if (int v = source(); v > 0) { sink(v); }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/if_declaration",
+      "language": "cpp",
+      "code": "void f() {\n  if (int v = source()) { sink(v); }\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/structured_binding",
+      "language": "cpp",
+      "code": "void f() {\n  auto [a, b] = source();\n  sink(a);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/cast",
+      "language": "cpp",
+      "code": "void f() {\n  int x = static_cast<int>(source());\n  sink(x);\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/qualified_call",
+      "language": "cpp",
+      "code": "namespace n { int id(int a) { return a; } }\nvoid f() {\n  sink(n::id(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/static_member",
+      "language": "cpp",
+      "code": "struct S { static int id(int a) { return a; } };\nvoid f() {\n  sink(S::id(source()));\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/this_member",
+      "language": "cpp",
+      "code": "struct T {\n  int v;\n  void run() { this->v = source(); sink(this->v); }\n};\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "cpp/virtual_dispatch",
+      "language": "cpp",
+      "code": "struct B { virtual int get() { return 0; } };\nstruct D : B { int get() { return source(); } };\nvoid f(B* b) {\n  sink(b->get());\n}\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "python-comprehensions/list_element",
+      "language": "python",
+      "code": "def f():\n    items = [source()]\n    out = [x for x in items]\n    sink(out)\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "python-comprehensions/list_element_transformed",
+      "language": "python",
+      "code": "def f():\n    items = [source()]\n    out = [g(x) for x in items]\n    sink(out)\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "python-comprehensions/element_is_a_constant",
+      "language": "python",
+      "code": "def f():\n    items = [source()]\n    out = [0 for x in items]\n    sink(out)\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "python-comprehensions/guard_does_not_block",
+      "language": "python",
+      "code": "def f():\n    items = [source()]\n    out = [x for x in items if x]\n    sink(out)\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "python-comprehensions/nested_generators",
+      "language": "python",
+      "code": "def f():\n    rows = [[source()]]\n    out = [x for r in rows for x in r]\n    sink(out)\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "python-comprehensions/set",
+      "language": "python",
+      "code": "def f():\n    items = [source()]\n    out = {x for x in items}\n    sink(out)\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "python-comprehensions/dictionary_value",
+      "language": "python",
+      "code": "def f():\n    items = [source()]\n    out = {k: v for k, v in items}\n    sink(out)\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "python-comprehensions/dictionary_from_pairs_of_constants",
+      "language": "python",
+      "code": "def f():\n    items = [source()]\n    out = {1: 2 for x in items}\n    sink(out)\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "python-comprehensions/generator_in_a_call",
+      "language": "python",
+      "code": "def f():\n    items = [source()]\n    sink(list(x for x in items))\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "python-comprehensions/the_comprehension_variable_does_not_leak",
+      "language": "python",
+      "code": "def f():\n    x = source()\n    out = [x for x in [1, 2]]\n    sink(x)\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "python-comprehensions/the_comprehension_variable_is_not_the_outer_one",
+      "language": "python",
+      "code": "def f():\n    x = source()\n    out = [x for x in [1, 2]]\n    sink(out)\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "python-comprehensions/the_iterable_sees_the_outer_variable",
+      "language": "python",
+      "code": "def f():\n    x = [source()]\n    out = [x for x in x]\n    sink(out)\n",
+      "expected": true,
+      "goern": true,
+      "joern": false
+    },
+    {
+      "id": "python-comprehensions/outer_variable_in_the_element",
+      "language": "python",
+      "code": "def f():\n    y = source()\n    out = [y for x in [1]]\n    sink(out)\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "python-comprehensions/except_alias_is_a_local",
+      "language": "python",
+      "code": "def f():\n    try:\n        source()\n    except ValueError as e:\n        sink(e)\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "python-output-arguments/stored_by_the_callee",
+      "language": "python",
+      "code": "def fill(buffer):\n    buffer.append(source())\ndef run():\n    data = []\n    fill(data)\n    sink(data)\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "python-output-arguments/nested_output_arguments_are_not_expanded_as_in_joern",
+      "language": "python",
+      "code": "def fill(buffer):\n    buffer.append(source())\ndef outer(box):\n    fill(box)\ndef run():\n    data = []\n    outer(data)\n    sink(data)\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "python-output-arguments/callee_that_stores_a_constant",
+      "language": "python",
+      "code": "def fill(buffer):\n    buffer.append('constant')\ndef run():\n    data = []\n    source()\n    fill(data)\n    sink(data)\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "python-output-arguments/callee_that_reassigns_the_parameter",
+      "language": "python",
+      "code": "def fill(buffer):\n    buffer.append(source())\n    buffer = []\ndef run():\n    data = []\n    fill(data)\n    sink(data)\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "python-output-arguments/callee_that_leaves_it_alone",
+      "language": "python",
+      "code": "def keep(buffer):\n    pass\ndef run():\n    data = source()\n    keep(data)\n    sink(data)\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "python-output-arguments/only_the_call_that_stored_it",
+      "language": "python",
+      "code": "def put(target, value):\n    target.append(value)\ndef run():\n    first = []\n    second = []\n    put(first, source())\n    put(second, 'constant')\n    sink(second)\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "python-output-arguments/the_call_that_stored_it",
+      "language": "python",
+      "code": "def put(target, value):\n    target.append(value)\ndef run():\n    first = []\n    second = []\n    put(first, source())\n    put(second, 'constant')\n    sink(first)\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "python-output-arguments/stored_into_a_field_of_the_parameter",
+      "language": "python",
+      "code": "class Box:\n    pass\ndef fill(box):\n    box.item = source()\ndef run():\n    box = Box()\n    fill(box)\n    sink(box)\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "python-output-arguments/stored_into_a_subscript_of_the_parameter",
+      "language": "python",
+      "code": "def fill(table):\n    table['key'] = source()\ndef run():\n    table = {}\n    fill(table)\n    sink(table)\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    },
+    {
+      "id": "python-output-arguments/constant_stored_into_a_field",
+      "language": "python",
+      "code": "class Box:\n    pass\ndef fill(box):\n    box.item = 'constant'\ndef run():\n    source()\n    box = Box()\n    fill(box)\n    sink(box)\n",
+      "expected": false,
+      "goern": false,
+      "joern": false
+    },
+    {
+      "id": "python-output-arguments/returned_parameter_still_flows",
+      "language": "python",
+      "code": "def keep(buffer):\n    return buffer\ndef run():\n    data = source()\n    sink(keep(data))\n",
+      "expected": true,
+      "goern": true,
+      "joern": true
+    }
+  ],
+  "c_batches": 8,
+  "cpp_batches": 5,
+  "python_batches": 11
+}

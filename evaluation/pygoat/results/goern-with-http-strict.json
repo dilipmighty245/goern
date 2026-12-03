@@ -1,0 +1,4473 @@
+{
+  "engine": "Goern",
+  "scope": "with-dependencies",
+  "nodes": 67285,
+  "edges": 409915,
+  "overlay": {
+    "format": "goern-overlays",
+    "version": 1,
+    "passes": [
+      "python-linker",
+      "cfg",
+      "cdg",
+      "reaching-def"
+    ],
+    "report": {
+      "unknown_constructs": 243,
+      "semantics_sha256": "none",
+      "default_semantics_sha256": "a2f46d4146f48ad1610d8a2410aea3aae9a5bc353c44f1d349619071b6fe0fe0",
+      "argument_assumption": false,
+      "version": 1,
+      "language": "PYTHONSRC",
+      "methods": 1481,
+      "ResolvedCalls": 945,
+      "UnresolvedCalls": 4376,
+      "HeapFieldsLinked": 180,
+      "HeapFieldsSkipped": 0,
+      "PropertyReadsLinked": 63,
+      "PropertyStoresLinked": 1,
+      "MaxCandidates": 8,
+      "CandidateCapHits": 0,
+      "LargestDroppedUnion": 0,
+      "SelfCallOverflows": 0,
+      "CFGEdges": 53306,
+      "REFEdges": 13808,
+      "CallEdges": 969,
+      "CDGEdges": 46884,
+      "ReachingDefEdges": 51455,
+      "limitations": [
+        "Python analysis is flow-sensitive for local variables and context-sensitive for resolved calls; it is not a complete Python interpreter or type checker.",
+        "Containers and tuples are conservative value unions. A plain field write (obj.f = value) flows to reads of the same field name in other methods through field-based, instance-insensitive heap edges that over-approximate (every instance of a class shares the field) and carry no call context; stores through receivers of unknown class, augmented and destructuring stores, setattr, __dict__, property setters, __slots__, reflection, generators, async scheduling, global/nonlocal writes and dynamic dispatch may be unresolved. A read of a property getter (exactly one decorator: @property, @cached_property or @functools.cached_property) receives the value the getter returns through a context-free edge, and a store through a property with a @name.setter flows into the setter's value parameter (the field-based edge that would bypass the setter is dropped for that class family); @name.deleter is ignored. Both use the same name-based family rule as an unknown-receiver field read. Other decorators, descriptors, a name defined twice, a store that could reach a plain read-only property and getattr are not linked.",
+        "Receiver classes come from constructor calls, provable return classes, with-as __enter__ results, aliases and a bounded closed-world heap model; the typing is flow-insensitive per declaration, except that a use of a local variable defined only in its own method sees the definitions that reach it in the CFG (a definition inside a with, match or short-circuit operand never kills, and a use in a finally clause, a variable written by a nested function and a path that reaches the method entry keep the flow-insensitive answer); names declared global or nonlocal bind the enclosing variable. A receiver may be a set of up to 8 analyzed classes (the cap is Options.MaxCandidates, at most 64, recorded in the overlay metadata together with the number of unions it dropped) and a call then has one callee per class; a self call with more overriding methods than the cap stays unresolved; definitions in mutually exclusive arms of one if statement are excluded structurally, and any other unprovable definition leaves the call unresolved. The heap model types an instance field and a dict-container element as the union of every stored class, a user-defined mapping container only after its own code is checked to be a faithful mapping (collection base classes only, one container attribute created empty by __init__, __setitem__ storing its value parameter, __getitem__ returning what was read out of the container, nothing else storing into it or handing it to code that is not read-only), and a parameter as the union of the classes of every analyzed call site, solved as a least fixpoint when parameters depend on one another through call cycles (a cycle with no caller outside it stays unknown); a call that may reach the method without being resolved to it, or a splat that may supply the parameter, makes the parameter unknown. A field that starts as an empty list is typed by the union of the instance classes stored with append, insert or an index store, and its elements are read by iteration, indexing and pop, under the same never-aliased, never-escaped rule as a dict field (extend, augmented assignment, slice stores and any other use leave it unknown). Set and tuple contents, list-valued local variables and non-empty list literals, class-level attributes, async/generator returns, reflection and callers outside the analyzed sources are not resolved. Inherited methods are found through analyzed base classes in declaration order; a base that is not exactly one analyzed class stops the lookup unresolved when it could define the method. An unresolved call is not a safe verdict, and neither is a query with zero paths.",
+        "Exception edges are conservative; finally cleanup on abrupt exits, context-manager effects and infeasible branch predicates are not fully modeled.",
+        "Unresolved external calls propagate input values conservatively and are marked on returned paths; a summary is not a dependency-body trace. Following Joern, a call of a function or method defines its local-variable and parameter identifier arguments and its member-path arguments (self.items), and a store into a member path (data['k'] = v) defines that path: a use sees the definitions of the variable, of the same path, of a path that contains it and of a path inside it, unless it is only the base of a longer path, and binding the variable again drops its attribute paths but not its subscripts; aliases are not tracked. Operators follow Joern's default semantics: an index read takes the container only and a conditional its two branches. Built-in summaries of common container mutators (append, extend, insert, update, add, setdefault, __setitem__; matched by name for method calls that resolve to no analyzed code, the call stays unresolved, a loaded rule takes precedence) send their inputs to the receiver only. For any other unresolved call every argument also flows to those identifier arguments (a value passed in may have been stored into the receiver or another argument, unless --no-argument-assumption); a path that crosses such a hop reports it (argument_flows) because it is an assumption, and the search returns the path with the fewest such hops first. A resolved callee is summarized by its out-parameters instead: a store into the parameter or into a member of it reaches the argument at the call site, expanded only while no call context is open as in Joern, so a store made by a callee of the callee is not followed."
+      ]
+    }
+  },
+  "maxCallDepth": 8,
+  "exportPathLimit": 200,
+  "results": [
+    {
+      "case": {
+        "id": "sql_username",
+        "scope": "application",
+        "file": "dockerized_labs/sql_injection_lab/app.py",
+        "sourceLine": 46,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "",
+        "sinkLine": 57,
+        "sinkName": "execute",
+        "sinkArgument": 1,
+        "sinkArgumentName": "",
+        "expectation": "positive",
+        "shape": "formatted_string",
+        "category": "SQL injection"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "16305",
+          "kind": "CALL",
+          "code": "request.form.get(\"username\", \"\")",
+          "line": 46,
+          "file": "dockerized_labs/sql_injection_lab/app.py",
+          "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "16320",
+          "kind": "CALL",
+          "code": "c.execute(sql_query)",
+          "line": 57,
+          "file": "dockerized_labs/sql_injection_lab/app.py",
+          "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 20.497,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "16305",
+              "kind": "CALL",
+              "code": "request.form.get(\"username\", \"\")",
+              "line": 46,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+            },
+            {
+              "id": "16304",
+              "kind": "CALL",
+              "code": "username = request.form.get(\"username\", \"\")",
+              "line": 46,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+            },
+            {
+              "id": "32689",
+              "kind": "IDENTIFIER",
+              "code": "username",
+              "line": 51,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+            },
+            {
+              "id": "16312",
+              "kind": "CALL",
+              "code": "{username}",
+              "line": 51,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+            },
+            {
+              "id": "16311",
+              "kind": "CALL",
+              "code": "f\"SELECT * FROM users WHERE username='{username}' AND password='{password}'\"",
+              "line": 51,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+            },
+            {
+              "id": "16310",
+              "kind": "CALL",
+              "code": "sql_query = (\n            f\"SELECT * FROM users WHERE username='{username}' AND password='{password}'\"\n        )",
+              "line": 50,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+            },
+            {
+              "id": "32697",
+              "kind": "IDENTIFIER",
+              "code": "sql_query",
+              "line": 57,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": true
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "sql_password",
+        "scope": "application",
+        "file": "dockerized_labs/sql_injection_lab/app.py",
+        "sourceLine": 47,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "",
+        "sinkLine": 57,
+        "sinkName": "execute",
+        "sinkArgument": 1,
+        "sinkArgumentName": "",
+        "expectation": "positive",
+        "shape": "formatted_string",
+        "category": "SQL injection"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "16308",
+          "kind": "CALL",
+          "code": "request.form.get(\"password\", \"\")",
+          "line": 47,
+          "file": "dockerized_labs/sql_injection_lab/app.py",
+          "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "16320",
+          "kind": "CALL",
+          "code": "c.execute(sql_query)",
+          "line": 57,
+          "file": "dockerized_labs/sql_injection_lab/app.py",
+          "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 19.961,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "16308",
+              "kind": "CALL",
+              "code": "request.form.get(\"password\", \"\")",
+              "line": 47,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+            },
+            {
+              "id": "16307",
+              "kind": "CALL",
+              "code": "password = request.form.get(\"password\", \"\")",
+              "line": 47,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+            },
+            {
+              "id": "32690",
+              "kind": "IDENTIFIER",
+              "code": "password",
+              "line": 51,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+            },
+            {
+              "id": "16313",
+              "kind": "CALL",
+              "code": "{password}",
+              "line": 51,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+            },
+            {
+              "id": "16311",
+              "kind": "CALL",
+              "code": "f\"SELECT * FROM users WHERE username='{username}' AND password='{password}'\"",
+              "line": 51,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+            },
+            {
+              "id": "16310",
+              "kind": "CALL",
+              "code": "sql_query = (\n            f\"SELECT * FROM users WHERE username='{username}' AND password='{password}'\"\n        )",
+              "line": 50,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+            },
+            {
+              "id": "32697",
+              "kind": "IDENTIFIER",
+              "code": "sql_query",
+              "line": 57,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": true
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "command_domain",
+        "scope": "application",
+        "file": "dockerized_labs/command_injection_lab/app.py",
+        "sourceLine": 19,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "",
+        "sinkLine": 29,
+        "sinkName": "Popen",
+        "sinkArgument": 1,
+        "sinkArgumentName": "",
+        "expectation": "positive",
+        "shape": "formatted_string",
+        "category": "Shell injection; shell=True"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "14627",
+          "kind": "CALL",
+          "code": "request.form.get(\"domain\", \"\")",
+          "line": 19,
+          "file": "dockerized_labs/command_injection_lab/app.py",
+          "method": "dockerized_labs/command_injection_lab/app.py:\u003cmodule\u003e.lab1"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "14640",
+          "kind": "CALL",
+          "code": "subprocess.Popen(\n                command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE\n            )",
+          "line": 29,
+          "file": "dockerized_labs/command_injection_lab/app.py",
+          "method": "dockerized_labs/command_injection_lab/app.py:\u003cmodule\u003e.lab1"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 20.067,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "14627",
+              "kind": "CALL",
+              "code": "request.form.get(\"domain\", \"\")",
+              "line": 19,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:\u003cmodule\u003e.lab1"
+            },
+            {
+              "id": "14626",
+              "kind": "CALL",
+              "code": "domain = request.form.get(\"domain\", \"\")",
+              "line": 19,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:\u003cmodule\u003e.lab1"
+            },
+            {
+              "id": "31751",
+              "kind": "IDENTIFIER",
+              "code": "domain",
+              "line": 23,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:\u003cmodule\u003e.lab1"
+            },
+            {
+              "id": "14635",
+              "kind": "CALL",
+              "code": "{domain}",
+              "line": 23,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:\u003cmodule\u003e.lab1"
+            },
+            {
+              "id": "14634",
+              "kind": "CALL",
+              "code": "f\"nslookup {domain}\"",
+              "line": 23,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:\u003cmodule\u003e.lab1"
+            },
+            {
+              "id": "14633",
+              "kind": "CALL",
+              "code": "command = f\"nslookup {domain}\"",
+              "line": 23,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:\u003cmodule\u003e.lab1"
+            },
+            {
+              "id": "31756",
+              "kind": "IDENTIFIER",
+              "code": "command",
+              "line": 30,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:\u003cmodule\u003e.lab1"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": true
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "eval_expression",
+        "scope": "application",
+        "file": "dockerized_labs/command_injection_lab/app.py",
+        "sourceLine": 48,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "",
+        "sinkLine": 49,
+        "sinkName": "eval",
+        "sinkArgument": 1,
+        "sinkArgumentName": "",
+        "expectation": "positive",
+        "shape": "alias",
+        "category": "Dynamic code evaluation"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "14660",
+          "kind": "CALL",
+          "code": "request.form.get(\"val\", \"\")",
+          "line": 48,
+          "file": "dockerized_labs/command_injection_lab/app.py",
+          "method": "dockerized_labs/command_injection_lab/app.py:\u003cmodule\u003e.lab2"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "14663",
+          "kind": "CALL",
+          "code": "eval(expression)",
+          "line": 49,
+          "file": "dockerized_labs/command_injection_lab/app.py",
+          "method": "dockerized_labs/command_injection_lab/app.py:\u003cmodule\u003e.lab2"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 19.866,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "14660",
+              "kind": "CALL",
+              "code": "request.form.get(\"val\", \"\")",
+              "line": 48,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "14659",
+              "kind": "CALL",
+              "code": "expression = request.form.get(\"val\", \"\")",
+              "line": 48,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "31775",
+              "kind": "IDENTIFIER",
+              "code": "expression",
+              "line": 49,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:\u003cmodule\u003e.lab2"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": true
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "ssrf_url",
+        "scope": "application",
+        "file": "dockerized_labs/ssrf_lab/app.py",
+        "sourceLine": 35,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "",
+        "sinkLine": 37,
+        "sinkName": "get",
+        "sinkArgument": 1,
+        "sinkArgumentName": "",
+        "expectation": "positive",
+        "shape": "alias",
+        "category": "SSRF boundary at requests.get"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "16364",
+          "kind": "CALL",
+          "code": "request.form.get(\"url\")",
+          "line": 35,
+          "file": "dockerized_labs/ssrf_lab/app.py",
+          "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "16367",
+          "kind": "CALL",
+          "code": "requests.get(url)",
+          "line": 37,
+          "file": "dockerized_labs/ssrf_lab/app.py",
+          "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2",
+          "calleeFullNames": [
+            "requests/api.py:\u003cmodule\u003e.get"
+          ]
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 19.528,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "16364",
+              "kind": "CALL",
+              "code": "request.form.get(\"url\")",
+              "line": 35,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "16363",
+              "kind": "CALL",
+              "code": "url = request.form.get(\"url\")",
+              "line": 35,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "32732",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 37,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": true
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "traversal_blog",
+        "scope": "application",
+        "file": "dockerized_labs/ssrf_lab/app.py",
+        "sourceLine": 18,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "",
+        "sinkLine": 22,
+        "sinkName": "open",
+        "sinkArgument": 1,
+        "sinkArgumentName": "",
+        "expectation": "positive",
+        "shape": "path_join",
+        "category": "User-controlled file read path"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "16344",
+          "kind": "CALL",
+          "code": "request.form.get(\"blog\")",
+          "line": 18,
+          "file": "dockerized_labs/ssrf_lab/app.py",
+          "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab1"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "16352",
+          "kind": "CALL",
+          "code": "open(file_path, \"r\")",
+          "line": 22,
+          "file": "dockerized_labs/ssrf_lab/app.py",
+          "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab1"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 19.573,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "16344",
+              "kind": "CALL",
+              "code": "request.form.get(\"blog\")",
+              "line": 18,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab1"
+            },
+            {
+              "id": "16343",
+              "kind": "CALL",
+              "code": "file = request.form.get(\"blog\")",
+              "line": 18,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab1"
+            },
+            {
+              "id": "32720",
+              "kind": "IDENTIFIER",
+              "code": "file",
+              "line": 21,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab1"
+            },
+            {
+              "id": "16347",
+              "kind": "CALL",
+              "code": "os.path.join(os.path.dirname(__file__), file)",
+              "line": 21,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab1"
+            },
+            {
+              "id": "16346",
+              "kind": "CALL",
+              "code": "file_path = os.path.join(os.path.dirname(__file__), file)",
+              "line": 21,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab1"
+            },
+            {
+              "id": "32722",
+              "kind": "IDENTIFIER",
+              "code": "file_path",
+              "line": 22,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab1"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": true,
+          "uncertainCalls": [
+            16347
+          ]
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "pickle_form",
+        "scope": "application",
+        "file": "dockerized_labs/insec_des_lab/main.py",
+        "sourceLine": 37,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "",
+        "sinkLine": 40,
+        "sinkName": "loads",
+        "sinkArgument": 1,
+        "sinkArgumentName": "",
+        "expectation": "positive",
+        "shape": "base64_decode",
+        "category": "Unsafe pickle deserialization"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "14994",
+          "kind": "CALL",
+          "code": "request.form.get(\"serialized_data\", \"\")",
+          "line": 37,
+          "file": "dockerized_labs/insec_des_lab/main.py",
+          "method": "dockerized_labs/insec_des_lab/main.py:\u003cmodule\u003e.deserialize_data"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "14999",
+          "kind": "CALL",
+          "code": "pickle.loads(decoded_data)",
+          "line": 40,
+          "file": "dockerized_labs/insec_des_lab/main.py",
+          "method": "dockerized_labs/insec_des_lab/main.py:\u003cmodule\u003e.deserialize_data"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 19.72,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "14994",
+              "kind": "CALL",
+              "code": "request.form.get(\"serialized_data\", \"\")",
+              "line": 37,
+              "file": "dockerized_labs/insec_des_lab/main.py",
+              "method": "dockerized_labs/insec_des_lab/main.py:\u003cmodule\u003e.deserialize_data"
+            },
+            {
+              "id": "14993",
+              "kind": "CALL",
+              "code": "serialized_data = request.form.get(\"serialized_data\", \"\")",
+              "line": 37,
+              "file": "dockerized_labs/insec_des_lab/main.py",
+              "method": "dockerized_labs/insec_des_lab/main.py:\u003cmodule\u003e.deserialize_data"
+            },
+            {
+              "id": "31967",
+              "kind": "IDENTIFIER",
+              "code": "serialized_data",
+              "line": 38,
+              "file": "dockerized_labs/insec_des_lab/main.py",
+              "method": "dockerized_labs/insec_des_lab/main.py:\u003cmodule\u003e.deserialize_data"
+            },
+            {
+              "id": "14997",
+              "kind": "CALL",
+              "code": "base64.b64decode(serialized_data)",
+              "line": 38,
+              "file": "dockerized_labs/insec_des_lab/main.py",
+              "method": "dockerized_labs/insec_des_lab/main.py:\u003cmodule\u003e.deserialize_data"
+            },
+            {
+              "id": "14996",
+              "kind": "CALL",
+              "code": "decoded_data = base64.b64decode(serialized_data)",
+              "line": 38,
+              "file": "dockerized_labs/insec_des_lab/main.py",
+              "method": "dockerized_labs/insec_des_lab/main.py:\u003cmodule\u003e.deserialize_data"
+            },
+            {
+              "id": "31970",
+              "kind": "IDENTIFIER",
+              "code": "decoded_data",
+              "line": 40,
+              "file": "dockerized_labs/insec_des_lab/main.py",
+              "method": "dockerized_labs/insec_des_lab/main.py:\u003cmodule\u003e.deserialize_data"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": true,
+          "uncertainCalls": [
+            14997
+          ]
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "pickle_cookie",
+        "scope": "application",
+        "file": "dockerized_labs/software_integrity_lab/app.py",
+        "sourceLine": 33,
+        "sourceRegex": "request\\.cookies\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "",
+        "sinkLine": 44,
+        "sinkName": "loads",
+        "sinkArgument": 1,
+        "sinkArgumentName": "",
+        "expectation": "positive",
+        "shape": "base64_decode",
+        "category": "Unsafe pickle deserialization"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "16235",
+          "kind": "CALL",
+          "code": "request.cookies.get(\"token\")",
+          "line": 33,
+          "file": "dockerized_labs/software_integrity_lab/app.py",
+          "method": "dockerized_labs/software_integrity_lab/app.py:\u003cmodule\u003e.lab1"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "16247",
+          "kind": "CALL",
+          "code": "pickle.loads(\n                token\n            )",
+          "line": 44,
+          "file": "dockerized_labs/software_integrity_lab/app.py",
+          "method": "dockerized_labs/software_integrity_lab/app.py:\u003cmodule\u003e.lab1"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 19.795,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "16235",
+              "kind": "CALL",
+              "code": "request.cookies.get(\"token\")",
+              "line": 33,
+              "file": "dockerized_labs/software_integrity_lab/app.py",
+              "method": "dockerized_labs/software_integrity_lab/app.py:\u003cmodule\u003e.lab1"
+            },
+            {
+              "id": "16234",
+              "kind": "CALL",
+              "code": "token = request.cookies.get(\"token\")",
+              "line": 33,
+              "file": "dockerized_labs/software_integrity_lab/app.py",
+              "method": "dockerized_labs/software_integrity_lab/app.py:\u003cmodule\u003e.lab1"
+            },
+            {
+              "id": "32637",
+              "kind": "IDENTIFIER",
+              "code": "token",
+              "line": 43,
+              "file": "dockerized_labs/software_integrity_lab/app.py",
+              "method": "dockerized_labs/software_integrity_lab/app.py:\u003cmodule\u003e.lab1"
+            },
+            {
+              "id": "16245",
+              "kind": "CALL",
+              "code": "base64.b64decode(token)",
+              "line": 43,
+              "file": "dockerized_labs/software_integrity_lab/app.py",
+              "method": "dockerized_labs/software_integrity_lab/app.py:\u003cmodule\u003e.lab1"
+            },
+            {
+              "id": "16244",
+              "kind": "CALL",
+              "code": "token = base64.b64decode(token)",
+              "line": 43,
+              "file": "dockerized_labs/software_integrity_lab/app.py",
+              "method": "dockerized_labs/software_integrity_lab/app.py:\u003cmodule\u003e.lab1"
+            },
+            {
+              "id": "32640",
+              "kind": "IDENTIFIER",
+              "code": "token",
+              "line": 45,
+              "file": "dockerized_labs/software_integrity_lab/app.py",
+              "method": "dockerized_labs/software_integrity_lab/app.py:\u003cmodule\u003e.lab1"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": true,
+          "uncertainCalls": [
+            16245
+          ]
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "yaml_file",
+        "scope": "application",
+        "file": "dockerized_labs/a9_uckv_lab/app.py",
+        "sourceLine": 54,
+        "sourceRegex": "request\\.files\\[.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "",
+        "sinkLine": 62,
+        "sinkName": "load",
+        "sinkArgument": 1,
+        "sinkArgumentName": "",
+        "expectation": "positive",
+        "shape": "stream_attribute",
+        "category": "Unsafe YAML loader; extension validation does not validate contents"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "14051",
+          "kind": "CALL",
+          "code": "request.files[\"file\"]",
+          "line": 54,
+          "file": "dockerized_labs/a9_uckv_lab/app.py",
+          "method": "dockerized_labs/a9_uckv_lab/app.py:\u003cmodule\u003e.upload_yaml"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "14062",
+          "kind": "CALL",
+          "code": "yaml.load(file.stream, Loader=yaml.Loader)",
+          "line": 62,
+          "file": "dockerized_labs/a9_uckv_lab/app.py",
+          "method": "dockerized_labs/a9_uckv_lab/app.py:\u003cmodule\u003e.upload_yaml"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 19.652,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "14051",
+              "kind": "CALL",
+              "code": "request.files[\"file\"]",
+              "line": 54,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:\u003cmodule\u003e.upload_yaml"
+            },
+            {
+              "id": "14050",
+              "kind": "CALL",
+              "code": "file = request.files[\"file\"]",
+              "line": 54,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:\u003cmodule\u003e.upload_yaml"
+            },
+            {
+              "id": "14063",
+              "kind": "CALL",
+              "code": "file.stream",
+              "line": 62,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:\u003cmodule\u003e.upload_yaml"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": true
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "pillow_expression",
+        "scope": "application",
+        "file": "dockerized_labs/a9_uckv_lab/app.py",
+        "sourceLine": 80,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "",
+        "sinkLine": 94,
+        "sinkName": "eval",
+        "sinkArgument": 1,
+        "sinkArgumentName": "",
+        "expectation": "positive",
+        "shape": "alias",
+        "category": "Untrusted ImageMath expression; exploitability is dependency-version-sensitive"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "14094",
+          "kind": "CALL",
+          "code": "request.form.get(\"expression\", \"\")",
+          "line": 80,
+          "file": "dockerized_labs/a9_uckv_lab/app.py",
+          "method": "dockerized_labs/a9_uckv_lab/app.py:\u003cmodule\u003e.process_image"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "14112",
+          "kind": "CALL",
+          "code": "ImageMath.eval(expression, img=img, r=r, g=g, b=b)",
+          "line": 94,
+          "file": "dockerized_labs/a9_uckv_lab/app.py",
+          "method": "dockerized_labs/a9_uckv_lab/app.py:\u003cmodule\u003e.process_image"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 19.832,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "14094",
+              "kind": "CALL",
+              "code": "request.form.get(\"expression\", \"\")",
+              "line": 80,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:\u003cmodule\u003e.process_image"
+            },
+            {
+              "id": "14093",
+              "kind": "CALL",
+              "code": "expression = request.form.get(\"expression\", \"\")",
+              "line": 80,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:\u003cmodule\u003e.process_image"
+            },
+            {
+              "id": "31402",
+              "kind": "IDENTIFIER",
+              "code": "expression",
+              "line": 94,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:\u003cmodule\u003e.process_image"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": true
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "xxe_body",
+        "scope": "application",
+        "file": "dockerized_labs/xxe_lab/app.py",
+        "sourceLine": 61,
+        "sourceRegex": "request\\.data",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "",
+        "sinkLine": 61,
+        "sinkName": "parseString",
+        "sinkArgument": 1,
+        "sinkArgumentName": "",
+        "expectation": "positive",
+        "shape": "decode_expression",
+        "category": "Untrusted XML with external entities enabled"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "16622",
+          "kind": "CALL",
+          "code": "request.data",
+          "line": 61,
+          "file": "dockerized_labs/xxe_lab/app.py",
+          "method": "dockerized_labs/xxe_lab/app.py:\u003cmodule\u003e.xxe_parse"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "16620",
+          "kind": "CALL",
+          "code": "parseString(request.data.decode(\"utf-8\"), parser=parser)",
+          "line": 61,
+          "file": "dockerized_labs/xxe_lab/app.py",
+          "method": "dockerized_labs/xxe_lab/app.py:\u003cmodule\u003e.xxe_parse"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 19.774,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "16622",
+              "kind": "CALL",
+              "code": "request.data",
+              "line": 61,
+              "file": "dockerized_labs/xxe_lab/app.py",
+              "method": "dockerized_labs/xxe_lab/app.py:\u003cmodule\u003e.xxe_parse"
+            },
+            {
+              "id": "16621",
+              "kind": "CALL",
+              "code": "request.data.decode(\"utf-8\")",
+              "line": 61,
+              "file": "dockerized_labs/xxe_lab/app.py",
+              "method": "dockerized_labs/xxe_lab/app.py:\u003cmodule\u003e.xxe_parse"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": false,
+          "uncertainCalls": [
+            16621
+          ]
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "helper_content",
+        "scope": "application",
+        "file": "dockerized_labs/template_injection_lab/app.py",
+        "sourceLine": 96,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "",
+        "sinkLine": 44,
+        "sinkName": "write",
+        "sinkArgument": 1,
+        "sinkArgumentName": "",
+        "expectation": "positive",
+        "shape": "helper_and_formatting",
+        "category": "Untrusted content persists to a template file; persistence chain not fully modeled"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "16458",
+          "kind": "CALL",
+          "code": "request.form.get(\"content\", \"\")",
+          "line": 96,
+          "file": "dockerized_labs/template_injection_lab/app.py",
+          "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "16413",
+          "kind": "CALL",
+          "code": "f.write(blog_template_content)",
+          "line": 44,
+          "file": "dockerized_labs/template_injection_lab/app.py",
+          "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog_post"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 19.78,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "16458",
+              "kind": "CALL",
+              "code": "request.form.get(\"content\", \"\")",
+              "line": 96,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog"
+            },
+            {
+              "id": "16457",
+              "kind": "CALL",
+              "code": "content = request.form.get(\"content\", \"\")",
+              "line": 96,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog"
+            },
+            {
+              "id": "32808",
+              "kind": "IDENTIFIER",
+              "code": "content",
+              "line": 101,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog"
+            },
+            {
+              "id": "2230",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "content",
+              "line": 20,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog_post"
+            },
+            {
+              "id": "32761",
+              "kind": "IDENTIFIER",
+              "code": "content",
+              "line": 34,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog_post"
+            },
+            {
+              "id": "16410",
+              "kind": "CALL",
+              "code": "{ content }",
+              "line": 34,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog_post"
+            },
+            {
+              "id": "16407",
+              "kind": "CALL",
+              "code": "f\"\"\"\n{{% extends \"base.html\" %}}\n{{% block title %}}{ title }{{% endblock %}}\n{{% block content %}}\n\u003cdiv class=\"box\"\u003e\n    \u003ch3\u003e{ title }\u003c/h3\u003e\n    \u003cdiv class=\"content\"\u003e\n        { content }\n    \u003c/div\u003e\n\u003c/div\u003e\n{{% endblock %}}\n\"\"\"",
+              "line": 27,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog_post"
+            },
+            {
+              "id": "16406",
+              "kind": "CALL",
+              "code": "blog_template_content = f\"\"\"\n{{% extends \"base.html\" %}}\n{{% block title %}}{ title }{{% endblock %}}\n{{% block content %}}\n\u003cdiv class=\"box\"\u003e\n    \u003ch3\u003e{ title }\u003c/h3\u003e\n    \u003cdiv class=\"content\"\u003e\n        { content }\n    \u003c/div\u003e\n\u003c/div\u003e\n{{% endblock %}}\n\"\"\"",
+              "line": 27,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog_post"
+            },
+            {
+              "id": "32765",
+              "kind": "IDENTIFIER",
+              "code": "blog_template_content",
+              "line": 44,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog_post"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": true,
+          "applicationIntermediateValues": true,
+          "callSites": [
+            {
+              "id": "16461",
+              "kind": "CALL",
+              "code": "create_blog_post(title, content)",
+              "line": 101,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog",
+              "calleeFullNames": [
+                "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog_post"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "helper_title",
+        "scope": "application",
+        "file": "dockerized_labs/template_injection_lab/app.py",
+        "sourceLine": 95,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "",
+        "sinkLine": 44,
+        "sinkName": "write",
+        "sinkArgument": 1,
+        "sinkArgumentName": "",
+        "expectation": "positive",
+        "shape": "helper_and_formatting",
+        "category": "Untrusted title persists to a template file; persistence chain not fully modeled"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "16455",
+          "kind": "CALL",
+          "code": "request.form.get(\"title\", \"Untitled\")",
+          "line": 95,
+          "file": "dockerized_labs/template_injection_lab/app.py",
+          "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "16413",
+          "kind": "CALL",
+          "code": "f.write(blog_template_content)",
+          "line": 44,
+          "file": "dockerized_labs/template_injection_lab/app.py",
+          "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog_post"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 19.378,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "16455",
+              "kind": "CALL",
+              "code": "request.form.get(\"title\", \"Untitled\")",
+              "line": 95,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog"
+            },
+            {
+              "id": "16454",
+              "kind": "CALL",
+              "code": "title = request.form.get(\"title\", \"Untitled\")",
+              "line": 95,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog"
+            },
+            {
+              "id": "32807",
+              "kind": "IDENTIFIER",
+              "code": "title",
+              "line": 101,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog"
+            },
+            {
+              "id": "2229",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "title",
+              "line": 20,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog_post"
+            },
+            {
+              "id": "32759",
+              "kind": "IDENTIFIER",
+              "code": "title",
+              "line": 29,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog_post"
+            },
+            {
+              "id": "16408",
+              "kind": "CALL",
+              "code": "{ title }",
+              "line": 29,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog_post"
+            },
+            {
+              "id": "16407",
+              "kind": "CALL",
+              "code": "f\"\"\"\n{{% extends \"base.html\" %}}\n{{% block title %}}{ title }{{% endblock %}}\n{{% block content %}}\n\u003cdiv class=\"box\"\u003e\n    \u003ch3\u003e{ title }\u003c/h3\u003e\n    \u003cdiv class=\"content\"\u003e\n        { content }\n    \u003c/div\u003e\n\u003c/div\u003e\n{{% endblock %}}\n\"\"\"",
+              "line": 27,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog_post"
+            },
+            {
+              "id": "16406",
+              "kind": "CALL",
+              "code": "blog_template_content = f\"\"\"\n{{% extends \"base.html\" %}}\n{{% block title %}}{ title }{{% endblock %}}\n{{% block content %}}\n\u003cdiv class=\"box\"\u003e\n    \u003ch3\u003e{ title }\u003c/h3\u003e\n    \u003cdiv class=\"content\"\u003e\n        { content }\n    \u003c/div\u003e\n\u003c/div\u003e\n{{% endblock %}}\n\"\"\"",
+              "line": 27,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog_post"
+            },
+            {
+              "id": "32765",
+              "kind": "IDENTIFIER",
+              "code": "blog_template_content",
+              "line": 44,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog_post"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": true,
+          "applicationIntermediateValues": true,
+          "callSites": [
+            {
+              "id": "16461",
+              "kind": "CALL",
+              "code": "create_blog_post(title, content)",
+              "line": 101,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog",
+              "calleeFullNames": [
+                "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog_post"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "negative_branch_only",
+        "scope": "application",
+        "file": "dockerized_labs/command_injection_lab/app.py",
+        "sourceLine": 20,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "",
+        "sinkLine": 29,
+        "sinkName": "Popen",
+        "sinkArgument": 1,
+        "sinkArgumentName": "",
+        "expectation": "negative",
+        "shape": "control_only",
+        "category": "OS selector changes a branch, not command-string data"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "14630",
+          "kind": "CALL",
+          "code": "request.form.get(\"os\", \"\")",
+          "line": 20,
+          "file": "dockerized_labs/command_injection_lab/app.py",
+          "method": "dockerized_labs/command_injection_lab/app.py:\u003cmodule\u003e.lab1"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "14640",
+          "kind": "CALL",
+          "code": "subprocess.Popen(\n                command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE\n            )",
+          "line": 29,
+          "file": "dockerized_labs/command_injection_lab/app.py",
+          "method": "dockerized_labs/command_injection_lab/app.py:\u003cmodule\u003e.lab1"
+        }
+      ],
+      "pathCount": 0,
+      "exportTruncated": false,
+      "elapsedMillis": 19.909,
+      "paths": []
+    },
+    {
+      "case": {
+        "id": "negative_constant_sql",
+        "scope": "application",
+        "file": "dockerized_labs/sql_injection_lab/app.py",
+        "sourceLine": 46,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "",
+        "sinkLine": 16,
+        "sinkName": "execute",
+        "sinkArgument": 1,
+        "sinkArgumentName": "",
+        "expectation": "negative",
+        "shape": "unrelated_method",
+        "category": "Constant database setup statement"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "16305",
+          "kind": "CALL",
+          "code": "request.form.get(\"username\", \"\")",
+          "line": 46,
+          "file": "dockerized_labs/sql_injection_lab/app.py",
+          "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.lab"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "16293",
+          "kind": "CALL",
+          "code": "c.execute(\n            \"\"\"\n            CREATE TABLE IF NOT EXISTS users (\n                username TEXT PRIMARY KEY,\n                password TEXT NOT NULL\n            )\n        \"\"\"\n        )",
+          "line": 16,
+          "file": "dockerized_labs/sql_injection_lab/app.py",
+          "method": "dockerized_labs/sql_injection_lab/app.py:\u003cmodule\u003e.init_db"
+        }
+      ],
+      "pathCount": 0,
+      "exportTruncated": false,
+      "elapsedMillis": 19.896,
+      "paths": []
+    },
+    {
+      "case": {
+        "id": "negative_commented_sink",
+        "scope": "application",
+        "file": "dockerized_labs/template_injection_lab/app.py",
+        "sourceLine": 96,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "",
+        "sinkLine": 40,
+        "sinkName": "render_template_string",
+        "sinkArgument": 1,
+        "sinkArgumentName": "",
+        "expectation": "negative",
+        "shape": "commented_code",
+        "category": "Commented call is absent; this is not a claim that stored-template rendering is safe"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 0,
+      "sinkArgumentCount": 0,
+      "sources": [
+        {
+          "id": "16458",
+          "kind": "CALL",
+          "code": "request.form.get(\"content\", \"\")",
+          "line": 96,
+          "file": "dockerized_labs/template_injection_lab/app.py",
+          "method": "dockerized_labs/template_injection_lab/app.py:\u003cmodule\u003e.create_blog"
+        }
+      ],
+      "sinkCalls": null,
+      "pathCount": 0,
+      "exportTruncated": false,
+      "elapsedMillis": 0.482,
+      "paths": []
+    },
+    {
+      "case": {
+        "id": "dependency_requests_get",
+        "scope": "dependency",
+        "file": "dockerized_labs/ssrf_lab/app.py",
+        "sourceLine": 35,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "requests/api.py",
+        "sinkLine": 73,
+        "sinkName": "request",
+        "sinkArgument": 2,
+        "sinkArgumentName": "",
+        "expectation": "investigate",
+        "shape": "dependency_body",
+        "category": "Requests get() forwards the URL"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "16364",
+          "kind": "CALL",
+          "code": "request.form.get(\"url\")",
+          "line": 35,
+          "file": "dockerized_labs/ssrf_lab/app.py",
+          "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "17938",
+          "kind": "CALL",
+          "code": "request(\"get\", url, params=params, **kwargs)",
+          "line": 73,
+          "file": "requests/api.py",
+          "method": "requests/api.py:\u003cmodule\u003e.get",
+          "calleeFullNames": [
+            "requests/api.py:\u003cmodule\u003e.request"
+          ]
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 19.075,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "16364",
+              "kind": "CALL",
+              "code": "request.form.get(\"url\")",
+              "line": 35,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "16363",
+              "kind": "CALL",
+              "code": "url = request.form.get(\"url\")",
+              "line": 35,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "32732",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 37,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "2344",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 62,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.get"
+            },
+            {
+              "id": "33882",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 73,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.get"
+            }
+          ],
+          "dependencyPackages": [
+            "requests"
+          ],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": true,
+          "callSites": [
+            {
+              "id": "16367",
+              "kind": "CALL",
+              "code": "requests.get(url)",
+              "line": 37,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2",
+              "calleeFullNames": [
+                "requests/api.py:\u003cmodule\u003e.get"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "dependency_requests_session",
+        "scope": "dependency",
+        "file": "dockerized_labs/ssrf_lab/app.py",
+        "sourceLine": 35,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "requests/api.py",
+        "sinkLine": 59,
+        "sinkName": "request",
+        "sinkArgument": -1,
+        "sinkArgumentName": "url",
+        "expectation": "investigate",
+        "shape": "dependency_body",
+        "category": "Requests request() forwards URL to Session.request"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "16364",
+          "kind": "CALL",
+          "code": "request.form.get(\"url\")",
+          "line": 35,
+          "file": "dockerized_labs/ssrf_lab/app.py",
+          "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "17936",
+          "kind": "CALL",
+          "code": "session.request(method=method, url=url, **kwargs)",
+          "line": 59,
+          "file": "requests/api.py",
+          "method": "requests/api.py:\u003cmodule\u003e.request",
+          "calleeFullNames": [
+            "requests/sessions.py:\u003cmodule\u003e.Session.request"
+          ]
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 20.136,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "16364",
+              "kind": "CALL",
+              "code": "request.form.get(\"url\")",
+              "line": 35,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "16363",
+              "kind": "CALL",
+              "code": "url = request.form.get(\"url\")",
+              "line": 35,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "32732",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 37,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "2344",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 62,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.get"
+            },
+            {
+              "id": "33882",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 73,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.get"
+            },
+            {
+              "id": "2342",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 14,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.request"
+            },
+            {
+              "id": "33880",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 59,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.request"
+            }
+          ],
+          "dependencyPackages": [
+            "requests"
+          ],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": true,
+          "callSites": [
+            {
+              "id": "16367",
+              "kind": "CALL",
+              "code": "requests.get(url)",
+              "line": 37,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2",
+              "calleeFullNames": [
+                "requests/api.py:\u003cmodule\u003e.get"
+              ]
+            },
+            {
+              "id": "17938",
+              "kind": "CALL",
+              "code": "request(\"get\", url, params=params, **kwargs)",
+              "line": 73,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.get",
+              "calleeFullNames": [
+                "requests/api.py:\u003cmodule\u003e.request"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "dependency_urllib3_boundary",
+        "scope": "dependency",
+        "file": "dockerized_labs/ssrf_lab/app.py",
+        "sourceLine": 35,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "requests/adapters.py",
+        "sinkLine": 489,
+        "sinkName": "urlopen",
+        "sinkArgument": -1,
+        "sinkArgumentName": "url",
+        "expectation": "investigate",
+        "shape": "dependency_boundary",
+        "category": "Requests adapter calls urllib3 connection pool"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "16364",
+          "kind": "CALL",
+          "code": "request.form.get(\"url\")",
+          "line": 35,
+          "file": "dockerized_labs/ssrf_lab/app.py",
+          "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "17865",
+          "kind": "CALL",
+          "code": "conn.urlopen(\n                    method=request.method,\n                    url=url,\n                    body=request.body,\n                    headers=request.headers,\n                    redirect=False,\n                    assert_same_host=False,\n                    preload_content=False,\n                    decode_content=False,\n                    retries=self.max_retries,\n                    timeout=timeout,\n                )",
+          "line": 489,
+          "file": "requests/adapters.py",
+          "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send",
+          "calleeFullNames": [
+            "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+          ]
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 31.524,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "16364",
+              "kind": "CALL",
+              "code": "request.form.get(\"url\")",
+              "line": 35,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "16363",
+              "kind": "CALL",
+              "code": "url = request.form.get(\"url\")",
+              "line": 35,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "32732",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 37,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "2344",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 62,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.get"
+            },
+            {
+              "id": "33882",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 73,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.get"
+            },
+            {
+              "id": "2342",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 14,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.request"
+            },
+            {
+              "id": "33880",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 59,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.request"
+            },
+            {
+              "id": "2634",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 503,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request"
+            },
+            {
+              "id": "35616",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 563,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request"
+            },
+            {
+              "id": "2520",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url=None",
+              "line": 261,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.Request.__init__"
+            },
+            {
+              "id": "34811",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 284,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.Request.__init__"
+            },
+            {
+              "id": "19038",
+              "kind": "CALL",
+              "code": "self.url",
+              "line": 301,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.Request.prepare"
+            },
+            {
+              "id": "2534",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url=None",
+              "line": 355,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare"
+            },
+            {
+              "id": "34850",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 368,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare"
+            },
+            {
+              "id": "2549",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 410,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "34895",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 417,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "34898",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 418,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "19115",
+              "kind": "CALL",
+              "code": "url.decode(\"utf8\")",
+              "line": 418,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "19114",
+              "kind": "CALL",
+              "code": "url = url.decode(\"utf8\")",
+              "line": 418,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "34902",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 423,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "19119",
+              "kind": "CALL",
+              "code": "url.lstrip()",
+              "line": 423,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "19118",
+              "kind": "CALL",
+              "code": "url = url.lstrip()",
+              "line": 423,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "34906",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 429,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "19940",
+              "kind": "CALL",
+              "code": "prep.url",
+              "line": 578,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request"
+            },
+            {
+              "id": "35644",
+              "kind": "IDENTIFIER",
+              "code": "prep",
+              "line": 587,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request"
+            },
+            {
+              "id": "2675",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "request",
+              "line": 671,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.send"
+            },
+            {
+              "id": "35686",
+              "kind": "IDENTIFIER",
+              "code": "request",
+              "line": 686,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.send"
+            },
+            {
+              "id": "35700",
+              "kind": "IDENTIFIER",
+              "code": "request",
+              "line": 701,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.send"
+            },
+            {
+              "id": "2335",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "request",
+              "line": 437,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send"
+            },
+            {
+              "id": "33751",
+              "kind": "IDENTIFIER",
+              "code": "request",
+              "line": 461,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send"
+            },
+            {
+              "id": "2327",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "request",
+              "line": 372,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "17820",
+              "kind": "CALL",
+              "code": "request.path_url",
+              "line": 395,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "17819",
+              "kind": "CALL",
+              "code": "url = request.path_url",
+              "line": 395,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "33726",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 399,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "60743",
+              "kind": "RETURN",
+              "code": "return url",
+              "line": 399,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "6336",
+              "kind": "METHOD_RETURN",
+              "code": "RET",
+              "line": 372,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "17842",
+              "kind": "CALL",
+              "code": "self.request_url(request, proxies)",
+              "line": 461,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send",
+              "calleeFullNames": [
+                "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+              ]
+            },
+            {
+              "id": "17841",
+              "kind": "CALL",
+              "code": "url = self.request_url(request, proxies)",
+              "line": 461,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send"
+            },
+            {
+              "id": "33782",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 491,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send"
+            }
+          ],
+          "dependencyPackages": [
+            "requests"
+          ],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": true,
+          "uncertainCalls": [
+            19115,
+            19119
+          ],
+          "callSites": [
+            {
+              "id": "16367",
+              "kind": "CALL",
+              "code": "requests.get(url)",
+              "line": 37,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2",
+              "calleeFullNames": [
+                "requests/api.py:\u003cmodule\u003e.get"
+              ]
+            },
+            {
+              "id": "17938",
+              "kind": "CALL",
+              "code": "request(\"get\", url, params=params, **kwargs)",
+              "line": 73,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.get",
+              "calleeFullNames": [
+                "requests/api.py:\u003cmodule\u003e.request"
+              ]
+            },
+            {
+              "id": "17936",
+              "kind": "CALL",
+              "code": "session.request(method=method, url=url, **kwargs)",
+              "line": 59,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.request",
+              "calleeFullNames": [
+                "requests/sessions.py:\u003cmodule\u003e.Session.request"
+              ]
+            },
+            {
+              "id": "19927",
+              "kind": "CALL",
+              "code": "Request(\n            method=method.upper(),\n            url=url,\n            headers=headers,\n            files=files,\n            data=data or {},\n            json=json,\n            params=params or {},\n            auth=auth,\n            cookies=cookies,\n            hooks=hooks,\n        )",
+              "line": 561,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request",
+              "calleeFullNames": [
+                "requests/models.py:\u003cmodule\u003e.Request.__init__"
+              ]
+            },
+            {
+              "id": "19036",
+              "kind": "CALL",
+              "code": "p.prepare(\n            method=self.method,\n            url=self.url,\n            headers=self.headers,\n            files=self.files,\n            data=self.data,\n            json=self.json,\n            params=self.params,\n            auth=self.auth,\n            cookies=self.cookies,\n            hooks=self.hooks,\n        )",
+              "line": 299,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.Request.prepare",
+              "calleeFullNames": [
+                "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare"
+              ]
+            },
+            {
+              "id": "19063",
+              "kind": "CALL",
+              "code": "self.prepare_url(url, params)",
+              "line": 368,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare",
+              "calleeFullNames": [
+                "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+              ]
+            },
+            {
+              "id": "19947",
+              "kind": "CALL",
+              "code": "self.send(prep, **send_kwargs)",
+              "line": 587,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request",
+              "calleeFullNames": [
+                "requests/sessions.py:\u003cmodule\u003e.Session.send"
+              ]
+            },
+            {
+              "id": "19992",
+              "kind": "CALL",
+              "code": "adapter.send(request, **kwargs)",
+              "line": 701,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.send",
+              "calleeFullNames": [
+                "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send"
+              ]
+            },
+            {
+              "id": "17842",
+              "kind": "CALL",
+              "code": "self.request_url(request, proxies)",
+              "line": 461,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send",
+              "calleeFullNames": [
+                "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+              ]
+            },
+            {
+              "id": "17842",
+              "kind": "CALL",
+              "code": "self.request_url(request, proxies)",
+              "line": 461,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send",
+              "calleeFullNames": [
+                "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "dependency_urllib3_body",
+        "scope": "dependency",
+        "file": "dockerized_labs/ssrf_lab/app.py",
+        "sourceLine": 35,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "urllib3/connectionpool.py",
+        "sinkLine": 703,
+        "sinkName": "_make_request",
+        "sinkArgument": 3,
+        "sinkArgumentName": "",
+        "expectation": "investigate",
+        "shape": "transitive_dependency_body",
+        "category": "urllib3 urlopen() passes URL into _make_request"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "16364",
+          "kind": "CALL",
+          "code": "request.form.get(\"url\")",
+          "line": 35,
+          "file": "dockerized_labs/ssrf_lab/app.py",
+          "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "23424",
+          "kind": "CALL",
+          "code": "self._make_request(\n                conn,\n                method,\n                url,\n                timeout=timeout_obj,\n                body=body,\n                headers=headers,\n                chunked=chunked,\n            )",
+          "line": 703,
+          "file": "urllib3/connectionpool.py",
+          "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+          "calleeFullNames": [
+            "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool._make_request"
+          ]
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 34.315,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "16364",
+              "kind": "CALL",
+              "code": "request.form.get(\"url\")",
+              "line": 35,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "16363",
+              "kind": "CALL",
+              "code": "url = request.form.get(\"url\")",
+              "line": 35,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "32732",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 37,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "2344",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 62,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.get"
+            },
+            {
+              "id": "33882",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 73,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.get"
+            },
+            {
+              "id": "2342",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 14,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.request"
+            },
+            {
+              "id": "33880",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 59,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.request"
+            },
+            {
+              "id": "2634",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 503,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request"
+            },
+            {
+              "id": "35616",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 563,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request"
+            },
+            {
+              "id": "2520",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url=None",
+              "line": 261,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.Request.__init__"
+            },
+            {
+              "id": "34811",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 284,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.Request.__init__"
+            },
+            {
+              "id": "19038",
+              "kind": "CALL",
+              "code": "self.url",
+              "line": 301,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.Request.prepare"
+            },
+            {
+              "id": "2534",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url=None",
+              "line": 355,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare"
+            },
+            {
+              "id": "34850",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 368,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare"
+            },
+            {
+              "id": "2549",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 410,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "34895",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 417,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "34898",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 418,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "19115",
+              "kind": "CALL",
+              "code": "url.decode(\"utf8\")",
+              "line": 418,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "19114",
+              "kind": "CALL",
+              "code": "url = url.decode(\"utf8\")",
+              "line": 418,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "34902",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 423,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "19119",
+              "kind": "CALL",
+              "code": "url.lstrip()",
+              "line": 423,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "19118",
+              "kind": "CALL",
+              "code": "url = url.lstrip()",
+              "line": 423,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "34906",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 429,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "19940",
+              "kind": "CALL",
+              "code": "prep.url",
+              "line": 578,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request"
+            },
+            {
+              "id": "35644",
+              "kind": "IDENTIFIER",
+              "code": "prep",
+              "line": 587,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request"
+            },
+            {
+              "id": "2675",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "request",
+              "line": 671,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.send"
+            },
+            {
+              "id": "35686",
+              "kind": "IDENTIFIER",
+              "code": "request",
+              "line": 686,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.send"
+            },
+            {
+              "id": "35700",
+              "kind": "IDENTIFIER",
+              "code": "request",
+              "line": 701,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.send"
+            },
+            {
+              "id": "2335",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "request",
+              "line": 437,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send"
+            },
+            {
+              "id": "33751",
+              "kind": "IDENTIFIER",
+              "code": "request",
+              "line": 461,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send"
+            },
+            {
+              "id": "2327",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "request",
+              "line": 372,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "17820",
+              "kind": "CALL",
+              "code": "request.path_url",
+              "line": 395,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "17819",
+              "kind": "CALL",
+              "code": "url = request.path_url",
+              "line": 395,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "33726",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 399,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "60743",
+              "kind": "RETURN",
+              "code": "return url",
+              "line": 399,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "6336",
+              "kind": "METHOD_RETURN",
+              "code": "RET",
+              "line": 372,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "17842",
+              "kind": "CALL",
+              "code": "self.request_url(request, proxies)",
+              "line": 461,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send",
+              "calleeFullNames": [
+                "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+              ]
+            },
+            {
+              "id": "17841",
+              "kind": "CALL",
+              "code": "url = self.request_url(request, proxies)",
+              "line": 461,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send"
+            },
+            {
+              "id": "33782",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 491,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send"
+            },
+            {
+              "id": "3026",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 525,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            },
+            {
+              "id": "38408",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 631,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            },
+            {
+              "id": "38430",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 648,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            },
+            {
+              "id": "38433",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            },
+            {
+              "id": "3931",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "target",
+              "line": 320,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "44327",
+              "kind": "IDENTIFIER",
+              "code": "target",
+              "line": 322,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "29546",
+              "kind": "CALL",
+              "code": "TARGET_RE.match(target)",
+              "line": 322,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "29545",
+              "kind": "CALL",
+              "code": "TARGET_RE.match(target).groups()",
+              "line": 322,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "29543",
+              "kind": "CALL",
+              "code": "path, query = TARGET_RE.match(target).groups()",
+              "line": 322,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "44329",
+              "kind": "IDENTIFIER",
+              "code": "path",
+              "line": 323,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "3923",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "component",
+              "line": 210,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+            },
+            {
+              "id": "44215",
+              "kind": "IDENTIFIER",
+              "code": "component",
+              "line": 215,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+            },
+            {
+              "id": "61451",
+              "kind": "RETURN",
+              "code": "return component",
+              "line": 215,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+            },
+            {
+              "id": "7303",
+              "kind": "METHOD_RETURN",
+              "code": "RET",
+              "line": 210,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+            },
+            {
+              "id": "29548",
+              "kind": "CALL",
+              "code": "_encode_invalid_chars(path, PATH_CHARS)",
+              "line": 323,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+              ]
+            },
+            {
+              "id": "29547",
+              "kind": "CALL",
+              "code": "target = _encode_invalid_chars(path, PATH_CHARS)",
+              "line": 323,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "44337",
+              "kind": "IDENTIFIER",
+              "code": "target",
+              "line": 327,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "61461",
+              "kind": "RETURN",
+              "code": "return target",
+              "line": 327,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "7308",
+              "kind": "METHOD_RETURN",
+              "code": "RET",
+              "line": 320,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "23389",
+              "kind": "CALL",
+              "code": "_encode_target(url)",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+              ]
+            },
+            {
+              "id": "3504",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "s",
+              "line": 992,
+              "file": "urllib3/packages/six.py",
+              "method": "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+            },
+            {
+              "id": "41979",
+              "kind": "IDENTIFIER",
+              "code": "s",
+              "line": 1004,
+              "file": "urllib3/packages/six.py",
+              "method": "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+            },
+            {
+              "id": "41981",
+              "kind": "IDENTIFIER",
+              "code": "s",
+              "line": 1005,
+              "file": "urllib3/packages/six.py",
+              "method": "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+            },
+            {
+              "id": "61240",
+              "kind": "RETURN",
+              "code": "return s",
+              "line": 1005,
+              "file": "urllib3/packages/six.py",
+              "method": "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+            },
+            {
+              "id": "7098",
+              "kind": "METHOD_RETURN",
+              "code": "RET",
+              "line": 992,
+              "file": "urllib3/packages/six.py",
+              "method": "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+            },
+            {
+              "id": "23388",
+              "kind": "CALL",
+              "code": "six.ensure_str(_encode_target(url))",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+              ]
+            },
+            {
+              "id": "23387",
+              "kind": "CALL",
+              "code": "url = six.ensure_str(_encode_target(url))",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            },
+            {
+              "id": "38473",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 706,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            }
+          ],
+          "dependencyPackages": [
+            "requests",
+            "urllib3"
+          ],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": true,
+          "uncertainCalls": [
+            19115,
+            19119,
+            29546,
+            29545
+          ],
+          "callSites": [
+            {
+              "id": "16367",
+              "kind": "CALL",
+              "code": "requests.get(url)",
+              "line": 37,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2",
+              "calleeFullNames": [
+                "requests/api.py:\u003cmodule\u003e.get"
+              ]
+            },
+            {
+              "id": "17938",
+              "kind": "CALL",
+              "code": "request(\"get\", url, params=params, **kwargs)",
+              "line": 73,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.get",
+              "calleeFullNames": [
+                "requests/api.py:\u003cmodule\u003e.request"
+              ]
+            },
+            {
+              "id": "17936",
+              "kind": "CALL",
+              "code": "session.request(method=method, url=url, **kwargs)",
+              "line": 59,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.request",
+              "calleeFullNames": [
+                "requests/sessions.py:\u003cmodule\u003e.Session.request"
+              ]
+            },
+            {
+              "id": "19927",
+              "kind": "CALL",
+              "code": "Request(\n            method=method.upper(),\n            url=url,\n            headers=headers,\n            files=files,\n            data=data or {},\n            json=json,\n            params=params or {},\n            auth=auth,\n            cookies=cookies,\n            hooks=hooks,\n        )",
+              "line": 561,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request",
+              "calleeFullNames": [
+                "requests/models.py:\u003cmodule\u003e.Request.__init__"
+              ]
+            },
+            {
+              "id": "19036",
+              "kind": "CALL",
+              "code": "p.prepare(\n            method=self.method,\n            url=self.url,\n            headers=self.headers,\n            files=self.files,\n            data=self.data,\n            json=self.json,\n            params=self.params,\n            auth=self.auth,\n            cookies=self.cookies,\n            hooks=self.hooks,\n        )",
+              "line": 299,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.Request.prepare",
+              "calleeFullNames": [
+                "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare"
+              ]
+            },
+            {
+              "id": "19063",
+              "kind": "CALL",
+              "code": "self.prepare_url(url, params)",
+              "line": 368,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare",
+              "calleeFullNames": [
+                "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+              ]
+            },
+            {
+              "id": "19947",
+              "kind": "CALL",
+              "code": "self.send(prep, **send_kwargs)",
+              "line": 587,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request",
+              "calleeFullNames": [
+                "requests/sessions.py:\u003cmodule\u003e.Session.send"
+              ]
+            },
+            {
+              "id": "19992",
+              "kind": "CALL",
+              "code": "adapter.send(request, **kwargs)",
+              "line": 701,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.send",
+              "calleeFullNames": [
+                "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send"
+              ]
+            },
+            {
+              "id": "17842",
+              "kind": "CALL",
+              "code": "self.request_url(request, proxies)",
+              "line": 461,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send",
+              "calleeFullNames": [
+                "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+              ]
+            },
+            {
+              "id": "17842",
+              "kind": "CALL",
+              "code": "self.request_url(request, proxies)",
+              "line": 461,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send",
+              "calleeFullNames": [
+                "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+              ]
+            },
+            {
+              "id": "17865",
+              "kind": "CALL",
+              "code": "conn.urlopen(\n                    method=request.method,\n                    url=url,\n                    body=request.body,\n                    headers=request.headers,\n                    redirect=False,\n                    assert_same_host=False,\n                    preload_content=False,\n                    decode_content=False,\n                    retries=self.max_retries,\n                    timeout=timeout,\n                )",
+              "line": 489,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send",
+              "calleeFullNames": [
+                "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+              ]
+            },
+            {
+              "id": "23389",
+              "kind": "CALL",
+              "code": "_encode_target(url)",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+              ]
+            },
+            {
+              "id": "29548",
+              "kind": "CALL",
+              "code": "_encode_invalid_chars(path, PATH_CHARS)",
+              "line": 323,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+              ]
+            },
+            {
+              "id": "29548",
+              "kind": "CALL",
+              "code": "_encode_invalid_chars(path, PATH_CHARS)",
+              "line": 323,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+              ]
+            },
+            {
+              "id": "23389",
+              "kind": "CALL",
+              "code": "_encode_target(url)",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+              ]
+            },
+            {
+              "id": "23388",
+              "kind": "CALL",
+              "code": "six.ensure_str(_encode_target(url))",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+              ]
+            },
+            {
+              "id": "23388",
+              "kind": "CALL",
+              "code": "six.ensure_str(_encode_target(url))",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "dependency_urllib3_connection",
+        "scope": "dependency",
+        "file": "dockerized_labs/ssrf_lab/app.py",
+        "sourceLine": 35,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sourceKind": "",
+        "sourceMethod": "",
+        "sourceName": "",
+        "sinkFile": "urllib3/connectionpool.py",
+        "sinkLine": 398,
+        "sinkName": "request",
+        "sinkArgument": 2,
+        "sinkArgumentName": "",
+        "expectation": "investigate",
+        "shape": "transitive_dependency_body",
+        "category": "urllib3 delegates URL to HTTP connection"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "16364",
+          "kind": "CALL",
+          "code": "request.form.get(\"url\")",
+          "line": 35,
+          "file": "dockerized_labs/ssrf_lab/app.py",
+          "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "23282",
+          "kind": "CALL",
+          "code": "conn.request(method, url, **httplib_request_kw)",
+          "line": 398,
+          "file": "urllib3/connectionpool.py",
+          "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool._make_request"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 34.456,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "16364",
+              "kind": "CALL",
+              "code": "request.form.get(\"url\")",
+              "line": 35,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "16363",
+              "kind": "CALL",
+              "code": "url = request.form.get(\"url\")",
+              "line": 35,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "32732",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 37,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2"
+            },
+            {
+              "id": "2344",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 62,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.get"
+            },
+            {
+              "id": "33882",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 73,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.get"
+            },
+            {
+              "id": "2342",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 14,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.request"
+            },
+            {
+              "id": "33880",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 59,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.request"
+            },
+            {
+              "id": "2634",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 503,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request"
+            },
+            {
+              "id": "35616",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 563,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request"
+            },
+            {
+              "id": "2520",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url=None",
+              "line": 261,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.Request.__init__"
+            },
+            {
+              "id": "34811",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 284,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.Request.__init__"
+            },
+            {
+              "id": "19038",
+              "kind": "CALL",
+              "code": "self.url",
+              "line": 301,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.Request.prepare"
+            },
+            {
+              "id": "2534",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url=None",
+              "line": 355,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare"
+            },
+            {
+              "id": "34850",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 368,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare"
+            },
+            {
+              "id": "2549",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 410,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "34895",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 417,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "34898",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 418,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "19115",
+              "kind": "CALL",
+              "code": "url.decode(\"utf8\")",
+              "line": 418,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "19114",
+              "kind": "CALL",
+              "code": "url = url.decode(\"utf8\")",
+              "line": 418,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "34902",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 423,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "19119",
+              "kind": "CALL",
+              "code": "url.lstrip()",
+              "line": 423,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "19118",
+              "kind": "CALL",
+              "code": "url = url.lstrip()",
+              "line": 423,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "34906",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 429,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+            },
+            {
+              "id": "19940",
+              "kind": "CALL",
+              "code": "prep.url",
+              "line": 578,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request"
+            },
+            {
+              "id": "35644",
+              "kind": "IDENTIFIER",
+              "code": "prep",
+              "line": 587,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request"
+            },
+            {
+              "id": "2675",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "request",
+              "line": 671,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.send"
+            },
+            {
+              "id": "35686",
+              "kind": "IDENTIFIER",
+              "code": "request",
+              "line": 686,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.send"
+            },
+            {
+              "id": "35700",
+              "kind": "IDENTIFIER",
+              "code": "request",
+              "line": 701,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.send"
+            },
+            {
+              "id": "2335",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "request",
+              "line": 437,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send"
+            },
+            {
+              "id": "33751",
+              "kind": "IDENTIFIER",
+              "code": "request",
+              "line": 461,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send"
+            },
+            {
+              "id": "2327",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "request",
+              "line": 372,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "17820",
+              "kind": "CALL",
+              "code": "request.path_url",
+              "line": 395,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "17819",
+              "kind": "CALL",
+              "code": "url = request.path_url",
+              "line": 395,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "33726",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 399,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "60743",
+              "kind": "RETURN",
+              "code": "return url",
+              "line": 399,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "6336",
+              "kind": "METHOD_RETURN",
+              "code": "RET",
+              "line": 372,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+            },
+            {
+              "id": "17842",
+              "kind": "CALL",
+              "code": "self.request_url(request, proxies)",
+              "line": 461,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send",
+              "calleeFullNames": [
+                "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+              ]
+            },
+            {
+              "id": "17841",
+              "kind": "CALL",
+              "code": "url = self.request_url(request, proxies)",
+              "line": 461,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send"
+            },
+            {
+              "id": "33782",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 491,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send"
+            },
+            {
+              "id": "3026",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 525,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            },
+            {
+              "id": "38408",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 631,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            },
+            {
+              "id": "38430",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 648,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            },
+            {
+              "id": "38433",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            },
+            {
+              "id": "3931",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "target",
+              "line": 320,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "44327",
+              "kind": "IDENTIFIER",
+              "code": "target",
+              "line": 322,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "29546",
+              "kind": "CALL",
+              "code": "TARGET_RE.match(target)",
+              "line": 322,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "29545",
+              "kind": "CALL",
+              "code": "TARGET_RE.match(target).groups()",
+              "line": 322,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "29543",
+              "kind": "CALL",
+              "code": "path, query = TARGET_RE.match(target).groups()",
+              "line": 322,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "44329",
+              "kind": "IDENTIFIER",
+              "code": "path",
+              "line": 323,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "3923",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "component",
+              "line": 210,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+            },
+            {
+              "id": "44215",
+              "kind": "IDENTIFIER",
+              "code": "component",
+              "line": 215,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+            },
+            {
+              "id": "61451",
+              "kind": "RETURN",
+              "code": "return component",
+              "line": 215,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+            },
+            {
+              "id": "7303",
+              "kind": "METHOD_RETURN",
+              "code": "RET",
+              "line": 210,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+            },
+            {
+              "id": "29548",
+              "kind": "CALL",
+              "code": "_encode_invalid_chars(path, PATH_CHARS)",
+              "line": 323,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+              ]
+            },
+            {
+              "id": "29547",
+              "kind": "CALL",
+              "code": "target = _encode_invalid_chars(path, PATH_CHARS)",
+              "line": 323,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "44337",
+              "kind": "IDENTIFIER",
+              "code": "target",
+              "line": 327,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "61461",
+              "kind": "RETURN",
+              "code": "return target",
+              "line": 327,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "7308",
+              "kind": "METHOD_RETURN",
+              "code": "RET",
+              "line": 320,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "23389",
+              "kind": "CALL",
+              "code": "_encode_target(url)",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+              ]
+            },
+            {
+              "id": "3504",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "s",
+              "line": 992,
+              "file": "urllib3/packages/six.py",
+              "method": "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+            },
+            {
+              "id": "41979",
+              "kind": "IDENTIFIER",
+              "code": "s",
+              "line": 1004,
+              "file": "urllib3/packages/six.py",
+              "method": "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+            },
+            {
+              "id": "41981",
+              "kind": "IDENTIFIER",
+              "code": "s",
+              "line": 1005,
+              "file": "urllib3/packages/six.py",
+              "method": "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+            },
+            {
+              "id": "61240",
+              "kind": "RETURN",
+              "code": "return s",
+              "line": 1005,
+              "file": "urllib3/packages/six.py",
+              "method": "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+            },
+            {
+              "id": "7098",
+              "kind": "METHOD_RETURN",
+              "code": "RET",
+              "line": 992,
+              "file": "urllib3/packages/six.py",
+              "method": "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+            },
+            {
+              "id": "23388",
+              "kind": "CALL",
+              "code": "six.ensure_str(_encode_target(url))",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+              ]
+            },
+            {
+              "id": "23387",
+              "kind": "CALL",
+              "code": "url = six.ensure_str(_encode_target(url))",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            },
+            {
+              "id": "38473",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 706,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            },
+            {
+              "id": "3015",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 362,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool._make_request"
+            },
+            {
+              "id": "38309",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 398,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool._make_request"
+            }
+          ],
+          "dependencyPackages": [
+            "requests",
+            "urllib3"
+          ],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": true,
+          "uncertainCalls": [
+            19115,
+            19119,
+            29546,
+            29545
+          ],
+          "callSites": [
+            {
+              "id": "16367",
+              "kind": "CALL",
+              "code": "requests.get(url)",
+              "line": 37,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:\u003cmodule\u003e.lab2",
+              "calleeFullNames": [
+                "requests/api.py:\u003cmodule\u003e.get"
+              ]
+            },
+            {
+              "id": "17938",
+              "kind": "CALL",
+              "code": "request(\"get\", url, params=params, **kwargs)",
+              "line": 73,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.get",
+              "calleeFullNames": [
+                "requests/api.py:\u003cmodule\u003e.request"
+              ]
+            },
+            {
+              "id": "17936",
+              "kind": "CALL",
+              "code": "session.request(method=method, url=url, **kwargs)",
+              "line": 59,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.request",
+              "calleeFullNames": [
+                "requests/sessions.py:\u003cmodule\u003e.Session.request"
+              ]
+            },
+            {
+              "id": "19927",
+              "kind": "CALL",
+              "code": "Request(\n            method=method.upper(),\n            url=url,\n            headers=headers,\n            files=files,\n            data=data or {},\n            json=json,\n            params=params or {},\n            auth=auth,\n            cookies=cookies,\n            hooks=hooks,\n        )",
+              "line": 561,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request",
+              "calleeFullNames": [
+                "requests/models.py:\u003cmodule\u003e.Request.__init__"
+              ]
+            },
+            {
+              "id": "19036",
+              "kind": "CALL",
+              "code": "p.prepare(\n            method=self.method,\n            url=self.url,\n            headers=self.headers,\n            files=self.files,\n            data=self.data,\n            json=self.json,\n            params=self.params,\n            auth=self.auth,\n            cookies=self.cookies,\n            hooks=self.hooks,\n        )",
+              "line": 299,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.Request.prepare",
+              "calleeFullNames": [
+                "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare"
+              ]
+            },
+            {
+              "id": "19063",
+              "kind": "CALL",
+              "code": "self.prepare_url(url, params)",
+              "line": 368,
+              "file": "requests/models.py",
+              "method": "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare",
+              "calleeFullNames": [
+                "requests/models.py:\u003cmodule\u003e.PreparedRequest.prepare_url"
+              ]
+            },
+            {
+              "id": "19947",
+              "kind": "CALL",
+              "code": "self.send(prep, **send_kwargs)",
+              "line": 587,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.request",
+              "calleeFullNames": [
+                "requests/sessions.py:\u003cmodule\u003e.Session.send"
+              ]
+            },
+            {
+              "id": "19992",
+              "kind": "CALL",
+              "code": "adapter.send(request, **kwargs)",
+              "line": 701,
+              "file": "requests/sessions.py",
+              "method": "requests/sessions.py:\u003cmodule\u003e.Session.send",
+              "calleeFullNames": [
+                "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send"
+              ]
+            },
+            {
+              "id": "17842",
+              "kind": "CALL",
+              "code": "self.request_url(request, proxies)",
+              "line": 461,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send",
+              "calleeFullNames": [
+                "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+              ]
+            },
+            {
+              "id": "17842",
+              "kind": "CALL",
+              "code": "self.request_url(request, proxies)",
+              "line": 461,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send",
+              "calleeFullNames": [
+                "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.request_url"
+              ]
+            },
+            {
+              "id": "17865",
+              "kind": "CALL",
+              "code": "conn.urlopen(\n                    method=request.method,\n                    url=url,\n                    body=request.body,\n                    headers=request.headers,\n                    redirect=False,\n                    assert_same_host=False,\n                    preload_content=False,\n                    decode_content=False,\n                    retries=self.max_retries,\n                    timeout=timeout,\n                )",
+              "line": 489,
+              "file": "requests/adapters.py",
+              "method": "requests/adapters.py:\u003cmodule\u003e.HTTPAdapter.send",
+              "calleeFullNames": [
+                "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+              ]
+            },
+            {
+              "id": "23389",
+              "kind": "CALL",
+              "code": "_encode_target(url)",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+              ]
+            },
+            {
+              "id": "29548",
+              "kind": "CALL",
+              "code": "_encode_invalid_chars(path, PATH_CHARS)",
+              "line": 323,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+              ]
+            },
+            {
+              "id": "29548",
+              "kind": "CALL",
+              "code": "_encode_invalid_chars(path, PATH_CHARS)",
+              "line": 323,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+              ]
+            },
+            {
+              "id": "23389",
+              "kind": "CALL",
+              "code": "_encode_target(url)",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+              ]
+            },
+            {
+              "id": "23388",
+              "kind": "CALL",
+              "code": "six.ensure_str(_encode_target(url))",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+              ]
+            },
+            {
+              "id": "23388",
+              "kind": "CALL",
+              "code": "six.ensure_str(_encode_target(url))",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+              ]
+            },
+            {
+              "id": "23424",
+              "kind": "CALL",
+              "code": "self._make_request(\n                conn,\n                method,\n                url,\n                timeout=timeout_obj,\n                body=body,\n                headers=headers,\n                chunked=chunked,\n            )",
+              "line": 703,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool._make_request"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "control_requests_get",
+        "scope": "dependency_control",
+        "file": "requests/api.py",
+        "sourceLine": 62,
+        "sourceRegex": "",
+        "sourceKind": "parameter",
+        "sourceMethod": "get",
+        "sourceName": "url",
+        "sinkFile": "",
+        "sinkLine": 73,
+        "sinkName": "request",
+        "sinkArgument": 2,
+        "sinkArgumentName": "",
+        "expectation": "positive",
+        "shape": "dependency_local_control",
+        "category": "Dependency-local URL propagation only; not a PyGoat-to-dependency trace"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "2344",
+          "kind": "METHOD_PARAMETER_IN",
+          "code": "url",
+          "line": 62,
+          "file": "requests/api.py",
+          "method": "requests/api.py:\u003cmodule\u003e.get"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "17938",
+          "kind": "CALL",
+          "code": "request(\"get\", url, params=params, **kwargs)",
+          "line": 73,
+          "file": "requests/api.py",
+          "method": "requests/api.py:\u003cmodule\u003e.get",
+          "calleeFullNames": [
+            "requests/api.py:\u003cmodule\u003e.request"
+          ]
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 20.088,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "2344",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 62,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.get"
+            },
+            {
+              "id": "33882",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 73,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.get"
+            }
+          ],
+          "dependencyPackages": [
+            "requests"
+          ],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": false
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "control_requests_request",
+        "scope": "dependency_control",
+        "file": "requests/api.py",
+        "sourceLine": 14,
+        "sourceRegex": "",
+        "sourceKind": "parameter",
+        "sourceMethod": "request",
+        "sourceName": "url",
+        "sinkFile": "",
+        "sinkLine": 59,
+        "sinkName": "request",
+        "sinkArgument": -1,
+        "sinkArgumentName": "url",
+        "expectation": "positive",
+        "shape": "dependency_local_control",
+        "category": "Dependency-local URL propagation only; not a PyGoat-to-dependency trace"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "2342",
+          "kind": "METHOD_PARAMETER_IN",
+          "code": "url",
+          "line": 14,
+          "file": "requests/api.py",
+          "method": "requests/api.py:\u003cmodule\u003e.request"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "17936",
+          "kind": "CALL",
+          "code": "session.request(method=method, url=url, **kwargs)",
+          "line": 59,
+          "file": "requests/api.py",
+          "method": "requests/api.py:\u003cmodule\u003e.request",
+          "calleeFullNames": [
+            "requests/sessions.py:\u003cmodule\u003e.Session.request"
+          ]
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 20.115,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "2342",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 14,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.request"
+            },
+            {
+              "id": "33880",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 59,
+              "file": "requests/api.py",
+              "method": "requests/api.py:\u003cmodule\u003e.request"
+            }
+          ],
+          "dependencyPackages": [
+            "requests"
+          ],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": false
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "control_urllib3_urlopen",
+        "scope": "dependency_control",
+        "file": "urllib3/connectionpool.py",
+        "sourceLine": 522,
+        "sourceRegex": "",
+        "sourceKind": "parameter",
+        "sourceMethod": "urlopen",
+        "sourceName": "url",
+        "sinkFile": "",
+        "sinkLine": 703,
+        "sinkName": "_make_request",
+        "sinkArgument": 3,
+        "sinkArgumentName": "",
+        "expectation": "positive",
+        "shape": "dependency_local_control",
+        "category": "Dependency-local URL propagation only; not a PyGoat-to-dependency trace"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "3026",
+          "kind": "METHOD_PARAMETER_IN",
+          "code": "url",
+          "line": 525,
+          "file": "urllib3/connectionpool.py",
+          "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "23424",
+          "kind": "CALL",
+          "code": "self._make_request(\n                conn,\n                method,\n                url,\n                timeout=timeout_obj,\n                body=body,\n                headers=headers,\n                chunked=chunked,\n            )",
+          "line": 703,
+          "file": "urllib3/connectionpool.py",
+          "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+          "calleeFullNames": [
+            "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool._make_request"
+          ]
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 19.787,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "3026",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 525,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            },
+            {
+              "id": "38408",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 631,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            },
+            {
+              "id": "38430",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 648,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            },
+            {
+              "id": "38433",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            },
+            {
+              "id": "3931",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "target",
+              "line": 320,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "44327",
+              "kind": "IDENTIFIER",
+              "code": "target",
+              "line": 322,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "29546",
+              "kind": "CALL",
+              "code": "TARGET_RE.match(target)",
+              "line": 322,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "29545",
+              "kind": "CALL",
+              "code": "TARGET_RE.match(target).groups()",
+              "line": 322,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "29543",
+              "kind": "CALL",
+              "code": "path, query = TARGET_RE.match(target).groups()",
+              "line": 322,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "44329",
+              "kind": "IDENTIFIER",
+              "code": "path",
+              "line": 323,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "3923",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "component",
+              "line": 210,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+            },
+            {
+              "id": "44215",
+              "kind": "IDENTIFIER",
+              "code": "component",
+              "line": 215,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+            },
+            {
+              "id": "61451",
+              "kind": "RETURN",
+              "code": "return component",
+              "line": 215,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+            },
+            {
+              "id": "7303",
+              "kind": "METHOD_RETURN",
+              "code": "RET",
+              "line": 210,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+            },
+            {
+              "id": "29548",
+              "kind": "CALL",
+              "code": "_encode_invalid_chars(path, PATH_CHARS)",
+              "line": 323,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+              ]
+            },
+            {
+              "id": "29547",
+              "kind": "CALL",
+              "code": "target = _encode_invalid_chars(path, PATH_CHARS)",
+              "line": 323,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "44337",
+              "kind": "IDENTIFIER",
+              "code": "target",
+              "line": 327,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "61461",
+              "kind": "RETURN",
+              "code": "return target",
+              "line": 327,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "7308",
+              "kind": "METHOD_RETURN",
+              "code": "RET",
+              "line": 320,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+            },
+            {
+              "id": "23389",
+              "kind": "CALL",
+              "code": "_encode_target(url)",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+              ]
+            },
+            {
+              "id": "3504",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "s",
+              "line": 992,
+              "file": "urllib3/packages/six.py",
+              "method": "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+            },
+            {
+              "id": "41979",
+              "kind": "IDENTIFIER",
+              "code": "s",
+              "line": 1004,
+              "file": "urllib3/packages/six.py",
+              "method": "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+            },
+            {
+              "id": "41981",
+              "kind": "IDENTIFIER",
+              "code": "s",
+              "line": 1005,
+              "file": "urllib3/packages/six.py",
+              "method": "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+            },
+            {
+              "id": "61240",
+              "kind": "RETURN",
+              "code": "return s",
+              "line": 1005,
+              "file": "urllib3/packages/six.py",
+              "method": "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+            },
+            {
+              "id": "7098",
+              "kind": "METHOD_RETURN",
+              "code": "RET",
+              "line": 992,
+              "file": "urllib3/packages/six.py",
+              "method": "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+            },
+            {
+              "id": "23388",
+              "kind": "CALL",
+              "code": "six.ensure_str(_encode_target(url))",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+              ]
+            },
+            {
+              "id": "23387",
+              "kind": "CALL",
+              "code": "url = six.ensure_str(_encode_target(url))",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            },
+            {
+              "id": "38473",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 706,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen"
+            }
+          ],
+          "dependencyPackages": [
+            "urllib3"
+          ],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": true,
+          "uncertainCalls": [
+            29546,
+            29545
+          ],
+          "callSites": [
+            {
+              "id": "23389",
+              "kind": "CALL",
+              "code": "_encode_target(url)",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+              ]
+            },
+            {
+              "id": "29548",
+              "kind": "CALL",
+              "code": "_encode_invalid_chars(path, PATH_CHARS)",
+              "line": 323,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+              ]
+            },
+            {
+              "id": "29548",
+              "kind": "CALL",
+              "code": "_encode_invalid_chars(path, PATH_CHARS)",
+              "line": 323,
+              "file": "urllib3/util/url.py",
+              "method": "urllib3/util/url.py:\u003cmodule\u003e._encode_target",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_invalid_chars"
+              ]
+            },
+            {
+              "id": "23389",
+              "kind": "CALL",
+              "code": "_encode_target(url)",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/util/url.py:\u003cmodule\u003e._encode_target"
+              ]
+            },
+            {
+              "id": "23388",
+              "kind": "CALL",
+              "code": "six.ensure_str(_encode_target(url))",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+              ]
+            },
+            {
+              "id": "23388",
+              "kind": "CALL",
+              "code": "six.ensure_str(_encode_target(url))",
+              "line": 649,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool.urlopen",
+              "calleeFullNames": [
+                "urllib3/packages/six.py:\u003cmodule\u003e.ensure_str"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "control_urllib3_make_request",
+        "scope": "dependency_control",
+        "file": "urllib3/connectionpool.py",
+        "sourceLine": 361,
+        "sourceRegex": "",
+        "sourceKind": "parameter",
+        "sourceMethod": "_make_request",
+        "sourceName": "url",
+        "sinkFile": "",
+        "sinkLine": 398,
+        "sinkName": "request",
+        "sinkArgument": 2,
+        "sinkArgumentName": "",
+        "expectation": "positive",
+        "shape": "dependency_local_control",
+        "category": "Dependency-local URL propagation only; not a PyGoat-to-dependency trace"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "3015",
+          "kind": "METHOD_PARAMETER_IN",
+          "code": "url",
+          "line": 362,
+          "file": "urllib3/connectionpool.py",
+          "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool._make_request"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "23282",
+          "kind": "CALL",
+          "code": "conn.request(method, url, **httplib_request_kw)",
+          "line": 398,
+          "file": "urllib3/connectionpool.py",
+          "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool._make_request"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 19.322,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "3015",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "url",
+              "line": 362,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool._make_request"
+            },
+            {
+              "id": "38309",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 398,
+              "file": "urllib3/connectionpool.py",
+              "method": "urllib3/connectionpool.py:\u003cmodule\u003e.HTTPConnectionPool._make_request"
+            }
+          ],
+          "dependencyPackages": [
+            "urllib3"
+          ],
+          "applicationInterprocedural": false,
+          "applicationIntermediateValues": false
+        }
+      ]
+    }
+  ]
+}

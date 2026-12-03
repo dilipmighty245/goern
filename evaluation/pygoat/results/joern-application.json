@@ -1,0 +1,1464 @@
+{
+  "engine": "Joern",
+  "scope": "application",
+  "maxCallDepth": 8,
+  "maxArgsToAllow": 128,
+  "maxOutputArgsExpansion": 128,
+  "exportPathLimit": 200,
+  "semantics": "Joern DefaultSemantics; no injected dependency or sanitizer summaries",
+  "nodes": 61496,
+  "edges": 432655,
+  "results": [
+    {
+      "case": {
+        "id": "sql_username",
+        "scope": "application",
+        "file": "dockerized_labs/sql_injection_lab/app.py",
+        "sourceLine": 46,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sinkLine": 57,
+        "sinkName": "execute",
+        "sinkArgument": 1,
+        "expectation": "positive",
+        "shape": "formatted_string",
+        "category": "SQL injection"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "30064780639",
+          "kind": "CALL",
+          "code": "request.form.get(\"username\", \"\")",
+          "line": 46,
+          "file": "dockerized_labs/sql_injection_lab/app.py",
+          "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "30064780657",
+          "kind": "CALL",
+          "code": "c.execute(sql_query)",
+          "line": 57,
+          "file": "dockerized_labs/sql_injection_lab/app.py",
+          "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 68.094709,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "30064780639",
+              "kind": "CALL",
+              "code": "request.form.get(\"username\", \"\")",
+              "line": 46,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+            },
+            {
+              "id": "68719484246",
+              "kind": "IDENTIFIER",
+              "code": "username",
+              "line": 46,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+            },
+            {
+              "id": "68719484250",
+              "kind": "IDENTIFIER",
+              "code": "username",
+              "line": 51,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+            },
+            {
+              "id": "30064780646",
+              "kind": "CALL",
+              "code": "{username}",
+              "line": 51,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+            },
+            {
+              "id": "30064780648",
+              "kind": "CALL",
+              "code": "f\"SELECT * FROM users WHERE username='{username}' AND password='{password}'\"",
+              "line": 51,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+            },
+            {
+              "id": "68719484252",
+              "kind": "IDENTIFIER",
+              "code": "sql_query",
+              "line": 50,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+            },
+            {
+              "id": "68719484259",
+              "kind": "IDENTIFIER",
+              "code": "sql_query",
+              "line": 57,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "sql_password",
+        "scope": "application",
+        "file": "dockerized_labs/sql_injection_lab/app.py",
+        "sourceLine": 47,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sinkLine": 57,
+        "sinkName": "execute",
+        "sinkArgument": 1,
+        "expectation": "positive",
+        "shape": "formatted_string",
+        "category": "SQL injection"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "30064780644",
+          "kind": "CALL",
+          "code": "request.form.get(\"password\", \"\")",
+          "line": 47,
+          "file": "dockerized_labs/sql_injection_lab/app.py",
+          "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "30064780657",
+          "kind": "CALL",
+          "code": "c.execute(sql_query)",
+          "line": 57,
+          "file": "dockerized_labs/sql_injection_lab/app.py",
+          "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 21.115958,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "30064780644",
+              "kind": "CALL",
+              "code": "request.form.get(\"password\", \"\")",
+              "line": 47,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+            },
+            {
+              "id": "68719484249",
+              "kind": "IDENTIFIER",
+              "code": "password",
+              "line": 47,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+            },
+            {
+              "id": "68719484251",
+              "kind": "IDENTIFIER",
+              "code": "password",
+              "line": 51,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+            },
+            {
+              "id": "30064780647",
+              "kind": "CALL",
+              "code": "{password}",
+              "line": 51,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+            },
+            {
+              "id": "30064780646",
+              "kind": "CALL",
+              "code": "{username}",
+              "line": 51,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+            },
+            {
+              "id": "30064780648",
+              "kind": "CALL",
+              "code": "f\"SELECT * FROM users WHERE username='{username}' AND password='{password}'\"",
+              "line": 51,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+            },
+            {
+              "id": "68719484252",
+              "kind": "IDENTIFIER",
+              "code": "sql_query",
+              "line": 50,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+            },
+            {
+              "id": "68719484259",
+              "kind": "IDENTIFIER",
+              "code": "sql_query",
+              "line": 57,
+              "file": "dockerized_labs/sql_injection_lab/app.py",
+              "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "command_domain",
+        "scope": "application",
+        "file": "dockerized_labs/command_injection_lab/app.py",
+        "sourceLine": 19,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sinkLine": 29,
+        "sinkName": "Popen",
+        "sinkArgument": 1,
+        "expectation": "positive",
+        "shape": "formatted_string",
+        "category": "Shell injection; shell=True"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "30064777491",
+          "kind": "CALL",
+          "code": "request.form.get(\"domain\", \"\")",
+          "line": 19,
+          "file": "dockerized_labs/command_injection_lab/app.py",
+          "method": "dockerized_labs/command_injection_lab/app.py:<module>.lab1"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "30064777508",
+          "kind": "CALL",
+          "code": "subprocess.Popen(command, shell = True, stdout = subprocess.PIPE, stderr = subprocess.PIPE)",
+          "line": 29,
+          "file": "dockerized_labs/command_injection_lab/app.py",
+          "method": "dockerized_labs/command_injection_lab/app.py:<module>.lab1"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 13.4265,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "30064777491",
+              "kind": "CALL",
+              "code": "request.form.get(\"domain\", \"\")",
+              "line": 19,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "68719481794",
+              "kind": "IDENTIFIER",
+              "code": "domain",
+              "line": 19,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "68719481799",
+              "kind": "IDENTIFIER",
+              "code": "domain",
+              "line": 23,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "30064777499",
+              "kind": "CALL",
+              "code": "{domain}",
+              "line": 23,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "30064777500",
+              "kind": "CALL",
+              "code": "f\"nslookup {domain}\"",
+              "line": 23,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "68719481800",
+              "kind": "IDENTIFIER",
+              "code": "command",
+              "line": 23,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "68719481803",
+              "kind": "IDENTIFIER",
+              "code": "command",
+              "line": 30,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:<module>.lab1"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "eval_expression",
+        "scope": "application",
+        "file": "dockerized_labs/command_injection_lab/app.py",
+        "sourceLine": 48,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sinkLine": 49,
+        "sinkName": "eval",
+        "sinkArgument": 1,
+        "expectation": "positive",
+        "shape": "alias",
+        "category": "Dynamic code evaluation"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "30064777537",
+          "kind": "CALL",
+          "code": "request.form.get(\"val\", \"\")",
+          "line": 48,
+          "file": "dockerized_labs/command_injection_lab/app.py",
+          "method": "dockerized_labs/command_injection_lab/app.py:<module>.lab2"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "30064777539",
+          "kind": "CALL",
+          "code": "eval(expression)",
+          "line": 49,
+          "file": "dockerized_labs/command_injection_lab/app.py",
+          "method": "dockerized_labs/command_injection_lab/app.py:<module>.lab2"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 10.817834,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "30064777537",
+              "kind": "CALL",
+              "code": "request.form.get(\"val\", \"\")",
+              "line": 48,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:<module>.lab2"
+            },
+            {
+              "id": "68719481833",
+              "kind": "IDENTIFIER",
+              "code": "expression",
+              "line": 48,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:<module>.lab2"
+            },
+            {
+              "id": "68719481834",
+              "kind": "IDENTIFIER",
+              "code": "expression",
+              "line": 49,
+              "file": "dockerized_labs/command_injection_lab/app.py",
+              "method": "dockerized_labs/command_injection_lab/app.py:<module>.lab2"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "ssrf_url",
+        "scope": "application",
+        "file": "dockerized_labs/ssrf_lab/app.py",
+        "sourceLine": 35,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sinkLine": 37,
+        "sinkName": "get",
+        "sinkArgument": 1,
+        "expectation": "positive",
+        "shape": "alias",
+        "category": "SSRF boundary at requests.get"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "30064780749",
+          "kind": "CALL",
+          "code": "request.form.get(\"url\")",
+          "line": 35,
+          "file": "dockerized_labs/ssrf_lab/app.py",
+          "method": "dockerized_labs/ssrf_lab/app.py:<module>.lab2"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "30064780752",
+          "kind": "CALL",
+          "code": "requests.get(url)",
+          "line": 37,
+          "file": "dockerized_labs/ssrf_lab/app.py",
+          "method": "dockerized_labs/ssrf_lab/app.py:<module>.lab2"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 9.739292,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "30064780749",
+              "kind": "CALL",
+              "code": "request.form.get(\"url\")",
+              "line": 35,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:<module>.lab2"
+            },
+            {
+              "id": "68719484342",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 35,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:<module>.lab2"
+            },
+            {
+              "id": "68719484343",
+              "kind": "IDENTIFIER",
+              "code": "url",
+              "line": 37,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:<module>.lab2"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "traversal_blog",
+        "scope": "application",
+        "file": "dockerized_labs/ssrf_lab/app.py",
+        "sourceLine": 18,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sinkLine": 22,
+        "sinkName": "open",
+        "sinkArgument": 1,
+        "expectation": "positive",
+        "shape": "path_join",
+        "category": "User-controlled file read path"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "30064780711",
+          "kind": "CALL",
+          "code": "request.form.get(\"blog\")",
+          "line": 18,
+          "file": "dockerized_labs/ssrf_lab/app.py",
+          "method": "dockerized_labs/ssrf_lab/app.py:<module>.lab1"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "30064780725",
+          "kind": "CALL",
+          "code": "open(file_path, \"r\")",
+          "line": 22,
+          "file": "dockerized_labs/ssrf_lab/app.py",
+          "method": "dockerized_labs/ssrf_lab/app.py:<module>.lab1"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 10.316417,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "30064780711",
+              "kind": "CALL",
+              "code": "request.form.get(\"blog\")",
+              "line": 18,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "68719484306",
+              "kind": "IDENTIFIER",
+              "code": "file",
+              "line": 18,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "68719484310",
+              "kind": "IDENTIFIER",
+              "code": "file",
+              "line": 21,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "30064780716",
+              "kind": "CALL",
+              "code": "os.path.dirname(__file__)",
+              "line": 21,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "30064780719",
+              "kind": "CALL",
+              "code": "os.path",
+              "line": 21,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "30064780720",
+              "kind": "CALL",
+              "code": "os.path.join(os.path.dirname(__file__), file)",
+              "line": 21,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "68719484313",
+              "kind": "IDENTIFIER",
+              "code": "file_path",
+              "line": 21,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "68719484317",
+              "kind": "IDENTIFIER",
+              "code": "file_path",
+              "line": 22,
+              "file": "dockerized_labs/ssrf_lab/app.py",
+              "method": "dockerized_labs/ssrf_lab/app.py:<module>.lab1"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "pickle_form",
+        "scope": "application",
+        "file": "dockerized_labs/insec_des_lab/main.py",
+        "sourceLine": 37,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sinkLine": 40,
+        "sinkName": "loads",
+        "sinkArgument": 1,
+        "expectation": "positive",
+        "shape": "base64_decode",
+        "category": "Unsafe pickle deserialization"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "30064778152",
+          "kind": "CALL",
+          "code": "request.form.get(\"serialized_data\", \"\")",
+          "line": 37,
+          "file": "dockerized_labs/insec_des_lab/main.py",
+          "method": "dockerized_labs/insec_des_lab/main.py:<module>.deserialize_data"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "30064778158",
+          "kind": "CALL",
+          "code": "pickle.loads(decoded_data)",
+          "line": 40,
+          "file": "dockerized_labs/insec_des_lab/main.py",
+          "method": "dockerized_labs/insec_des_lab/main.py:<module>.deserialize_data"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 10.328,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "30064778152",
+              "kind": "CALL",
+              "code": "request.form.get(\"serialized_data\", \"\")",
+              "line": 37,
+              "file": "dockerized_labs/insec_des_lab/main.py",
+              "method": "dockerized_labs/insec_des_lab/main.py:<module>.deserialize_data"
+            },
+            {
+              "id": "68719482318",
+              "kind": "IDENTIFIER",
+              "code": "serialized_data",
+              "line": 37,
+              "file": "dockerized_labs/insec_des_lab/main.py",
+              "method": "dockerized_labs/insec_des_lab/main.py:<module>.deserialize_data"
+            },
+            {
+              "id": "68719482319",
+              "kind": "IDENTIFIER",
+              "code": "serialized_data",
+              "line": 38,
+              "file": "dockerized_labs/insec_des_lab/main.py",
+              "method": "dockerized_labs/insec_des_lab/main.py:<module>.deserialize_data"
+            },
+            {
+              "id": "68719482321",
+              "kind": "IDENTIFIER",
+              "code": "base64",
+              "line": 38,
+              "file": "dockerized_labs/insec_des_lab/main.py",
+              "method": "dockerized_labs/insec_des_lab/main.py:<module>.deserialize_data"
+            },
+            {
+              "id": "30064778155",
+              "kind": "CALL",
+              "code": "base64.b64decode(serialized_data)",
+              "line": 38,
+              "file": "dockerized_labs/insec_des_lab/main.py",
+              "method": "dockerized_labs/insec_des_lab/main.py:<module>.deserialize_data"
+            },
+            {
+              "id": "68719482322",
+              "kind": "IDENTIFIER",
+              "code": "decoded_data",
+              "line": 38,
+              "file": "dockerized_labs/insec_des_lab/main.py",
+              "method": "dockerized_labs/insec_des_lab/main.py:<module>.deserialize_data"
+            },
+            {
+              "id": "68719482323",
+              "kind": "IDENTIFIER",
+              "code": "decoded_data",
+              "line": 40,
+              "file": "dockerized_labs/insec_des_lab/main.py",
+              "method": "dockerized_labs/insec_des_lab/main.py:<module>.deserialize_data"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "pickle_cookie",
+        "scope": "application",
+        "file": "dockerized_labs/software_integrity_lab/app.py",
+        "sourceLine": 33,
+        "sourceRegex": "request\\.cookies\\.get\\(.*",
+        "sinkLine": 44,
+        "sinkName": "loads",
+        "sinkArgument": 1,
+        "expectation": "positive",
+        "shape": "base64_decode",
+        "category": "Unsafe pickle deserialization"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "30064780503",
+          "kind": "CALL",
+          "code": "request.cookies.get(\"token\")",
+          "line": 33,
+          "file": "dockerized_labs/software_integrity_lab/app.py",
+          "method": "dockerized_labs/software_integrity_lab/app.py:<module>.lab1"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "30064780518",
+          "kind": "CALL",
+          "code": "pickle.loads(token)",
+          "line": 44,
+          "file": "dockerized_labs/software_integrity_lab/app.py",
+          "method": "dockerized_labs/software_integrity_lab/app.py:<module>.lab1"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 20.989083,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "30064780503",
+              "kind": "CALL",
+              "code": "request.cookies.get(\"token\")",
+              "line": 33,
+              "file": "dockerized_labs/software_integrity_lab/app.py",
+              "method": "dockerized_labs/software_integrity_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "68719484118",
+              "kind": "IDENTIFIER",
+              "code": "token",
+              "line": 33,
+              "file": "dockerized_labs/software_integrity_lab/app.py",
+              "method": "dockerized_labs/software_integrity_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "68719484119",
+              "kind": "IDENTIFIER",
+              "code": "token",
+              "line": 35,
+              "file": "dockerized_labs/software_integrity_lab/app.py",
+              "method": "dockerized_labs/software_integrity_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "68719484129",
+              "kind": "IDENTIFIER",
+              "code": "token",
+              "line": 43,
+              "file": "dockerized_labs/software_integrity_lab/app.py",
+              "method": "dockerized_labs/software_integrity_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "68719484131",
+              "kind": "IDENTIFIER",
+              "code": "base64",
+              "line": 43,
+              "file": "dockerized_labs/software_integrity_lab/app.py",
+              "method": "dockerized_labs/software_integrity_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "30064780515",
+              "kind": "CALL",
+              "code": "base64.b64decode(token)",
+              "line": 43,
+              "file": "dockerized_labs/software_integrity_lab/app.py",
+              "method": "dockerized_labs/software_integrity_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "68719484132",
+              "kind": "IDENTIFIER",
+              "code": "token",
+              "line": 43,
+              "file": "dockerized_labs/software_integrity_lab/app.py",
+              "method": "dockerized_labs/software_integrity_lab/app.py:<module>.lab1"
+            },
+            {
+              "id": "68719484133",
+              "kind": "IDENTIFIER",
+              "code": "token",
+              "line": 45,
+              "file": "dockerized_labs/software_integrity_lab/app.py",
+              "method": "dockerized_labs/software_integrity_lab/app.py:<module>.lab1"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "yaml_file",
+        "scope": "application",
+        "file": "dockerized_labs/a9_uckv_lab/app.py",
+        "sourceLine": 54,
+        "sourceRegex": "request\\.files\\[.*",
+        "sinkLine": 62,
+        "sinkName": "load",
+        "sinkArgument": 1,
+        "expectation": "positive",
+        "shape": "stream_attribute",
+        "category": "Unsafe YAML loader; extension validation does not validate contents"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "30064776492",
+          "kind": "CALL",
+          "code": "request.files[\"file\"]",
+          "line": 54,
+          "file": "dockerized_labs/a9_uckv_lab/app.py",
+          "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.upload_yaml"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "30064776505",
+          "kind": "CALL",
+          "code": "yaml.load(file.stream, Loader = yaml.Loader)",
+          "line": 62,
+          "file": "dockerized_labs/a9_uckv_lab/app.py",
+          "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.upload_yaml"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 16.661833,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "30064776492",
+              "kind": "CALL",
+              "code": "request.files[\"file\"]",
+              "line": 54,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.upload_yaml"
+            },
+            {
+              "id": "68719480962",
+              "kind": "IDENTIFIER",
+              "code": "file",
+              "line": 54,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.upload_yaml"
+            },
+            {
+              "id": "30064776494",
+              "kind": "CALL",
+              "code": "file.filename",
+              "line": 55,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.upload_yaml"
+            },
+            {
+              "id": "30064776499",
+              "kind": "CALL",
+              "code": "file.filename",
+              "line": 59,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.upload_yaml"
+            },
+            {
+              "id": "111669150003",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "filename",
+              "line": 22,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.allowed_file"
+            },
+            {
+              "id": "68719480924",
+              "kind": "IDENTIFIER",
+              "code": "filename",
+              "line": 23,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.allowed_file"
+            },
+            {
+              "id": "68719480926",
+              "kind": "IDENTIFIER",
+              "code": "filename",
+              "line": 23,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.allowed_file"
+            },
+            {
+              "id": "115964117299",
+              "kind": "METHOD_PARAMETER_OUT",
+              "code": "filename",
+              "line": 22,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.allowed_file"
+            },
+            {
+              "id": "30064776499",
+              "kind": "CALL",
+              "code": "file.filename",
+              "line": 59,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.upload_yaml"
+            },
+            {
+              "id": "30064776502",
+              "kind": "CALL",
+              "code": "file.stream",
+              "line": 62,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.upload_yaml"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": true
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "pillow_expression",
+        "scope": "application",
+        "file": "dockerized_labs/a9_uckv_lab/app.py",
+        "sourceLine": 80,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sinkLine": 94,
+        "sinkName": "eval",
+        "sinkArgument": 1,
+        "expectation": "positive",
+        "shape": "alias",
+        "category": "Untrusted ImageMath expression; exploitability is dependency-version-sensitive"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "30064776541",
+          "kind": "CALL",
+          "code": "request.form.get(\"expression\", \"\")",
+          "line": 80,
+          "file": "dockerized_labs/a9_uckv_lab/app.py",
+          "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.process_image"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "30064776567",
+          "kind": "CALL",
+          "code": "ImageMath.eval(expression, img = img, r = r, g = g, b = b)",
+          "line": 94,
+          "file": "dockerized_labs/a9_uckv_lab/app.py",
+          "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.process_image"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 10.725375,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "30064776541",
+              "kind": "CALL",
+              "code": "request.form.get(\"expression\", \"\")",
+              "line": 80,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.process_image"
+            },
+            {
+              "id": "68719481002",
+              "kind": "IDENTIFIER",
+              "code": "expression",
+              "line": 80,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.process_image"
+            },
+            {
+              "id": "68719481026",
+              "kind": "IDENTIFIER",
+              "code": "expression",
+              "line": 94,
+              "file": "dockerized_labs/a9_uckv_lab/app.py",
+              "method": "dockerized_labs/a9_uckv_lab/app.py:<module>.process_image"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "xxe_body",
+        "scope": "application",
+        "file": "dockerized_labs/xxe_lab/app.py",
+        "sourceLine": 61,
+        "sourceRegex": "request\\.data",
+        "sinkLine": 61,
+        "sinkName": "parseString",
+        "sinkArgument": 1,
+        "expectation": "positive",
+        "shape": "decode_expression",
+        "category": "Untrusted XML with external entities enabled"
+      },
+      "sourceCount": 2,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "30064781237",
+          "kind": "CALL",
+          "code": "request.data",
+          "line": 61,
+          "file": "dockerized_labs/xxe_lab/app.py",
+          "method": "dockerized_labs/xxe_lab/app.py:<module>.xxe_parse"
+        },
+        {
+          "id": "30064781239",
+          "kind": "CALL",
+          "code": "request.data",
+          "line": 61,
+          "file": "dockerized_labs/xxe_lab/app.py",
+          "method": "dockerized_labs/xxe_lab/app.py:<module>.xxe_parse"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "30064781241",
+          "kind": "CALL",
+          "code": "parseString(request.data.decode(\"utf-8\"), parser = parser)",
+          "line": 61,
+          "file": "dockerized_labs/xxe_lab/app.py",
+          "method": "dockerized_labs/xxe_lab/app.py:<module>.xxe_parse"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 9.080959,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "30064781239",
+              "kind": "CALL",
+              "code": "request.data",
+              "line": 61,
+              "file": "dockerized_labs/xxe_lab/app.py",
+              "method": "dockerized_labs/xxe_lab/app.py:<module>.xxe_parse"
+            },
+            {
+              "id": "30064781240",
+              "kind": "CALL",
+              "code": "request.data.decode(\"utf-8\")",
+              "line": 61,
+              "file": "dockerized_labs/xxe_lab/app.py",
+              "method": "dockerized_labs/xxe_lab/app.py:<module>.xxe_parse"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": false
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "helper_content",
+        "scope": "application",
+        "file": "dockerized_labs/template_injection_lab/app.py",
+        "sourceLine": 96,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sinkLine": 44,
+        "sinkName": "write",
+        "sinkArgument": 1,
+        "expectation": "positive",
+        "shape": "helper_and_formatting",
+        "category": "Untrusted content persists to a template file; persistence chain not fully modeled"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "30064780941",
+          "kind": "CALL",
+          "code": "request.form.get(\"content\", \"\")",
+          "line": 96,
+          "file": "dockerized_labs/template_injection_lab/app.py",
+          "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "30064780839",
+          "kind": "CALL",
+          "code": "f.write(blog_template_content)",
+          "line": 44,
+          "file": "dockerized_labs/template_injection_lab/app.py",
+          "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog_post"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 9.848291,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "30064780941",
+              "kind": "CALL",
+              "code": "request.form.get(\"content\", \"\")",
+              "line": 96,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog"
+            },
+            {
+              "id": "68719484515",
+              "kind": "IDENTIFIER",
+              "code": "content",
+              "line": 96,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog"
+            },
+            {
+              "id": "68719484517",
+              "kind": "IDENTIFIER",
+              "code": "content",
+              "line": 101,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog"
+            },
+            {
+              "id": "111669150078",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "content",
+              "line": 20,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog_post"
+            },
+            {
+              "id": "68719484409",
+              "kind": "IDENTIFIER",
+              "code": "content",
+              "line": 34,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog_post"
+            },
+            {
+              "id": "30064780835",
+              "kind": "CALL",
+              "code": "{content}",
+              "line": 34,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog_post"
+            },
+            {
+              "id": "30064780836",
+              "kind": "CALL",
+              "code": "f\"\"\"\n{{% extends \"base.html\" %}}\n{{% block title %}}{title}{{% endblock %}}\n{{% block content %}}\n<div class=\"box\">\n    <h3>{title}</h3>\n    <div class=\"content\">\n        {content}\n    </div>\n</div>\n{{% endblock %}}\n\"\"\"",
+              "line": 27,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog_post"
+            },
+            {
+              "id": "68719484410",
+              "kind": "IDENTIFIER",
+              "code": "blog_template_content",
+              "line": 27,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog_post"
+            },
+            {
+              "id": "68719484411",
+              "kind": "IDENTIFIER",
+              "code": "blog_template_content",
+              "line": 44,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog_post"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": true
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "helper_title",
+        "scope": "application",
+        "file": "dockerized_labs/template_injection_lab/app.py",
+        "sourceLine": 95,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sinkLine": 44,
+        "sinkName": "write",
+        "sinkArgument": 1,
+        "expectation": "positive",
+        "shape": "helper_and_formatting",
+        "category": "Untrusted title persists to a template file; persistence chain not fully modeled"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "30064780936",
+          "kind": "CALL",
+          "code": "request.form.get(\"title\", \"Untitled\")",
+          "line": 95,
+          "file": "dockerized_labs/template_injection_lab/app.py",
+          "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "30064780839",
+          "kind": "CALL",
+          "code": "f.write(blog_template_content)",
+          "line": 44,
+          "file": "dockerized_labs/template_injection_lab/app.py",
+          "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog_post"
+        }
+      ],
+      "pathCount": 1,
+      "exportTruncated": false,
+      "elapsedMillis": 9.648041,
+      "paths": [
+        {
+          "elements": [
+            {
+              "id": "30064780936",
+              "kind": "CALL",
+              "code": "request.form.get(\"title\", \"Untitled\")",
+              "line": 95,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog"
+            },
+            {
+              "id": "68719484512",
+              "kind": "IDENTIFIER",
+              "code": "title",
+              "line": 95,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog"
+            },
+            {
+              "id": "68719484516",
+              "kind": "IDENTIFIER",
+              "code": "title",
+              "line": 101,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog"
+            },
+            {
+              "id": "111669150077",
+              "kind": "METHOD_PARAMETER_IN",
+              "code": "title",
+              "line": 20,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog_post"
+            },
+            {
+              "id": "68719484407",
+              "kind": "IDENTIFIER",
+              "code": "title",
+              "line": 29,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog_post"
+            },
+            {
+              "id": "30064780833",
+              "kind": "CALL",
+              "code": "{title}",
+              "line": 29,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog_post"
+            },
+            {
+              "id": "30064780834",
+              "kind": "CALL",
+              "code": "{title}",
+              "line": 32,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog_post"
+            },
+            {
+              "id": "30064780835",
+              "kind": "CALL",
+              "code": "{content}",
+              "line": 34,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog_post"
+            },
+            {
+              "id": "30064780836",
+              "kind": "CALL",
+              "code": "f\"\"\"\n{{% extends \"base.html\" %}}\n{{% block title %}}{title}{{% endblock %}}\n{{% block content %}}\n<div class=\"box\">\n    <h3>{title}</h3>\n    <div class=\"content\">\n        {content}\n    </div>\n</div>\n{{% endblock %}}\n\"\"\"",
+              "line": 27,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog_post"
+            },
+            {
+              "id": "68719484410",
+              "kind": "IDENTIFIER",
+              "code": "blog_template_content",
+              "line": 27,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog_post"
+            },
+            {
+              "id": "68719484411",
+              "kind": "IDENTIFIER",
+              "code": "blog_template_content",
+              "line": 44,
+              "file": "dockerized_labs/template_injection_lab/app.py",
+              "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog_post"
+            }
+          ],
+          "dependencyPackages": [],
+          "applicationInterprocedural": true
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "negative_branch_only",
+        "scope": "application",
+        "file": "dockerized_labs/command_injection_lab/app.py",
+        "sourceLine": 20,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sinkLine": 29,
+        "sinkName": "Popen",
+        "sinkArgument": 1,
+        "expectation": "negative",
+        "shape": "control_only",
+        "category": "OS selector changes a branch, not command-string data"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "30064777496",
+          "kind": "CALL",
+          "code": "request.form.get(\"os\", \"\")",
+          "line": 20,
+          "file": "dockerized_labs/command_injection_lab/app.py",
+          "method": "dockerized_labs/command_injection_lab/app.py:<module>.lab1"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "30064777508",
+          "kind": "CALL",
+          "code": "subprocess.Popen(command, shell = True, stdout = subprocess.PIPE, stderr = subprocess.PIPE)",
+          "line": 29,
+          "file": "dockerized_labs/command_injection_lab/app.py",
+          "method": "dockerized_labs/command_injection_lab/app.py:<module>.lab1"
+        }
+      ],
+      "pathCount": 0,
+      "exportTruncated": false,
+      "elapsedMillis": 7.083042,
+      "paths": []
+    },
+    {
+      "case": {
+        "id": "negative_constant_sql",
+        "scope": "application",
+        "file": "dockerized_labs/sql_injection_lab/app.py",
+        "sourceLine": 46,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sinkLine": 16,
+        "sinkName": "execute",
+        "sinkArgument": 1,
+        "expectation": "negative",
+        "shape": "unrelated_method",
+        "category": "Constant database setup statement"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 1,
+      "sinkArgumentCount": 1,
+      "sources": [
+        {
+          "id": "30064780639",
+          "kind": "CALL",
+          "code": "request.form.get(\"username\", \"\")",
+          "line": 46,
+          "file": "dockerized_labs/sql_injection_lab/app.py",
+          "method": "dockerized_labs/sql_injection_lab/app.py:<module>.lab"
+        }
+      ],
+      "sinkCalls": [
+        {
+          "id": "30064780615",
+          "kind": "CALL",
+          "code": "c.execute(\"\"\"\n            CREATE TABLE IF NOT EXISTS users (\n                username TEXT PRIMARY KEY,\n                password TEXT NOT NULL\n            )\n        \"\"\")",
+          "line": 16,
+          "file": "dockerized_labs/sql_injection_lab/app.py",
+          "method": "dockerized_labs/sql_injection_lab/app.py:<module>.init_db"
+        }
+      ],
+      "pathCount": 0,
+      "exportTruncated": false,
+      "elapsedMillis": 6.430667,
+      "paths": []
+    },
+    {
+      "case": {
+        "id": "negative_commented_sink",
+        "scope": "application",
+        "file": "dockerized_labs/template_injection_lab/app.py",
+        "sourceLine": 96,
+        "sourceRegex": "request\\.form\\.get\\(.*",
+        "sinkLine": 40,
+        "sinkName": "render_template_string",
+        "sinkArgument": 1,
+        "expectation": "negative",
+        "shape": "commented_code",
+        "category": "Commented call is absent; this is not a claim that stored-template rendering is safe"
+      },
+      "sourceCount": 1,
+      "sinkCallCount": 0,
+      "sinkArgumentCount": 0,
+      "sources": [
+        {
+          "id": "30064780941",
+          "kind": "CALL",
+          "code": "request.form.get(\"content\", \"\")",
+          "line": 96,
+          "file": "dockerized_labs/template_injection_lab/app.py",
+          "method": "dockerized_labs/template_injection_lab/app.py:<module>.create_blog"
+        }
+      ],
+      "sinkCalls": [],
+      "pathCount": 0,
+      "exportTruncated": false,
+      "elapsedMillis": 6.600167,
+      "paths": []
+    }
+  ],
+  "dependencyCodeRedaction": "Dependency source text omitted from exported nodes; paths, methods and lines retained."
+}

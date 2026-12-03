@@ -1,0 +1,134 @@
+{
+  "date": "2026-11-24",
+  "target": {
+    "path": "/path/to/pygoat",
+    "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "tracked_python_files": 116,
+    "python_lines": 8119,
+    "tracked_worktree_changes": ""
+  },
+  "scope": "Selected pinned source/sink reachability regressions; not vulnerability counts or complete engine parity.",
+  "input_manifest": "input-manifest.json",
+  "joern_baseline": "comparison.json",
+  "goern": {
+    "source_checkpoint": "Uncommitted goern/ workspace; transfer source and tests, not only parent HEAD.",
+    "graph_format": "goern-v1",
+    "overlay_version": 1,
+    "semantics": "No injected summaries; conservative unknown-call returns are marked in paths.",
+    "max_call_depth": 8,
+    "path_enumeration": "Shortest representatives per source/sink/context, at most 200; not total possible paths.",
+    "application_graph": {
+      "nodes": 25307,
+      "edges": 152038
+    },
+    "with_http_graph": {
+      "nodes": 65403,
+      "edges": 390326
+    }
+  },
+  "reachability": {
+    "application_positive_pairs": {
+      "tested": 13,
+      "joern_found": 13,
+      "goern_found": 13
+    },
+    "same_function_endpoint_pairs": {
+      "tested": 11,
+      "joern_found": 11,
+      "goern_found": 11
+    },
+    "helper_endpoint_pairs": {
+      "tested": 2,
+      "joern_found": 2,
+      "goern_found": 2
+    },
+    "negative_controls": {
+      "tested": 3,
+      "joern_no_path": 3,
+      "goern_no_path": 3
+    },
+    "application_to_dependency_probes": {
+      "tested": 5,
+      "joern_found": 0,
+      "goern_found": 5,
+      "remaining": "None unreached. All five probes are reached with 0 assumed argument hops in the default and in the strict run (results/goern-with-http-strict.json, --no-argument-assumption). Joern reached 0 of 5 because of unresolved linking; Goern resolves more calls, so this is not a like-for-like parity claim."
+    },
+    "dependency_local_controls": {
+      "tested": 4,
+      "joern_found": 4,
+      "goern_found": 4,
+      "proves_application_to_dependency_flow": false
+    }
+  },
+  "probes": [
+    {
+      "id": "dependency_requests_get",
+      "reached": true,
+      "source_count": 1,
+      "sink_argument_count": 1,
+      "truncated": false,
+      "packages": [
+        "requests"
+      ],
+      "note": "reached through re-export resolution; analyzed dependency body"
+    },
+    {
+      "id": "dependency_requests_session",
+      "reached": true,
+      "source_count": 1,
+      "sink_argument_count": 1,
+      "truncated": false,
+      "packages": [
+        "requests"
+      ],
+      "note": "reached through re-export and call bindings; analyzed dependency body"
+    },
+    {
+      "id": "dependency_urllib3_boundary",
+      "reached": true,
+      "source_count": 1,
+      "sink_argument_count": 1,
+      "truncated": false,
+      "packages": [],
+      "note": "reached, not truncated, with 0 assumed argument hops in both the default run (the search prefers paths with the fewest assumed hops) and the strict run (--no-argument-assumption)."
+    },
+    {
+      "id": "dependency_urllib3_body",
+      "reached": true,
+      "source_count": 1,
+      "sink_argument_count": 1,
+      "truncated": false,
+      "packages": [],
+      "note": "reached, not truncated, with 0 assumed argument hops in both the default run (the search prefers paths with the fewest assumed hops) and the strict run (--no-argument-assumption)."
+    },
+    {
+      "id": "dependency_urllib3_connection",
+      "reached": true,
+      "source_count": 1,
+      "sink_argument_count": 1,
+      "truncated": false,
+      "packages": [],
+      "note": "reached, not truncated, with 0 assumed argument hops in both the default run (the search prefers paths with the fewest assumed hops) and the strict run (--no-argument-assumption)."
+    }
+  ],
+  "query_milliseconds": {
+    "application_total": 54.312,
+    "application_max": 5.358,
+    "with_http_total": 167.903,
+    "with_http_max": 10.25
+  },
+  "caveats": [
+    "Counts are selected source/sink pairs, not distinct exploitable vulnerabilities or exhaustive paths.",
+    "Flask accessor expressions were explicitly selected as sources.",
+    "Default call and field semantics overapproximate propagation; YAML traces include an incidental filename-validator detour.",
+    "The helper cases stop at template-file writes; cross-request stored-template execution was not modeled.",
+    "Requests and urllib3 were included as pinned source only, not installed or executed.",
+    "Root requirements list urllib3 directly as well as through Requests; it is not transitive-only.",
+    "Dependency-local controls are not end-to-end PyGoat traces.",
+    "The existing Pysa zero-finding report was not used as ground truth.",
+    "Goern uses different canonical lowering, rules and representative enumeration; node/edge/path totals are not semantic equivalence or speedup evidence.",
+    "The new Goern path artifacts include actual callee full names and call-site bindings; deeper unresolved probes were not patched with expected-case edges.",
+    "Both application intermediate/helper propagation and dependency-body propagation are reported separately; the dimensions can overlap.",
+    "Receiver typing is flow-insensitive per declaration and uses a bounded closed-world heap model: instance fields, dict containers (class sets of up to 8 candidates), a minimal model of user-defined mapping containers that assumes a faithful mapping (not checked), parameters typed as the union over analyzed callers, and inherited-method lookup through analyzed bases; list/set/tuple contents are not typed, and async and generator returns are untyped. Ambiguous or unprovable receivers stay unresolved."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "comment": "Public corpora only. {GOMODCACHE} is `go env GOMODCACHE`; the modules are fetched by `go mod download`. Paths are copied (source files only) into the work directory before either tool runs.",
+  "corpora": [
+    {
+      "name": "c-tree-sitter-runtime",
+      "language": "c",
+      "sources": ["{GOMODCACHE}/github.com/tree-sitter/go-tree-sitter@v0.25.0/src"],
+      "flows": [
+        {"source": "getenv|fgets|gets|recv|read|fread|fopen", "sink": "system|popen|execl|execv|execvp|execlp", "argument": 1},
+        {"source": "getenv|fgets|gets|recv|read|fread|fopen", "sink": "strcpy|strcat|memcpy|memmove|sprintf|snprintf", "argument": 2},
+        {"source": "malloc|calloc|realloc|ts_malloc|ts_calloc|ts_realloc", "sink": "free|ts_free", "argument": 1},
+        {"source": "strlen|ts_subtree_total_bytes|ts_subtree_size", "sink": "memcpy|memmove|memset|malloc|ts_malloc|ts_realloc", "argument": 3}
+      ]
+    },
+    {
+      "name": "cpp-flatbuffers",
+      "language": "cpp",
+      "sources": [
+        "{GOMODCACHE}/github.com/google/flatbuffers@v23.5.26+incompatible/src",
+        "{GOMODCACHE}/github.com/google/flatbuffers@v23.5.26+incompatible/include",
+        "{GOMODCACHE}/github.com/google/flatbuffers@v23.5.26+incompatible/tests",
+        "{GOMODCACHE}/github.com/google/flatbuffers@v23.5.26+incompatible/grpc"
+      ],
+      "flows": [
+        {"source": "getenv|fgets|gets|recv|read|fread|fopen|LoadFile", "sink": "system|popen|execl|execv|execvp|execlp", "argument": 1},
+        {"source": "getenv|fgets|gets|recv|read|fread|LoadFile", "sink": "strcpy|strcat|memcpy|memmove|sprintf|snprintf", "argument": 2},
+        {"source": "malloc|calloc|realloc|operator new|new", "sink": "free|memcpy|memset", "argument": 1}
+      ]
+    },
+    {
+      "name": "python-pygoat-application",
+      "language": "python",
+      "sources": ["/private/tmp/goern-pygoat-app"],
+      "flows": []
+    },
+    {
+      "name": "python-pygoat-with-http",
+      "language": "python",
+      "sources": ["/private/tmp/goern-pygoat-with-http"],
+      "flows": []
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-24",
+  "target": {
+    "path": "/path/to/pygoat",
+    "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "tracked_python_files": 116,
+    "python_lines": 8119,
+    "tracked_worktree_changes": ""
+  },
+  "evaluation": "Selected source/sink regression queries, not a complete vulnerability scan or engine parity benchmark.",
+  "joern": {
+    "version": "v4.0.690",
+    "release_asset": "joern-cli-macos-arm64.zip",
+    "release_sha256": "sha256:345342a64f95c975e19f91bbe49965e2b092f55e7024bbdeb419c72e61a2cf69",
+    "semantics": "Joern DefaultSemantics; no injected dependency or sanitizer summaries",
+    "max_call_depth": 8,
+    "application_graph": {
+      "nodes": 61496,
+      "edges": 432655
+    },
+    "with_http_graph": {
+      "nodes": 163057,
+      "edges": 1114367
+    },
+    "dependencies": [
+      {
+        "name": "requests",
+        "version": "2.28.2",
+        "files": 18,
+        "wheel_sha256": "64299f4909223da747622c030b781c0d7811e359c37124b4bd368fb8c6518baa"
+      },
+      {
+        "name": "urllib3",
+        "version": "1.26.9",
+        "files": 38,
+        "wheel_sha256": "44ece4d53fb1706f667c9bd1c648f5469a2ec925fcf3a776667042d645472c14"
+      }
+    ]
+  },
+  "results": {
+    "application_positive_pairs": {
+      "expected": 13,
+      "found": 13
+    },
+    "same_function_endpoint_pairs": {
+      "expected": 11,
+      "found": 11
+    },
+    "helper_function_endpoint_pairs": {
+      "expected": 2,
+      "found": 2
+    },
+    "negative_controls": {
+      "expected": 3,
+      "no_path": 3
+    },
+    "application_to_dependency_probes": {
+      "tested": 5,
+      "found": 0,
+      "status": "unresolved_not_safe"
+    },
+    "dependency_local_controls": {
+      "tested": 4,
+      "found": 4,
+      "proves_application_to_dependency_flow": false
+    }
+  },
+  "goern": {
+    "status": "unsupported",
+    "implemented_milestone": 1,
+    "python_frontend": false,
+    "cfg_and_linking": false,
+    "reaching_definitions": false,
+    "taint_queries": false,
+    "taint_results": null,
+    "parity_comparison": "not_possible_yet"
+  },
+  "caveats": [
+    "Counts are selected source/sink pairs, not distinct exploitable vulnerabilities or exhaustive paths.",
+    "Flask accessor expressions were explicitly selected as sources.",
+    "Default call and field semantics overapproximate propagation; YAML traces include an incidental filename-validator detour.",
+    "The helper cases stop at template-file writes; cross-request stored-template execution was not modeled.",
+    "Requests and urllib3 were included as pinned source only, not installed or executed.",
+    "Root requirements list urllib3 directly as well as through Requests; it is not transitive-only.",
+    "Dependency-local controls are not end-to-end PyGoat traces.",
+    "The existing Pysa zero-finding report was not used as ground truth."
+  ]
+}
