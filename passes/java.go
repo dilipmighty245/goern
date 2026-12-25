@@ -583,6 +583,100 @@ func javaParameters(fullName string) string {
 // the name and argument count, else, when the receiver's type is not known at all, every
 // method of the name and argument count; and with those the methods that override them. More
 // methods than the candidate cap leave the call unresolved.
+// repair gives a call that the frontend could not resolve the signature and return type of the one
+// method it is linked to, as Joern's type inference pass does. Only the method the receiver's own
+// class declares repairs it: the call of an inherited method, or of one found by name alone, keeps
+// the placeholder, because nothing proves the method is the one that runs.
+func (linker *javaLinker) repair(call, callee schema.NodeID) {
+	runner, store, index := linker.runner, linker.runner.store, linker.runner.index
+	if runner.err != nil || !strings.HasPrefix(store.String(call, schema.Signature), "<unresolvedSignature>") || runner.name(call) == "<init>" {
+		return
+	}
+	// The receiver must have a type of its own: a class found only by the spelling of a name (an
+	// identifier with no type, which a static import may make a constant of a library) proves nothing.
+	receiver := index.Argument(call, 0)
+	if receiver == 0 {
+		return
+	}
+	if typed := store.String(receiver, schema.TypeFullName); typed == "" || typed == "ANY" {
+		return
+	}
+	classes := linker.receiverClasses(receiver)
+	if len(classes) != 1 || linker.owner[callee] != classes[0] {
+		return
+	}
+	// With several overloads that could take the arguments, repair only when the argument types match
+	// one of them exactly: the linker's own narrowing is lenient (an array fits an unrelated array).
+	arguments := 0
+	for index.Argument(call, int32(arguments+1)) != 0 {
+		arguments++
+	}
+	var candidates []schema.NodeID
+	for _, method := range linker.declared[classes[0]][runner.name(call)] {
+		if linker.accepts(method, arguments) {
+			candidates = append(candidates, method)
+		}
+	}
+	if len(candidates) != 1 {
+		var chosen schema.NodeID
+		exact := 0
+		for _, method := range candidates {
+			if linker.exactArguments(call, method, arguments) {
+				chosen = method
+				exact++
+			}
+		}
+		if exact != 1 || chosen != callee {
+			return
+		}
+	}
+	signature := store.StringID(callee, schema.Signature)
+	if store.String(callee, schema.Signature) == "" {
+		return
+	}
+	runner.err = runner.overlay.SetStringID(call, schema.Signature, signature)
+	if current := store.String(call, schema.TypeFullName); runner.err != nil || (current != "" && current != "ANY") {
+		return
+	}
+	for _, child := range index.AST(callee) {
+		if runner.kind(child) != schema.MethodReturn {
+			continue
+		}
+		// java.lang.Object is mostly an erased type variable, which says nothing of the caller's type.
+		if returned := store.String(child, schema.TypeFullName); returned != "" && returned != "ANY" && returned != "java.lang.Object" {
+			runner.err = runner.overlay.SetStringID(call, schema.TypeFullName, store.StringID(child, schema.TypeFullName))
+			if runner.callTypes == nil {
+				runner.callTypes = make(map[schema.NodeID]string)
+			}
+			runner.callTypes[call] = returned
+		}
+		return
+	}
+}
+
+// exactArguments reports whether every argument of the call has a known type equal to the type of the
+// method's parameter at its position. A variadic method never matches.
+func (linker *javaLinker) exactArguments(call, method schema.NodeID, arguments int) bool {
+	runner := linker.runner
+	parameters := map[int32]string{}
+	for _, parameter := range runner.index.AST(method) {
+		if runner.kind(parameter) != schema.MethodParameterIn {
+			continue
+		}
+		if runner.store.Byte(parameter, schema.IsVariadic) != 0 {
+			return false
+		}
+		parameters[runner.store.Int(parameter, schema.Index)] = runner.store.String(parameter, schema.TypeFullName)
+	}
+	for position := 1; position <= arguments; position++ {
+		have := runner.store.String(runner.index.Argument(call, int32(position)), schema.TypeFullName)
+		if have == "" || have == "ANY" || have != parameters[int32(position)] {
+			return false
+		}
+	}
+	return true
+}
+
 func (linker *javaLinker) callees(call schema.NodeID) []schema.NodeID {
 	runner, store, index := linker.runner, linker.runner.store, linker.runner.index
 	name := runner.name(call)
@@ -732,6 +826,7 @@ func (linker *javaLinker) linkCalls() {
 		runner.report.ResolvedCalls++
 		if len(callees) == 1 && runner.err == nil {
 			runner.err = runner.overlay.SetStringID(call, schema.MethodFullName, store.StringID(callees[0], schema.FullName))
+			linker.repair(call, callees[0])
 		}
 	}
 	for call := first; call < end; call++ {

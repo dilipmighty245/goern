@@ -97,18 +97,21 @@ type Provenance struct {
 	Report  Report   `json:"report"`
 }
 type runner struct {
-	ctx      context.Context
-	store    *graph.Graph
-	index    *analysis.Index
-	cpp      *cppLinker
-	java     *javaLinker
-	overlay  *graph.OverlayBuilder
-	options  Options
-	report   Report
-	refs     []schema.NodeID
-	callees  analysis.Relation
-	resolve  *resolver
-	defaults *semantics.Set
+	ctx   context.Context
+	store *graph.Graph
+	index *analysis.Index
+	cpp   *cppLinker
+	java  *javaLinker
+	// callTypes are the return types the linker gave to calls whose own type was ANY; the base graph
+	// still says ANY, so the passes that read types consult it.
+	callTypes map[schema.NodeID]string
+	overlay   *graph.OverlayBuilder
+	options   Options
+	report    Report
+	refs      []schema.NodeID
+	callees   analysis.Relation
+	resolve   *resolver
+	defaults  *semantics.Set
 	// language is the metadata language of the graph: languagePython or languageC.
 	language string
 	cfg      analysis.Relation

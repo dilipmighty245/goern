@@ -369,3 +369,54 @@ func TestJavaCallsOnLibraryRootedChainsAreNotLinkedByName(tester *testing.T) {
 		}
 	}
 }
+
+func TestJavaCallRepairsSignatureAndReturnTypeFromTheLinkedMethod(tester *testing.T) {
+	store, _ := analyzeJava(tester, []sourceFile{
+		{"p/A.java", "package p;\npublic class A {\n    public String name(int x) { return \"\"; }\n    public Object name(String s) { return s; }\n    public int size() { return 1; }\n}\n"},
+		{"p/Sub.java", "package p;\npublic class Sub extends A {\n}\n"},
+		{"p/Use.java", "package p;\npublic class Use {\n" +
+			"    void a(A a) { a.name(1); }\n" + // 3: the overloads differ by argument type; one fits
+			"    void b(A a) { a.size(); }\n" + // 4: one method of the name
+			"    void c(Sub s) { s.size(); }\n" + // 5: inherited: another class declares it
+			"}\n"},
+	})
+	call := javaCall(tester, store, "name", 3)
+	if got := store.String(call, schema.MethodFullName); got != "p.A.name:java.lang.String(int)" {
+		tester.Errorf("name(1) METHOD_FULL_NAME %q", got)
+	}
+	if got := store.String(call, schema.Signature); got != "java.lang.String(int)" {
+		tester.Errorf("name(1) SIGNATURE %q, the unresolved placeholder must be replaced", got)
+	}
+	if got := store.String(call, schema.TypeFullName); got != "java.lang.String" {
+		tester.Errorf("name(1) TYPE_FULL_NAME %q, want the return type of the linked method", got)
+	}
+	size := javaCall(tester, store, "size", 4)
+	if got := store.String(size, schema.TypeFullName); got != "int" || store.String(size, schema.Signature) != "int()" {
+		tester.Errorf("size() TYPE_FULL_NAME %q SIGNATURE %q", got, store.String(size, schema.Signature))
+	}
+	inherited := javaCall(tester, store, "size", 5)
+	if got := store.String(inherited, schema.Signature); !strings.HasPrefix(got, "<unresolvedSignature>") {
+		tester.Errorf("an inherited method is not repaired (the receiver class is not the declaring one): SIGNATURE %q", got)
+	}
+}
+
+func TestJavaCallRepairIsConservative(tester *testing.T) {
+	store, _ := analyzeJava(tester, []sourceFile{
+		{"p/Over.java", "package p;\npublic class Over {\n    public String ser(java.io.Serializable s) { return \"\"; }\n    public int ser(Number[] n) { return 1; }\n    public Object get() { return null; }\n}\n"},
+		{"p/Use.java", "package p;\npublic class Use {\n" +
+			"    void a(Over o, String[] sa) { o.ser(sa); }\n" + // 3: String[] is Serializable; the lenient narrowing keeps the other overload
+			"    void c(Over o) { o.get(); }\n" + // 4: a return of java.lang.Object may be an erased type variable
+			"}\n"},
+	})
+	overloaded := javaCall(tester, store, "ser", 3)
+	if got := store.String(overloaded, schema.Signature); !strings.HasPrefix(got, "<unresolvedSignature>") {
+		tester.Errorf("an overloaded call whose arguments match no overload exactly is not repaired: SIGNATURE %q", got)
+	}
+	if got := store.String(overloaded, schema.TypeFullName); got != "ANY" {
+		tester.Errorf("overloaded call TYPE_FULL_NAME %q, want ANY", got)
+	}
+	erased := javaCall(tester, store, "get", 4)
+	if got := store.String(erased, schema.TypeFullName); got != "ANY" {
+		tester.Errorf("a repaired return of java.lang.Object is left ANY: TYPE_FULL_NAME %q", got)
+	}
+}

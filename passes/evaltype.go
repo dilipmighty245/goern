@@ -109,6 +109,9 @@ func (runner *runner) evalType() {
 				return
 			}
 			full := runner.store.String(id, schema.TypeFullName)
+			if repaired, ok := runner.callTypes[id]; ok {
+				full = repaired
+			}
 			if full == "" || isStubSentinel(full) {
 				continue
 			}
