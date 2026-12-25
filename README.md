@@ -20,8 +20,9 @@ trace values from sources to dangerous sinks, and report candidates for review.
 - **Sink finding:** `goern scan` and `goern query flows` report source-to-sink candidates; the verdict is always for a
   human to review. Rule coverage per language is in [the gap register](docs/gaps.md).
 
-Current priorities, in order: Java, Python, Node/npm, then C/C++. The backlog lists what is done and what is open, and
-a regular review of Joern's upstream changes feeds it.
+Current priorities, in order: Java, Python, Node/npm, then C/C++. The [backlog](docs/backlog.md) starts with a status snapshot
+of what is done (Java items J1-J18, 2026-12-25) and the order to resume in, and a regular review of Joern's upstream changes
+feeds it. Contributions must not add binaries or files over 500 KB, and must not mention internal project names.
 
 Go 1.24 or later is required. Run commands from this directory; the Scala build is independent.
 

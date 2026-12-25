@@ -1,10 +1,45 @@
 # Goern backlog
 
 Prioritised work remaining for the Go rewrite of Joern. Written 2026-12-18 from a Joern-first comparison: file and line
-counts and the project's own gap notes. Nothing was built or run for it, so the sizes are rough. Effort is in
-person-weeks of focused work.
+counts and the project's own gap notes. Sizes are rough. Effort is in person-weeks of focused work.
 
-Focus order: **Java, Python and Node (npm) projects first**, then C/C++, then the rest.
+End goal: work like Joern with less resource use, and find sinks. Focus order: **Java, Python and Node (npm) projects
+first**, then C/C++, then the rest.
+
+## Status snapshot (2026-12-25) and where to resume
+
+Work since 2026-12-18 went into Java, in the order J1 to J18 below. Each item was written test first, checked with the
+full suite (`go vet ./...`, `go test ./...`, and `CGO_ENABLED=0 go build ./...`), and most were reviewed by an independent
+reviewer that tried to break them; every reviewer found something real, and the fixes are in the same commits.
+
+Done on Java: library `INHERITS_FROM` edges (J2), static-import fields (J3), overloaded-call return types (J4),
+certificate-check scan fixes (J5), record patterns (J10), external method stub shape (J11), type patterns and switch
+pattern cases (J16), JDK wildcard-import resolution (part of J13), call signature and return-type repair (J17), bare class
+name qualification (J18). J1, J6 and J7 were checked and need no change; J8 is mostly done.
+
+Measured on a large local Java project (2.5M lines; numbers only, the project is not in the repository): peak memory
+1.77 GB to 1.31 GB, run time 7.7 s to 8.9 s, 3,502 calls gained a type, TYPE nodes 5,941 to 5,807, external type stubs
+1,306 to 1,168.
+
+Not yet started, in the order to resume (user's focus order):
+
+1. **npm dependency support** in `deps/` (`package.json`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, version
+   resolution, advisory matching in `goern report`). About 1-2 weeks. Smallest item with a clear finish line.
+2. **Python**: type recovery engine, import resolution (`IMPORT`-like data, module cache), type annotations resolved
+   against imports, heap model gaps, property descriptors.
+3. **Node/JS/TS**: call linker, CFG for `switch`, `require`/`import` resolution including `tsconfig` paths and
+   `node_modules`, type recovery, scan rules.
+4. **Java, larger items**: J12 closure capture, J13 symbol solver across files (project wildcard imports, inherited member
+   classes, library types from dependency jars via `jarindex`), J14 JDK and JAR types for stubs, J15 method references,
+   J19-J24.
+5. **C/C++**: a `TYPE_DECL` per function definition, `TYPE` nodes, `REF` edges, `EVAL_TYPE` coverage.
+6. Tooling and platform, then Go, then new frontends (Kotlin first).
+
+Working rules that apply to every item (also in the repository README and the contributor notes):
+tests first; no company or internal project names, and no personal paths, in tracked files; no binaries or files over
+500 KB (a local pre-commit hook enforces it; `.gitignore` covers binaries and archives); every Java file of the frontend
+needs the `//go:build cgo` tag; commits use the author tadepalli.dilip@gmail.com; push only when asked. Review the Joern
+checkout for new gaps on a regular basis and append to the Review log below.
 
 ## Where goern stands
 
@@ -58,7 +93,7 @@ need a test before they count as gaps. Each item gets a failing test first.
 The Joern checkout is compared with goern on a regular basis (new upstream commits in frontends, semantics and
 data-flow). Each review appends a line here.
 
-- 2026-12-25: first full review (8 scans). Java, Python, Node/npm and the C/C++ type work are ranked above. Upstream
+- 2026-12-25: first full review (8 scans); see the status snapshot at the top for what was done after it. Java, Python, Node/npm and the C/C++ type work are ranked above. Upstream
   commits to check against goern: static wildcard imports, overloaded-call return types, `<clinit>` file name,
   `Runtime.exec` and certificate-check query fixes.
 
