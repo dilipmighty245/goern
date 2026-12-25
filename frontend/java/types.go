@@ -357,7 +357,47 @@ func (creator *creator) resolveName(name string) string {
 	case javaLang[name]:
 		return "java.lang." + name
 	}
+	if full, ok := creator.wildcardType(name); ok {
+		return full
+	}
 	return name
+}
+
+// wildcardType resolves a simple name through the on-demand imports against the JDK's exported
+// classes. It gives way, as Java does, to what ranks above an on-demand import: a class of the same
+// package (a sibling file of the directory), a single static import of a member class and a static
+// on-demand import of a class that is not the JDK's. A name that two on-demand imports both provide is
+// ambiguous in Java and stays unresolved here, as does a name only a package outside the JDK could
+// provide. The implicit import of java.lang is not searched: the curated list covers it. Not seen: a
+// member class inherited from a supertype in another file, and a class of the same package whose file
+// is not in the directory.
+func (creator *creator) wildcardType(name string) (string, bool) {
+	if len(creator.wildcards) == 0 {
+		return "", false
+	}
+	if _, sibling := creator.siblings[name]; sibling {
+		return "", false
+	}
+	if _, imported := creator.staticImports[name]; imported {
+		return "", false
+	}
+	for _, class := range creator.staticWildcards {
+		if !strings.HasPrefix(class, "java.") && !strings.HasPrefix(class, "javax.") {
+			return "", false
+		}
+	}
+	found := ""
+	for _, pkg := range creator.wildcards {
+		if !jdkHas(pkg, name) {
+			continue
+		}
+		full := pkg + "." + name
+		if found != "" && found != full {
+			return "", false
+		}
+		found = full
+	}
+	return found, found != ""
 }
 
 // isTypeName reports whether a simple name denotes a type rather than a variable.
@@ -371,7 +411,7 @@ func (creator *creator) isTypeName(name string) (string, bool) {
 	if javaLang[name] {
 		return "java.lang." + name, true
 	}
-	return "", false
+	return creator.wildcardType(name)
 }
 
 type param struct {

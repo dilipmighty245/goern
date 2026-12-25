@@ -15,6 +15,11 @@ package java
 import (
 	"context"
 	"errors"
+	"io/fs"
+	"os"
+	"path"
+	"path/filepath"
+	"strings"
 
 	"goern/cpg/graph"
 	"goern/frontend"
@@ -31,12 +36,42 @@ func Parse(ctx context.Context, input string, options Options) (*graph.Graph, Re
 		return nil, Report{}, ErrUnavailable
 	}
 	return frontend.Parse(ctx, input, options, frontend.Frontend{
-		Language: "JAVASRC", Extensions: []string{".java"}, Creator: astCreator{},
+		Language: "JAVASRC", Extensions: []string{".java"}, Creator: astCreator{siblings: collectSiblings(input)},
 	})
 }
 
-type astCreator struct{}
+// astCreator lowers one file at a time. siblings maps a directory, relative to the input and with
+// forward slashes, to the simple names of the classes of the .java files in it: the files of one
+// directory are taken to be one package, whose classes a file cannot otherwise see.
+type astCreator struct {
+	siblings map[string]map[string]struct{}
+}
 
-func (astCreator) Lower(ctx context.Context, filename string, source []byte, output frontend.Builder) error {
-	return lowerFile(ctx, filename, source, output)
+func (creator astCreator) Lower(ctx context.Context, filename string, source []byte, output frontend.Builder) error {
+	return lowerFile(ctx, filename, source, output, creator.siblings[path.Dir(filename)])
+}
+
+// collectSiblings lists the .java files below a directory input by directory. It reads names only.
+func collectSiblings(input string) map[string]map[string]struct{} {
+	info, err := os.Stat(input)
+	if err != nil || !info.IsDir() {
+		return nil
+	}
+	siblings := make(map[string]map[string]struct{})
+	_ = filepath.WalkDir(input, func(name string, entry fs.DirEntry, walkErr error) error {
+		if walkErr != nil || entry.IsDir() || !strings.HasSuffix(name, ".java") {
+			return nil
+		}
+		relative, err := filepath.Rel(input, name)
+		if err != nil {
+			return nil
+		}
+		directory := path.Dir(filepath.ToSlash(relative))
+		if siblings[directory] == nil {
+			siblings[directory] = make(map[string]struct{})
+		}
+		siblings[directory][strings.TrimSuffix(path.Base(filepath.ToSlash(relative)), ".java")] = struct{}{}
+		return nil
+	})
+	return siblings
 }

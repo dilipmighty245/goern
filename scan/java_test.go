@@ -201,3 +201,23 @@ class ConditionalTrust {
 		tester.Fatalf("findings on lines %v, want none", got)
 	}
 }
+
+func TestJavaCertificateChecksThroughWildcardImports(tester *testing.T) {
+	report := scanJava(tester, map[string]string{"V.java": `import javax.net.ssl.*;
+import java.security.cert.*;
+import java.net.*;
+class EngineTrust {
+    public void checkClientTrusted(X509Certificate[] chain, String type, SSLEngine engine) { return; }
+    public void checkServerTrusted(X509Certificate[] chain, String type, SSLEngine engine) { return; }
+}
+class SocketTrust {
+    public void checkClientTrusted(X509Certificate[] chain, String type, Socket socket) { return; }
+}
+class TrueVerifier {
+    public boolean verify(String hostname, SSLSession session) { return true; }
+}
+`}, scan.Options{})
+	if got := rulesOf(report, "java.ineffective-certificate-check"); len(got) != 4 {
+		tester.Fatalf("validators imported through wildcards: findings on lines %v, want 4", got)
+	}
+}

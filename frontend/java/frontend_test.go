@@ -1245,3 +1245,146 @@ func TestPatternCodeText(tester *testing.T) {
 		}
 	}
 }
+
+func methodParameterTypes(store *graph.Graph, method string) []string {
+	var types []string
+	for _, id := range named(store, schema.Method, method) {
+		cursor := store.Out(id, schema.AST)
+		for cursor.Next() {
+			if child := cursor.Node(); store.NodeKind(child) == schema.MethodParameterIn && store.String(child, schema.Name) != "this" {
+				types = append(types, store.String(child, schema.TypeFullName))
+			}
+		}
+	}
+	return types
+}
+
+func TestWildcardImportResolvesJdkTypes(tester *testing.T) {
+	store := parse(tester, `import javax.net.ssl.*;
+import java.util.*;
+
+class Sample {
+    void f(SSLEngine engine, SSLSession session, List<String> names, Map<String, Integer> counts) {}
+    int g(Object o) {
+        ArrayList<String> list = new ArrayList<>();
+        return Collections.max(list).length();
+    }
+}
+`)
+	want := []string{"javax.net.ssl.SSLEngine", "javax.net.ssl.SSLSession", "java.util.List", "java.util.Map"}
+	if got := methodParameterTypes(store, "f"); !slices.Equal(got, want) {
+		tester.Errorf("parameter types through wildcard imports: got %v want %v", got, want)
+	}
+	if got := callTypes(store, "max"); len(got) != 1 {
+		tester.Fatalf("max calls: %v", got)
+	}
+	for _, id := range callsNamed(store, "max") {
+		if full := store.String(id, schema.MethodFullName); !strings.HasPrefix(full, "java.util.Collections.max:") {
+			tester.Errorf("static call through a wildcard import: METHOD_FULL_NAME %q", full)
+		}
+	}
+	for _, id := range named(store, schema.Local, "list") {
+		if got := store.String(id, schema.TypeFullName); got != "java.util.ArrayList" {
+			tester.Errorf("local type: %q", got)
+		}
+	}
+}
+
+func TestWildcardImportPrecedence(tester *testing.T) {
+	store := parse(tester, `import java.util.*;
+import java.awt.*;
+import java.sql.Date;
+import java.util.concurrent.*;
+
+class List {}
+class Sample {
+    void f(List own, Date explicit, Map<String, String> unique, Queue<String> queue, Frame frame, Missing unknown) {}
+}
+`)
+	want := []string{"List", "java.sql.Date", "java.util.Map", "java.util.Queue", "java.awt.Frame", "Missing"}
+	if got := methodParameterTypes(store, "f"); !slices.Equal(got, want) {
+		tester.Errorf("precedence: a declared type, then a single-type import, then the wildcards: got %v want %v", got, want)
+	}
+}
+
+func TestWildcardImportAmbiguousNameStaysUnresolved(tester *testing.T) {
+	store := parse(tester, `import java.util.*;
+import java.awt.*;
+
+class Sample {
+    void f(List names) {}
+}
+`)
+	if got := methodParameterTypes(store, "f"); len(got) != 1 || got[0] != "List" {
+		tester.Errorf("List is in java.util and java.awt: got %v want [List]", got)
+	}
+}
+
+func parseFiles(tester testing.TB, files map[string]string) *graph.Graph {
+	tester.Helper()
+	dir := tester.TempDir()
+	for name, code := range files {
+		if err := os.MkdirAll(filepath.Dir(filepath.Join(dir, name)), 0700); err != nil {
+			tester.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(code), 0600); err != nil {
+			tester.Fatal(err)
+		}
+	}
+	store, _, err := Parse(context.Background(), dir, Options{})
+	if err != nil {
+		tester.Fatal(err)
+	}
+	return store
+}
+
+func memberTypes(store *graph.Graph, name string) []string {
+	var types []string
+	for _, id := range named(store, schema.Member, name) {
+		types = append(types, store.String(id, schema.TypeFullName))
+	}
+	return types
+}
+
+func TestSamePackageClassBeatsJdkClass(tester *testing.T) {
+	store := parseFiles(tester, map[string]string{
+		"z/Module.java": "package z; public class Module { static void x() {} }\n",
+		"z/Timer.java":  "package z; public class Timer { static void tick() {} }\n",
+		"z/H.java":      "package z; import java.util.*; public class H { Module m; Timer t; void f() { Module.x(); Timer.tick(); } }\n",
+		"y/Q.java":      "package y; import java.util.*; public class Q { Timer t; Module m; }\n",
+	})
+	for _, id := range append(named(store, schema.Call, "x"), named(store, schema.Call, "tick")...) {
+		if full := store.String(id, schema.MethodFullName); strings.HasPrefix(full, "java.") {
+			tester.Errorf("a class of the same package was resolved to the JDK: %s", full)
+		}
+	}
+	if got := memberTypes(store, "m"); !slices.Contains(got, "Module") || slices.Contains(got, "java.lang.Module") {
+		tester.Errorf("member m types %v: the same-package Module must not become java.lang.Module", got)
+	}
+	// In another directory, nothing hides java.util.Timer.
+	if got := memberTypes(store, "t"); !slices.Contains(got, "java.util.Timer") {
+		tester.Errorf("member t types %v: a Timer with no sibling named so resolves through java.util.*", got)
+	}
+}
+
+func TestJavaLangNamesAreNotGuessedWithoutAWildcard(tester *testing.T) {
+	store := parse(tester, "class H { Module m; Compiler c; }\n")
+	if got := memberTypes(store, "m"); len(got) != 1 || got[0] != "Module" {
+		tester.Errorf("Module: got %v, java.lang is covered by the curated list only", got)
+	}
+}
+
+func TestStaticImportedMemberClassBeatsWildcard(tester *testing.T) {
+	store := parseFiles(tester, map[string]string{
+		"Outer.java": "package z; class Outer { static class Timer { static void go() {} } }\n",
+		"G.java":     "package z; import java.util.*; import static z.Outer.Timer; class G { Timer t; void f() { Timer.go(); } }\n",
+	})
+	if got := memberTypes(store, "t"); slices.Contains(got, "java.util.Timer") {
+		tester.Errorf("member t types %v: a static-imported member class must beat the on-demand import", got)
+	}
+	for _, id := range named(store, schema.Call, "go") {
+		if full := store.String(id, schema.MethodFullName); strings.HasPrefix(full, "java.util.") {
+			tester.Errorf("call resolved to the JDK class: %s", full)
+		}
+	}
+}

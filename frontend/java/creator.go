@@ -18,10 +18,10 @@ import (
 
 func Available() bool { return true }
 
-func lowerFile(ctx context.Context, filename string, source []byte, output frontend.Builder) error {
+func lowerFile(ctx context.Context, filename string, source []byte, output frontend.Builder, siblings map[string]struct{}) error {
 	return treesitter.WithJava(ctx, source, func(root *ts.Node) error {
 		creator := &creator{
-			ctx: ctx, output: output, filename: filename, source: source,
+			ctx: ctx, output: output, filename: filename, source: source, siblings: siblings,
 			imports: make(map[string]string), declared: make(map[string]string), staticImports: make(map[string]string), patternLocals: make(map[patternKey]bool),
 			byNode: make(map[uintptr]*typeInfo), byName: make(map[string]*typeInfo), hoisted: make(map[uintptr]bool), reported: make(map[uintptr]bool), nodeTypes: make(map[graph.Handle]string),
 		}
@@ -102,8 +102,13 @@ type creator struct {
 	// staticWildcards lists the classes of the on-demand static imports, in source order.
 	staticImports   map[string]string
 	staticWildcards []string
-	byNode          map[uintptr]*typeInfo
-	byName          map[string]*typeInfo
+	// siblings are the simple names of the classes of the other files of the directory, which share
+	// the package of this file and beat an on-demand import.
+	siblings map[string]struct{}
+	// wildcards lists the packages of the on-demand imports (import java.util.*;), in source order.
+	wildcards []string
+	byNode    map[uintptr]*typeInfo
+	byName    map[string]*typeInfo
 	// tparams are the type parameters in scope (name to the bound), innermost last.
 	tparams []map[string]string
 	// types being lowered, innermost last.
@@ -492,7 +497,9 @@ func (creator *creator) registerImport(node *ts.Node) {
 		if dot := strings.LastIndex(entity, "."); dot > 0 {
 			creator.staticImports[as] = entity[:dot]
 		}
-	case !wildcard:
+	case wildcard:
+		creator.wildcards = append(creator.wildcards, entity)
+	default:
 		creator.imports[as] = entity
 	}
 }
