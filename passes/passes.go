@@ -88,6 +88,7 @@ type Report struct {
 	ExternalMethodStubs                                       uint32   `json:"external_method_stubs,omitempty"`
 	ExternalTypeDeclStubs                                     uint32   `json:"external_type_decl_stubs,omitempty"`
 	TypeNodes                                                 uint32   `json:"type_nodes,omitempty"`
+	QualifiedTypeNames                                        uint32   `json:"qualified_type_names,omitempty"`
 	Limitations                                               []string `json:"limitations"`
 }
 type Provenance struct {
@@ -191,27 +192,48 @@ func Run(ctx context.Context, base *graph.Graph, options Options) (*graph.Graph,
 	if options.MaxCandidates < 1 || options.MaxCandidates > candidateLimit {
 		return fail(fmt.Errorf("passes: candidate cap must be 1..%d", candidateLimit))
 	}
+	// Each stage that adds to the graph rebuilds it. A graph this run built is closed as soon as the
+	// next stage has copied it, not at the end of the run, so that only one extra copy is ever alive;
+	// the graph the caller passed in is never closed here.
+	given := base
+	defer func() {
+		if base != given {
+			base.Close() // the last rebuilt graph: overlay.Commit produces an independent result
+		}
+	}()
+	retire := func(previous, next *graph.Graph) {
+		if previous != given {
+			previous.Close()
+		}
+		base = next
+		metadata, _ = base.NodeRange(schema.MetaData) // Rebuild reassigns all NodeIDs
+	}
+	if language == languageJava {
+		qualified, renamed, err := qualifyTypeNames(base)
+		if err != nil {
+			return fail(err)
+		}
+		if qualified != base {
+			report.QualifiedTypeNames = uint32(renamed)
+			retire(base, qualified)
+		}
+	}
 	augmented, methodStubs, typeDeclStubs, err := addExternalStubs(base)
 	if err != nil {
 		return fail(err)
 	}
 	if augmented != base {
-		defer augmented.Close() // Run owns the augmented graph; overlay.Commit produces an independent result.
-		base = augmented
 		report.ExternalMethodStubs = uint32(methodStubs)
 		report.ExternalTypeDeclStubs = uint32(typeDeclStubs)
-		// Rebuild reassigns all NodeIDs; re-read metadata from the rebuilt graph.
-		metadata, _ = base.NodeRange(schema.MetaData)
+		retire(base, augmented)
 	}
 	augmented, typeNodes, err := addTypeStubs(base)
 	if err != nil {
 		return fail(err)
 	}
 	if augmented != base {
-		defer augmented.Close()
-		base = augmented
 		report.TypeNodes = uint32(typeNodes)
-		metadata, _ = base.NodeRange(schema.MetaData)
+		retire(base, augmented)
 	}
 	index, err := analysis.NewIndex(ctx, base)
 	if err != nil {

@@ -18,3 +18,24 @@ flows.json
 plan.md
 prompt.md
 evaluation/log4shell-goern.md
+
+# Binaries, archives and generated artefacts: never commit these
+*.cpg
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.o
+*.test
+*.jar
+*.class
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.pprof
+*.prof
+/goern
+/goern-*
