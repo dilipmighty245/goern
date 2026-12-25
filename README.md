@@ -7,8 +7,21 @@ Python, C, C++, Go and Java CFG/REF/CALL/CDG/reaching definitions (Go: see [Go a
 and a small JSON/SARIF scan catalog are implemented. This is an incremental platform,
 not a complete Joern replacement. See [Python analysis boundaries](docs/python-analysis.md), [C and C++ analysis](docs/c-analysis.md), [the measured comparison with Joern](docs/comparison.md) and [the gap register](docs/gaps.md).
 
-The [complete implementation and AI handoff plan](plan.md) covers all five milestones,
-current status, architecture, acceptance tests and copy-ready continuation prompts.
+## End goal
+
+Goern should work like Joern, using far fewer resources, and find sinks: build a code property graph from source,
+trace values from sources to dangerous sinks, and report candidates for review.
+
+- **Like Joern:** the same graph shape (methods, calls, type declarations, `INHERITS_FROM`, `EVAL_TYPE`, CFG, reaching
+  definitions) so Joern-style queries and rules carry over. Progress is measured against Joern in
+  [the comparison](docs/comparison.md) and tracked per item in [the backlog](docs/backlog.md).
+- **Fewer resources:** memory-mapped, kind-partitioned storage and bounded ingestion, with memory and time measured in
+  [the benchmarks](docs/benchmarks.md). Memory at 500k lines is still 1.2 GB and is a standing target.
+- **Sink finding:** `goern scan` and `goern query flows` report source-to-sink candidates; the verdict is always for a
+  human to review. Rule coverage per language is in [the gap register](docs/gaps.md).
+
+Current priorities, in order: Java, Python, Node/npm, then C/C++. The backlog lists what is done and what is open, and
+a regular review of Joern's upstream changes feeds it.
 
 Go 1.24 or later is required. Run commands from this directory; the Scala build is independent.
 
@@ -60,7 +73,6 @@ use `rg --files` or the plan's current entry points for the actual inventory.
 goern/
 ├── go.mod
 ├── README.md
-├── plan.md
 ├── docs/
 │   ├── architecture.md
 │   ├── cli.md
