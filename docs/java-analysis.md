@@ -102,5 +102,5 @@ a separate top-level class does not. Other Lombok output (`@Getter`, `@Setter`, 
 
 Not modeled: reflection, generics (types are erased), overload resolution beyond the declared types the frontend records, access to
 the fields of the enclosing object from an inner class (found by name only), interface default and static initialization order,
-`finally` after an abrupt exit, streams and library callbacks, external METHOD stubs. See `docs/gaps.md`. A query
+`finally` after an abrupt exit, streams and library callbacks, typed external METHOD stubs (stubs have `ANY`-typed parameters). See `docs/gaps.md`. A query
 that finds 0 paths is never a safe verdict, and an unresolved call is not one either.

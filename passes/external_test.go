@@ -357,3 +357,108 @@ func TestAddExternalStubsForAliasTargets(tester *testing.T) {
 		}
 	}
 }
+
+// buildStubCall adds a CALL to builder with the given name, full name, signature, dispatch type and
+// argument indexes (0 is the receiver).
+func buildStubCall(tester *testing.T, builder *graph.Builder, name, full, signature string, dispatch uint8, indexes ...int32) {
+	tester.Helper()
+	call, err := builder.AddNode(schema.Call)
+	if err != nil {
+		tester.Fatal(err)
+	}
+	for property, value := range map[schema.StringProperty]string{schema.Name: name, schema.MethodFullName: full, schema.Signature: signature} {
+		if err := builder.SetString(call, property, value); err != nil {
+			tester.Fatal(err)
+		}
+	}
+	if err := builder.SetByte(call, schema.DispatchType, dispatch); err != nil {
+		tester.Fatal(err)
+	}
+	for _, index := range indexes {
+		argument, err := builder.AddNode(schema.Identifier)
+		if err != nil {
+			tester.Fatal(err)
+		}
+		if err := builder.SetInt(argument, schema.ArgumentIndex, index); err != nil {
+			tester.Fatal(err)
+		}
+		if err := builder.AddEdge(schema.Argument, call, argument); err != nil {
+			tester.Fatal(err)
+		}
+	}
+}
+
+func stubMethod(tester *testing.T, store *graph.Graph, full string) schema.NodeID {
+	tester.Helper()
+	first, end := store.NodeRange(schema.Method)
+	for id := first; id < end; id++ {
+		if store.String(id, schema.FullName) == full {
+			return id
+		}
+	}
+	tester.Fatalf("no method %s", full)
+	return 0
+}
+
+func astChildren(store *graph.Graph, parent schema.NodeID, kind schema.NodeKind) []schema.NodeID {
+	var found []schema.NodeID
+	cursor := store.Out(parent, schema.AST)
+	for cursor.Next() {
+		if store.NodeKind(cursor.Node()) == kind {
+			found = append(found, cursor.Node())
+		}
+	}
+	return found
+}
+
+func TestAddExternalStubsCarryJoernShape(tester *testing.T) {
+	builder := graph.NewBuilder(graph.Options{})
+	buildStubCall(tester, builder, "max", "pkg.Math.max:int(int,int)", "int(int,int)", schema.StaticDispatch, 1, 2)
+	buildStubCall(tester, builder, "append", "pkg.Buf.append:pkg.Buf(java.lang.String)", "pkg.Buf(java.lang.String)", schema.DynamicDispatch, 0, 1)
+	base, _, err := builder.Freeze()
+	if err != nil {
+		tester.Fatal(err)
+	}
+	tester.Cleanup(func() { base.Close() })
+	store, methods, _, err := addExternalStubs(base)
+	if err != nil {
+		tester.Fatal(err)
+	}
+	tester.Cleanup(func() { store.Close() })
+	if methods != 2 {
+		tester.Fatalf("method stubs: got %d want 2", methods)
+	}
+
+	static := stubMethod(tester, store, "pkg.Math.max:int(int,int)")
+	if got := store.String(static, schema.Signature); got != "int(int,int)" {
+		tester.Errorf("stub Signature: got %q", got)
+	}
+	if store.String(static, schema.ASTParentType) != "NAMESPACE_BLOCK" || store.String(static, schema.ASTParentFullName) != "<global>" {
+		tester.Errorf("stub AST parent: %q %q", store.String(static, schema.ASTParentType), store.String(static, schema.ASTParentFullName))
+	}
+	params := astChildren(store, static, schema.MethodParameterIn)
+	if len(params) != 2 {
+		tester.Fatalf("static stub parameters: got %d want 2", len(params))
+	}
+	for position, param := range params {
+		want := position + 1
+		if store.Int(param, schema.Index) != int32(want) || store.String(param, schema.Name) != "p"+string(rune('0'+want)) {
+			tester.Errorf("parameter %d: index %d name %q", want, store.Int(param, schema.Index), store.String(param, schema.Name))
+		}
+		if store.String(param, schema.TypeFullName) != "ANY" || store.Byte(param, schema.EvaluationStrategy) != schema.ByValue {
+			tester.Errorf("parameter %d: type %q strategy %d", want, store.String(param, schema.TypeFullName), store.Byte(param, schema.EvaluationStrategy))
+		}
+	}
+	if len(astChildren(store, static, schema.Block)) != 1 {
+		tester.Error("stub needs one empty BLOCK")
+	}
+	returns := astChildren(store, static, schema.MethodReturn)
+	if len(returns) != 1 || store.String(returns[0], schema.Code) != "RET" || store.String(returns[0], schema.TypeFullName) != "ANY" {
+		tester.Errorf("stub METHOD_RETURN: %v", returns)
+	}
+
+	dynamic := stubMethod(tester, store, "pkg.Buf.append:pkg.Buf(java.lang.String)")
+	if params := astChildren(store, dynamic, schema.MethodParameterIn); len(params) != 2 || store.Int(params[0], schema.Index) != 0 || store.String(params[0], schema.Name) != "p0" {
+		tester.Errorf("a receiver call must give the stub parameters p0 and p1, got %d", len(params))
+	}
+}
