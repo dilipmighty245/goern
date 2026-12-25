@@ -28,17 +28,23 @@ func gateFor(language string) func(string) bool {
 // any linker, so it does not depend on the per-language, sometimes
 // as-written-sometimes-resolved shape of cppLinker.bases. A base name resolves
 // to the class of exactly that full name, else the only analyzed class whose
-// full name ends in it; an ambiguous or unmatched name emits no edge.
+// full name ends in it; failing both, the external stub of exactly that full
+// name, so a library base such as java.lang.Object gets an edge too. A stub is
+// never matched by suffix. An ambiguous or unmatched name emits no edge.
 func (runner *runner) inheritanceFromParserType(keep func(parser string) bool) {
 	store, index := runner.store, runner.index
 	first, end := store.NodeRange(schema.TypeDecl)
 	var classes []string
 	byFull := make(map[string]schema.NodeID, end-first)
+	external := make(map[string]schema.NodeID)
 	for class := first; class < end; class++ {
+		full := store.String(class, schema.FullName)
 		if store.Byte(class, schema.IsExternal) != 0 {
+			if full != "" {
+				external[full] = class
+			}
 			continue
 		}
-		full := store.String(class, schema.FullName)
 		if full == "" {
 			continue
 		}
@@ -61,7 +67,10 @@ func (runner *runner) inheritanceFromParserType(keep func(parser string) bool) {
 				found = byFull[full]
 			}
 		}
-		return found
+		if found != 0 {
+			return found
+		}
+		return external[name]
 	}
 	for class := first; class < end; class++ {
 		if runner.err != nil {

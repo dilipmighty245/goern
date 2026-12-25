@@ -162,3 +162,70 @@ func TestInheritsFromAmbiguousSuffixEmitsNoEdge(tester *testing.T) {
 		tester.Fatalf("Child INHERITS_FROM: got %v want none (ambiguous)", got)
 	}
 }
+
+// buildExternalBaseGraph is Child declaring one inherits_from TypeRef to base,
+// plus one TYPE_DECL stub per name in externals, marked IsExternal like the
+// stubs addExternalStubs creates.
+func buildExternalBaseGraph(tester *testing.T, base string, externals []string) (*graph.Graph, schema.NodeID, map[string]schema.NodeID) {
+	builder := graph.NewBuilder(graph.Options{})
+	child, err := builder.AddNode(schema.TypeDecl)
+	if err != nil {
+		tester.Fatal(err)
+	}
+	if err := builder.SetString(child, schema.FullName, "app.Child"); err != nil {
+		tester.Fatal(err)
+	}
+	stubs := make(map[string]graph.Handle, len(externals))
+	for _, full := range externals {
+		stub, err := builder.AddNode(schema.TypeDecl)
+		if err != nil {
+			tester.Fatal(err)
+		}
+		if err := builder.SetString(stub, schema.FullName, full); err != nil {
+			tester.Fatal(err)
+		}
+		if err := builder.SetByte(stub, schema.IsExternal, 1); err != nil {
+			tester.Fatal(err)
+		}
+		stubs[full] = stub
+	}
+	ref, err := builder.AddNode(schema.TypeRef)
+	if err != nil {
+		tester.Fatal(err)
+	}
+	if err := builder.SetString(ref, schema.ParserTypeName, "inherits_from"); err != nil {
+		tester.Fatal(err)
+	}
+	if err := builder.SetString(ref, schema.TypeFullName, base); err != nil {
+		tester.Fatal(err)
+	}
+	if err := builder.AddEdge(schema.AST, child, ref); err != nil {
+		tester.Fatal(err)
+	}
+	graphValue, ids, err := builder.Freeze()
+	if err != nil {
+		tester.Fatal(err)
+	}
+	resolved := make(map[string]schema.NodeID, len(stubs))
+	for full, handle := range stubs {
+		resolved[full] = ids.Resolve(handle)
+	}
+	return graphValue, ids.Resolve(child), resolved
+}
+
+func TestInheritsFromJavaLibraryBase(tester *testing.T) {
+	base, child, stubs := buildExternalBaseGraph(tester, "java.lang.Object", []string{"java.lang.Object"})
+	store := runInheritance(tester, base, languageJava)
+	got := inheritsFrom(store, child)
+	if len(got) != 1 || got[0] != stubs["java.lang.Object"] {
+		tester.Fatalf("Child INHERITS_FROM: got %v want [java.lang.Object stub]", got)
+	}
+}
+
+func TestInheritsFromExternalNeedsExactName(tester *testing.T) {
+	base, child, _ := buildExternalBaseGraph(tester, "Object", []string{"java.lang.Object"})
+	store := runInheritance(tester, base, languageJava)
+	if got := inheritsFrom(store, child); len(got) != 0 {
+		tester.Fatalf("short name must not match a library stub by suffix: got %v want none", got)
+	}
+}

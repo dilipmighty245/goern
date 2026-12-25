@@ -21,11 +21,43 @@ Focus order: **Java, Python and Node (npm) projects first**, then C/C++, then th
 | # | Item | Notes |
 |---|---|---|
 | 1 | npm dependency support | `deps/` reads Maven, Gradle and Python only. Add `package.json`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, version resolution and advisory matching in `goern report`. 1-2 weeks. |
-| 2 | Java symbol solver and external method stubs | The largest accuracy gap for Java: no `Object` or library-base `INHERITS_FROM`, erased generics, unresolved library signatures. |
+| 2 | Java symbol solver and external method stubs | The largest accuracy gap for Java: erased generics, unresolved library signatures. |
 | 3 | Java type edges | `TYPE` nodes, `TYPE`-to-`TYPE_DECL` `REF` edges, `EVAL_TYPE` coverage. Finish the Java passes (data flow flag, docs, differential cases). |
 | 4 | Node, JavaScript and TypeScript | Raise the per-language staging reservation in `frontend/pipeline.go`; call linker, CFG for `switch`, `REF`, reaching definitions; `require`/`import` resolution including tsconfig paths and `node_modules`; type recovery; scan rules. |
 | 5 | Python | Heap model gaps (sets, tuples, class attributes), property descriptors, `getattr`/`setattr`, inheritance edges and MRO resolution. |
 | 6 | Query catalog for Java, Python and JavaScript | Joern's `querydb` has Java queries; goern's Python catalog is small and JavaScript has none. |
+
+## Java work items (scan of 2026-12-25)
+
+Found by comparing Joern's `javasrc2cpg` with `frontend/java` and `passes/`. Items marked "check" come from greps and still
+need a test before they count as gaps. Each item gets a failing test first.
+
+| # | Item | Status |
+|---|---|---|
+| J1 | `FILENAME` on `<clinit>` (static initialiser method) | open |
+| J2 | `INHERITS_FROM` to library bases (`java.lang.Object`, `Enum`, `Exception`, `Runnable`) | **done 2026-12-25**: `passes/inherits.go` resolves a base to the external stub of exactly that full name when no analysed class matches; tests in `passes/inherits_test.go` |
+| J3 | `Type.member` after a static wildcard import must not become a field of an unresolved wildcard | open (check) |
+| J4 | Deterministic return type for unresolved overloaded calls | open (check) |
+| J5 | Java scan rules: `Runtime.exec` call match, certificate-check false results | open (check) |
+| J6 | `yield` is still `UNKNOWN`; verify Joern's behaviour before lowering it | open |
+| J7 | Implicit `Object` base for anonymous classes, lambdas and enum-constant bodies | open (check) |
+| J8 | Pattern-binding `LOCAL` hoisted to method scope; same-named patterns collide | open |
+| J9 | Java frontend is unavailable without cgo; make a `CGO_ENABLED=0` CI run fail loudly | open |
+| J10 | Record patterns in `instanceof` and `switch` | open (M) |
+| J11 | External method stubs: signature, parameters, return type, modifiers | open (M) |
+| J12 | Lambda, anonymous and local class capture modelling | open (L) |
+| J13 | Symbol solver (cross-file, wildcard and inherited-member resolution) | open (L) |
+| J14 | JDK, JAR and classpath type solving | open (L) |
+| J15-J24 | Method references, switch pattern guards, type-inference repair of unresolved calls, `EVAL_TYPE` normalisation, binding table for library supertypes, JVM-style signatures, generics, per-construct test corpus, Lombok accessors and builders, library member tables | open |
+
+## Review log
+
+The Joern checkout is compared with goern on a regular basis (new upstream commits in frontends, semantics and
+data-flow). Each review appends a line here.
+
+- 2026-12-25: first full review (8 scans). Java, Python, Node/npm and the C/C++ type work are ranked above. Upstream
+  commits to check against goern: static wildcard imports, overloaded-call return types, `<clinit>` file name,
+  `Runtime.exec` and certificate-check query fixes.
 
 ## Tier 2: C/C++
 
