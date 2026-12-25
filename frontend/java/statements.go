@@ -64,8 +64,19 @@ func (creator *creator) declaredType(typeNode, declarator *ts.Node) string {
 // statementList lowers statements into a block. The LOCAL nodes of the block's own
 // variable declarations come first, as in javasrc2cpg; the assignments stay in place.
 func (creator *creator) statementList(nodes []*ts.Node, parent graph.Handle, current *scope) {
+	creator.declareLocals(nodes, parent, current)
 	for _, node := range nodes {
-		if node.Kind() != "local_variable_declaration" {
+		if creator.err != nil {
+			return
+		}
+		creator.statement(node, parent, current)
+	}
+}
+
+// declareLocals declares the LOCALs of the local variable declarations among nodes in parent, once.
+func (creator *creator) declareLocals(nodes []*ts.Node, parent graph.Handle, current *scope) {
+	for _, node := range nodes {
+		if node.Kind() != "local_variable_declaration" || creator.hoisted[node.Id()] {
 			continue
 		}
 		typeNode := field(node, "type")
@@ -76,12 +87,6 @@ func (creator *creator) statementList(nodes []*ts.Node, parent graph.Handle, cur
 			}
 		}
 		creator.hoisted[node.Id()] = true
-	}
-	for _, node := range nodes {
-		if creator.err != nil {
-			return
-		}
-		creator.statement(node, parent, current)
 	}
 }
 
@@ -517,15 +522,64 @@ func (creator *creator) iteratorLoop(node, iterable *ts.Node, iterableType, item
 	})
 }
 
+// switchEntry lowers the labels of one case and then its statements, which a pattern label wraps in
+// the IF of its match.
+func (creator *creator) switchEntry(entry *ts.Node, subject *recordSubject, block graph.Handle, current *scope, rule bool) {
+	var statements []*ts.Node
+	var pattern, guard *ts.Node
+	for _, part := range children(entry) {
+		if part.Kind() == "switch_label" {
+			if found, condition := creator.switchLabel(part, block, current, rule); found != nil {
+				pattern, guard = found, condition
+			}
+		} else {
+			statements = append(statements, part)
+		}
+	}
+	if pattern != nil && len(statements) > 0 {
+		creator.patternEntry(pattern, guard, subject, statements, block, current, rule)
+		return
+	}
+	creator.statementList(statements, block, current)
+}
+
 // switchStatement lowers a switch as javasrc2cpg does: a SWITCH whose body is a flat
 // BLOCK of JUMP_TARGET nodes (name "case" or "default", code the label) each
 // followed by the label's expression and the statements it guards.
 func (creator *creator) switchLowering(node *ts.Node, parent graph.Handle, current *scope, kind string) graph.Handle {
 	selector := field(node, "condition")
 	handle := creator.control(node, parent, current, kind, "switch"+creator.text(selector))
-	creator.condition(selector, handle, current)
 	body := field(node, "body")
+	// With a pattern label the selector is matched by every pattern case: a name is referred to by
+	// name, any other expression is evaluated once, as the condition of the switch, into a temporary.
+	var subject *recordSubject
+	var temporary recordSubject
+	if hasPatternLabel(body) {
+		value := selector
+		if value != nil && value.Kind() == "parenthesized_expression" {
+			if inner := children(value); len(inner) == 1 {
+				value = inner[0]
+			}
+		}
+		if value != nil {
+			temporary = creator.recordSubjectOf(value, 0, current)
+			if value.Kind() != "identifier" {
+				creator.edge(schema.Condition, handle, temporary.first(handle))
+				temporary.first = temporary.ref
+			} else {
+				creator.condition(selector, handle, current)
+			}
+			subject = &temporary
+		}
+	}
+	if subject == nil {
+		creator.condition(selector, handle, current)
+	}
 	block := creator.block(body, handle, current, "")
+	if subject != nil && subject.temporary != "" {
+		var none recordPlan
+		creator.patternLocalNode(selector, block, current, subject.temporary, subject.typeName, &none, false)
+	}
 	current.push()
 	defer current.pop()
 	if body == nil {
@@ -534,25 +588,9 @@ func (creator *creator) switchLowering(node *ts.Node, parent graph.Handle, curre
 	for _, entry := range children(body) {
 		switch entry.Kind() {
 		case "switch_block_statement_group":
-			var statements []*ts.Node
-			for _, part := range children(entry) {
-				if part.Kind() == "switch_label" {
-					creator.switchLabel(part, selector, block, current, false)
-				} else {
-					statements = append(statements, part)
-				}
-			}
-			creator.statementList(statements, block, current)
+			creator.switchEntry(entry, subject, block, current, false)
 		case "switch_rule":
-			var statements []*ts.Node
-			for _, part := range children(entry) {
-				if part.Kind() == "switch_label" {
-					creator.switchLabel(part, selector, block, current, true)
-				} else {
-					statements = append(statements, part)
-				}
-			}
-			creator.statementList(statements, block, current)
+			creator.switchEntry(entry, subject, block, current, true)
 		default:
 			creator.unknown(entry, block, current)
 		}
@@ -563,9 +601,8 @@ func (creator *creator) switchLowering(node *ts.Node, parent graph.Handle, curre
 // switchLabel lowers one label. The last JUMP_TARGET of the label of an arrow rule
 // ("case 1, 2 -> ...") has the parser type switch_rule: the rule ends there, with no
 // fall-through into the next one.
-func (creator *creator) switchLabel(label, selector *ts.Node, block graph.Handle, current *scope, rule bool) {
+func (creator *creator) switchLabel(label *ts.Node, block graph.Handle, current *scope, rule bool) (pattern, guard *ts.Node) {
 	var values []*ts.Node
-	var guard *ts.Node
 	isDefault := true
 	for _, part := range children(label) {
 		switch part.Kind() {
@@ -584,7 +621,7 @@ func (creator *creator) switchLabel(label, selector *ts.Node, block graph.Handle
 		target := creator.add(schema.JumpTarget, label, block, current, "default")
 		creator.string(target, schema.Name, "default")
 		creator.string(target, schema.ParserTypeName, kind)
-		return
+		return nil, nil
 	}
 	for position, value := range values {
 		kind := label.Kind()
@@ -595,59 +632,88 @@ func (creator *creator) switchLabel(label, selector *ts.Node, block graph.Handle
 		creator.string(target, schema.Name, "case")
 		creator.string(target, schema.ParserTypeName, kind)
 		if value.Kind() == "pattern" {
-			creator.casePattern(value, selector, target, block, current)
-			if guard != nil {
-				for _, expression := range children(guard) {
-					creator.expression(expression, target, current)
-				}
-			}
+			pattern = value
 			continue
 		}
 		creator.expression(value, block, current)
 	}
+	return pattern, guard
 }
 
-// casePattern lowers the pattern of a case label. A record pattern is matched under the label's
-// JUMP_TARGET, like the guard, against the selector (a name, or an expression evaluated into a
-// temporary); a type pattern declares its binding only.
-func (creator *creator) casePattern(pattern, selector *ts.Node, target, block graph.Handle, current *scope) {
-	subject := selector
-	if subject != nil && subject.Kind() == "parenthesized_expression" {
-		if inner := children(subject); len(inner) == 1 {
-			subject = inner[0]
+// hasPatternLabel reports whether a switch body has a case with a pattern.
+func hasPatternLabel(body *ts.Node) bool {
+	if body == nil {
+		return false
+	}
+	for _, entry := range children(body) {
+		for _, part := range children(entry) {
+			if part.Kind() != "switch_label" {
+				continue
+			}
+			for _, value := range children(part) {
+				if value.Kind() == "pattern" {
+					return true
+				}
+			}
 		}
 	}
-	for _, inner := range children(pattern) {
-		if inner.Kind() != "record_pattern" {
-			creator.patternLocal(inner, block, current)
-			continue
-		}
-		if subject != nil {
-			creator.recordMatch(inner, creator.recordSubjectOf(subject, block, current), creator.text(inner), target, block, current)
-		} else {
-			creator.recordLocals(inner, block, current)
-		}
-	}
+	return false
 }
 
-// patternLocal declares the binding of a type pattern as a LOCAL of the block.
-func (creator *creator) patternLocal(inner *ts.Node, parent graph.Handle, current *scope) {
-	if inner.Kind() != "type_pattern" {
-		creator.unknown(inner, parent, current)
+// patternEntry lowers the statements of a case whose label is a pattern as javasrc2cpg does: an IF
+// on the match of the selector (the bindings are LOCALs at the start of the entry), around an IF on
+// the guard, if there is one, around the statements. In the colon form the variables the statements
+// declare belong to the whole switch block, so they are declared there, not in the entry.
+func (creator *creator) patternEntry(pattern, guard *ts.Node, subject *recordSubject, statements []*ts.Node, block graph.Handle, current *scope, rule bool) {
+	if !rule {
+		creator.declareLocals(statements, block, current)
+	}
+	entry := creator.block(pattern, block, current, "")
+	current.push()
+	defer current.pop()
+	matched := children(pattern)
+	if subject == nil || len(matched) != 1 {
+		creator.unknown(pattern, entry, current)
+		creator.statementList(statements, entry, current)
 		return
 	}
-	var typeNode *ts.Node
-	name := ""
-	for _, part := range children(inner) {
-		if part.Kind() == "identifier" {
-			name = creator.text(part)
-		} else {
-			typeNode = part
+	code := "if (" + creator.text(pattern) + ")"
+	test := creator.control(pattern, entry, current, "IF", code)
+	var condition graph.Handle
+	switch matched[0].Kind() {
+	case "record_pattern":
+		condition = creator.recordMatch(matched[0], *subject, creator.text(matched[0]), test, entry, current)
+	case "type_pattern":
+		var typeNode, nameNode *ts.Node
+		for _, part := range children(matched[0]) {
+			if part.Kind() == "identifier" {
+				nameNode = part
+			} else {
+				typeNode = part
+			}
 		}
+		if typeNode == nil || nameNode == nil {
+			condition = creator.unknown(matched[0], test, current)
+		} else {
+			check := subject.text + " instanceof " + creator.text(typeNode)
+			condition = creator.typeMatch(matched[0], typeNode, nameNode, *subject, check, creator.text(matched[0]), test, entry, current)
+		}
+	default:
+		condition = creator.unknown(matched[0], test, current)
 	}
-	if name != "" {
-		creator.local(inner, parent, current, name, creator.typeText(typeNode))
+	creator.edge(schema.Condition, test, condition)
+	body := creator.block(pattern, test, current, "")
+	if guard == nil {
+		creator.statementList(statements, body, current)
+		return
 	}
+	guardCode := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(creator.text(guard)), "when"))
+	check := creator.control(guard, body, current, "IF", "if ("+guardCode+")")
+	for _, expression := range children(guard) {
+		creator.edge(schema.Condition, check, creator.expression(expression, check, current))
+	}
+	inner := creator.block(guard, check, current, "")
+	creator.statementList(statements, inner, current)
 }
 
 func (creator *creator) tryStatement(node *ts.Node, parent graph.Handle, current *scope) {

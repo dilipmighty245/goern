@@ -373,20 +373,23 @@ func (creator *creator) instanceOf(node *ts.Node, parent graph.Handle, current *
 	if pattern := field(node, "pattern"); pattern != nil && pattern.Kind() == "record_pattern" {
 		return creator.recordInstanceOf(node, pattern, parent, current, code)
 	}
+	if name := field(node, "name"); name != nil && field(node, "right") != nil {
+		var localParent graph.Handle
+		if current != nil {
+			localParent = current.block
+		}
+		subject := creator.recordSubjectOf(field(node, "left"), localParent, current)
+		check := subject.text + " instanceof " + creator.text(field(node, "right"))
+		return creator.typeMatch(node, field(node, "right"), name, subject, check, code, parent, localParent, current)
+	}
 	call := creator.operator(node, parent, current, "<operator>.instanceOf", code, "boolean")
 	creator.argument(call, creator.expression(field(node, "left"), call, current), 1, "")
-	switch {
-	case field(node, "pattern") != nil:
+	if field(node, "pattern") != nil {
 		creator.argument(call, creator.unknown(field(node, "pattern"), call, current), 2, "")
-	default:
-		right := field(node, "right")
-		typeName := creator.typeText(right)
-		creator.argument(call, creator.typeRef(right, call, current, creator.text(right), typeName), 2, "")
-		if name := field(node, "name"); name != nil && current != nil && current.block != 0 {
-			// The binding of "x instanceof T v" is a LOCAL of the method's body block.
-			creator.local(name, current.block, current, creator.text(name), typeName)
-		}
+		return call
 	}
+	right := field(node, "right")
+	creator.argument(call, creator.typeRef(right, call, current, creator.text(right), creator.typeText(right)), 2, "")
 	return call
 }
 

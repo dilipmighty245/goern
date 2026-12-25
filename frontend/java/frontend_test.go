@@ -6,6 +6,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -1054,26 +1055,193 @@ class Sample {
 	}
 }
 
-func TestRecordPatternSameBindingInTwoCasesSharesLocal(tester *testing.T) {
+func TestRecordPatternSameBindingInTwoCasesHasOneLocalPerCase(tester *testing.T) {
 	store := parse(tester, `record Pt(int a, int b) {}
 class Sample {
     void s(Object x) {
         switch (x) {
-            case Pt(var a, var b) -> {}
-            case Pt(var a, var b) -> {}
+            case Pt(var a, var b) -> { a++; }
+            case Pt(var a, var b) -> { b++; }
             default -> {}
         }
     }
 }
 `)
-	count := 0
-	first, end := store.NodeRange(schema.Local)
+	parents := map[schema.NodeID]int{}
+	first, end := store.NodeRange(schema.Block)
 	for id := first; id < end; id++ {
-		if store.String(id, schema.Name) == "a" {
-			count++
+		cursor := store.Out(id, schema.AST)
+		for cursor.Next() {
+			if child := cursor.Node(); store.NodeKind(child) == schema.Local && store.String(child, schema.Name) == "a" {
+				parents[id]++
+			}
 		}
 	}
-	if count != 1 {
-		tester.Errorf("LOCAL a created %d times, want once", count)
+	if len(parents) != 2 {
+		tester.Errorf("want the binding a as a LOCAL of two different case blocks, got parents %v", parents)
+	}
+	for parent, count := range parents {
+		if count != 1 {
+			tester.Errorf("case block %d holds LOCAL a %d times, want once", parent, count)
+		}
+	}
+}
+
+func controlStructures(store *graph.Graph, kind string) []schema.NodeID {
+	var found []schema.NodeID
+	first, end := store.NodeRange(schema.ControlStructure)
+	for id := first; id < end; id++ {
+		if store.String(id, schema.ControlStructureType) == kind {
+			found = append(found, id)
+		}
+	}
+	return found
+}
+
+func TestTypePatternInstanceofBindsTheValue(tester *testing.T) {
+	store := parse(tester, `class Sample {
+    int f(Object o) {
+        if (o instanceof String s && s.length() > 0) { return s.length(); }
+        return 0;
+    }
+}
+`)
+	if len(callsNamed(store, "<operator>.logicalAnd")) < 2 {
+		tester.Error("want the type pattern lowered to logicalAnd(instanceOf, { s = (String) o; true })")
+	}
+	var bound bool
+	for _, assignment := range callsNamed(store, "<operator>.assignment") {
+		args := arguments(store, assignment)
+		if store.NodeKind(args[1]) == schema.Identifier && store.String(args[1], schema.Name) == "s" {
+			bound = store.NodeKind(args[2]) == schema.Call && store.String(args[2], schema.Name) == "<operator>.cast"
+		}
+	}
+	if !bound {
+		tester.Error("s must be assigned from o cast to String")
+	}
+	if localNames(store)["s"] != "java.lang.String" {
+		tester.Errorf("LOCALs: %v", localNames(store))
+	}
+	checkInvariants(tester, store)
+}
+
+func TestSwitchTypePatternWithGuardIsNestedIfs(tester *testing.T) {
+	store := parse(tester, `class Sample {
+    int f(Object o) {
+        switch (o) {
+            case String s when s.isEmpty() -> { return 1; }
+            case Integer n -> { return n; }
+            default -> { return 0; }
+        }
+    }
+}
+`)
+	ifs := controlStructures(store, "IF")
+	if len(ifs) != 3 {
+		tester.Fatalf("want an IF per pattern case plus one for the guard, got %d", len(ifs))
+	}
+	targets := 0
+	first, end := store.NodeRange(schema.JumpTarget)
+	for id := first; id < end; id++ {
+		targets++
+		if cursor := store.Out(id, schema.AST); cursor.Next() {
+			tester.Errorf("JUMP_TARGET %q must not hold the match or the guard", store.String(id, schema.Code))
+		}
+	}
+	if targets != 3 {
+		tester.Errorf("JUMP_TARGETs: got %d want 3", targets)
+	}
+	locals := localNames(store)
+	if locals["s"] != "java.lang.String" || locals["n"] != "java.lang.Integer" {
+		tester.Errorf("LOCALs: %v", locals)
+	}
+	checkInvariants(tester, store)
+}
+
+func TestColonPatternCaseLocalsStayVisibleToLaterCases(tester *testing.T) {
+	store := parse(tester, `class Sample {
+    int m(Object o) {
+        switch (o) {
+            case String s: int k = 1; System.out.println(k); break;
+            case Integer i: k = i; System.out.println(k); break;
+            default: k = 2; System.out.println(k);
+        }
+        return 0;
+    }
+}
+`)
+	count := 0
+	typed := true
+	first, end := store.NodeRange(schema.Identifier)
+	for id := first; id < end; id++ {
+		if store.String(id, schema.Name) == "k" {
+			count++
+			typed = typed && store.String(id, schema.TypeFullName) == "int"
+		}
+	}
+	if count == 0 || !typed {
+		tester.Errorf("k identifiers: %d, all typed int: %v (later cases must see the declaration of the first)", count, typed)
+	}
+	locals := 0
+	first, end = store.NodeRange(schema.Local)
+	for id := first; id < end; id++ {
+		if store.String(id, schema.Name) == "k" {
+			locals++
+		}
+	}
+	if locals != 1 {
+		tester.Errorf("LOCAL k declared %d times, want once", locals)
+	}
+	checkInvariants(tester, store)
+}
+
+func TestPatternSwitchEvaluatesItsSelectorOnce(tester *testing.T) {
+	store := parse(tester, `class Sample {
+    Object foo() { return null; }
+    void m() {
+        switch (foo()) {
+            case String s -> s.length();
+            case Integer i -> i.intValue();
+            default -> {}
+        }
+    }
+}
+`)
+	if got := len(callsNamed(store, "foo")); got != 1 {
+		tester.Errorf("the selector foo() appears in %d calls, want 1", got)
+	}
+	if got := localNames(store)["$obj0"]; got != "java.lang.Object" || len(localNames(store)) < 3 {
+		tester.Errorf("one temporary for the selector, LOCALs: %v", localNames(store))
+	}
+	for name := range localNames(store) {
+		if name == "$obj1" {
+			tester.Error("every case must read the same temporary, not make its own")
+		}
+	}
+	checkInvariants(tester, store)
+}
+
+func TestPatternCodeText(tester *testing.T) {
+	store := parse(tester, `class Sample {
+    boolean f(Object o) { return o instanceof String s; }
+    void g(Object o) {
+        switch (o) {
+            case Long l when l > 1 -> {}
+            default -> {}
+        }
+    }
+}
+`)
+	var texts []string
+	for _, call := range callsNamed(store, "<operator>.instanceOf") {
+		texts = append(texts, store.String(call, schema.Code))
+	}
+	if !slices.Contains(texts, "o instanceof String") || !slices.Contains(texts, "o instanceof Long") {
+		tester.Errorf("instanceOf code: %v", texts)
+	}
+	for _, id := range controlStructures(store, "IF") {
+		if strings.Contains(store.String(id, schema.Code), "when") {
+			tester.Errorf("guard IF code keeps the keyword: %q", store.String(id, schema.Code))
+		}
 	}
 }

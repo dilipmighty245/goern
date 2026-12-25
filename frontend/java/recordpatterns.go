@@ -28,6 +28,9 @@ type scopedBinding struct{ name, typeName string }
 type recordSubject struct {
 	first, ref func(parent graph.Handle) graph.Handle
 	typeName   string
+	// text is the source text of the matched expression; temporary is the name of the LOCAL that
+	// holds its value when it is not a plain name.
+	text, temporary string
 }
 
 // recordMatch lowers `value instanceof R(c1, c2)` or a `case R(c1, c2)` label as javasrc2cpg does:
@@ -38,28 +41,65 @@ type recordSubject struct {
 func (creator *creator) recordMatch(pattern *ts.Node, subject recordSubject, code string, parent graph.Handle, localParent graph.Handle, current *scope) graph.Handle {
 	var plan recordPlan
 	creator.planRecord(pattern, subject, localParent, current, &plan, true)
+	return creator.assembleMatch(pattern, &plan, code, parent, current)
+}
+
+// typeMatch lowers `value instanceof T name` and `case T name` the same way: the type check, then a
+// block that assigns the value, cast to T, to the binding.
+func (creator *creator) typeMatch(native, typeNode, nameNode *ts.Node, subject recordSubject, checkCode, code string, parent graph.Handle, localParent graph.Handle, current *scope) graph.Handle {
+	var plan recordPlan
+	typeName := creator.typeText(typeNode)
+	name := creator.text(nameNode)
+	first := subject.first
+	plan.checks = append(plan.checks, func(parent graph.Handle) graph.Handle {
+		call := creator.operator(native, parent, current, "<operator>.instanceOf", checkCode, "boolean")
+		creator.argument(call, first(call), 1, "")
+		creator.argument(call, creator.typeRef(typeNode, call, current, creator.text(typeNode), typeName), 2, "")
+		return call
+	})
+	creator.patternLocalNode(nameNode, localParent, current, name, typeName, &plan, true)
+	plan.binds = append(plan.binds, func(parent graph.Handle) graph.Handle {
+		assignment := creator.operator(nameNode, parent, current, "<operator>.assignment", name+" = ("+typeName+")", typeName)
+		creator.argument(assignment, creator.identifier(nameNode, assignment, current, name, typeName), 1, "")
+		value := func(parent graph.Handle) graph.Handle {
+			if subject.typeName == typeName {
+				return subject.ref(parent)
+			}
+			cast := creator.operator(typeNode, parent, current, "<operator>.cast", "("+typeName+")", typeName)
+			creator.argument(cast, creator.typeRef(typeNode, cast, current, typeName, typeName), 1, "")
+			creator.argument(cast, subject.ref(cast), 2, "")
+			return cast
+		}
+		creator.argument(assignment, value(assignment), 2, "")
+		return assignment
+	})
+	return creator.assembleMatch(native, &plan, code, parent, current)
+}
+
+// assembleMatch builds the logical-and of the plan's checks and its assignment block.
+func (creator *creator) assembleMatch(native *ts.Node, plan *recordPlan, code string, parent graph.Handle, current *scope) graph.Handle {
 	if len(plan.checks) == 0 {
-		return creator.unknown(pattern, parent, current)
+		return creator.unknown(native, parent, current)
 	}
-	top := creator.operator(pattern, parent, current, "<operator>.logicalAnd", code, "boolean")
+	top := creator.operator(native, parent, current, "<operator>.logicalAnd", code, "boolean")
 	var fold func(count int, parent graph.Handle) graph.Handle
 	fold = func(count int, parent graph.Handle) graph.Handle {
 		if count == 0 {
 			return plan.checks[0](parent)
 		}
-		both := creator.operator(pattern, parent, current, "<operator>.logicalAnd", "", "boolean")
+		both := creator.operator(native, parent, current, "<operator>.logicalAnd", "", "boolean")
 		creator.argument(both, fold(count-1, both), 1, "")
 		creator.argument(both, plan.checks[count](both), 2, "")
 		return both
 	}
 	creator.argument(top, fold(len(plan.checks)-1, top), 1, "")
-	assignments := creator.block(pattern, top, current, "")
+	assignments := creator.block(native, top, current, "")
 	for _, bind := range plan.binds {
 		bind(assignments)
 	}
 	creator.literal(nil, assignments, current, "true", "boolean")
 	creator.argument(top, assignments, 2, "")
-	creator.declareBindings(&plan, current)
+	creator.declareBindings(plan, current)
 	return top
 }
 
@@ -94,17 +134,6 @@ func (creator *creator) patternLocalNode(native *ts.Node, localParent graph.Hand
 type patternKey struct {
 	parent         graph.Handle
 	name, typeName string
-}
-
-// recordLocals declares the bindings of a record pattern without matching it, for a pattern whose
-// value cannot be referred to again (a switch over an expression that is not a name).
-func (creator *creator) recordLocals(pattern *ts.Node, localParent graph.Handle, current *scope) {
-	if localParent == 0 {
-		return
-	}
-	var plan recordPlan
-	creator.planRecord(pattern, recordSubject{typeName: "ANY"}, localParent, current, &plan, false)
-	creator.declareBindings(&plan, current)
 }
 
 // recordTypeName is the full name of the type a record pattern names. Its name is a plain identifier
@@ -238,7 +267,7 @@ func (creator *creator) componentBinding(component *ts.Node, declared string) (t
 // recordSubjectOf is the subject of a match against the value of expression: a name is referred to
 // again by name; any other expression is evaluated once into a temporary.
 func (creator *creator) recordSubjectOf(expression *ts.Node, localParent graph.Handle, current *scope) recordSubject {
-	subject := recordSubject{typeName: "ANY"}
+	subject := recordSubject{typeName: "ANY", text: creator.text(expression)}
 	if expression.Kind() == "identifier" {
 		name := creator.text(expression)
 		subject.first = func(parent graph.Handle) graph.Handle {
@@ -254,6 +283,7 @@ func (creator *creator) recordSubjectOf(expression *ts.Node, localParent graph.H
 	temporary := "$obj" + strconv.Itoa(creator.patternTemps)
 	creator.patternTemps++
 	subject.typeName = "java.lang.Object"
+	subject.temporary = temporary
 	if localParent != 0 {
 		var none recordPlan
 		creator.patternLocalNode(expression, localParent, current, temporary, subject.typeName, &none, false)
