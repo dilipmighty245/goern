@@ -22,7 +22,7 @@ import (
 // Joern's Android overlay, and SpringExpressionLanguageInjection needs annotations: the frontend
 // now creates ANNOTATION nodes (frontend/java/annotations.go), but the bundle is not ported yet.
 var javaCatalog = []Rule{
-	{ID: "java.call-to-exec", Name: "Dangerous function java.lang.Runtime.exec used", Description: "A call to java.lang.Runtime.exec could result in a potential remote code execution. Joern's own query, cpg.method(\"java.lang.Runtime.exec\").callIn, matches a method name against a full name and finds nothing (checked against v4.0.690); this rule flags the calls it means.", CWE: "CWE-78", Language: "java", Tags: []string{"badfn", "default"}},
+	{ID: "java.call-to-exec", Name: "Dangerous function java.lang.Runtime.exec used", Description: "A call to java.lang.Runtime.exec could result in a potential remote code execution. Joern's query originally matched the method by its bare full name and found nothing; upstream fixed that to match the full name with its signature, and this rule flags the same calls.", CWE: "CWE-78", Language: "java", Tags: []string{"badfn", "default"}},
 	{ID: "java.sql-injection", Name: "SQL injection: a parameter is used in an insecure database API call", Description: "A parameter of a Spring handler (a method returning ModelAndView) reaches the first parameter of a method named query.", CWE: "CWE-89", Language: "java", Tags: []string{"sqlInjection", "default"}},
 	{ID: "java.xss-servlet", Name: "Reflected cross-site scripting: servlet returns HTTP input in the response", Description: "The result of HttpServletRequest.getParameter reaches PrintWriter.println on the writer of an HttpServletResponse.", CWE: "CWE-79", Language: "java", Tags: []string{"xss", "default"}},
 	{ID: "java.ineffective-certificate-check", Name: "Ineffective certificate validation: the validation result is always positive", Description: "A certificate validation method (HostnameVerifier.verify, X509ExtendedTrustManager.check*Trusted) consists of a prologue copying arguments to locals followed by a return.", CWE: "CWE-295", Language: "java", Tags: []string{"badimpl", "default"}},
@@ -267,8 +267,8 @@ func javaCrossSiteScripting(ctx context.Context, store *graph.Graph, options Opt
 }
 
 // javaCertificateChecks is Joern's certChecks: the validators named there, with their signatures,
-// whose first statement after the prologue (arguments copied into locals) is a return, or the
-// literal 1 followed by one. The query reads the control flow graph, as Joern does.
+// whose first statement after the prologue (arguments copied into locals) is a return in a void
+// method, or the literal true (1 in bytecode) followed by one. The query reads the control flow graph, as Joern does.
 func javaCertificateChecks(ctx context.Context, store *graph.Graph, flag func(string, schema.NodeID)) error {
 	validators := map[string][]string{
 		"verify":             {"boolean(java.lang.String,javax.net.ssl.SSLSession)"},
@@ -347,9 +347,11 @@ func javaCertificateChecks(ctx context.Context, store *graph.Graph, flag func(st
 		}
 		switch store.NodeKind(node) {
 		case schema.Return:
-			flag("java.ineffective-certificate-check", node)
+			if strings.HasPrefix(store.String(method, schema.Signature), "void(") {
+				flag("java.ineffective-certificate-check", node)
+			}
 		case schema.Literal:
-			if store.String(node, schema.Code) != "1" {
+			if code := store.String(node, schema.Code); code != "1" && code != "true" {
 				continue
 			}
 			all := true

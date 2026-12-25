@@ -150,3 +150,54 @@ public class V {
 		tester.Fatalf("findings on lines %v: %+v", got, report.Findings)
 	}
 }
+
+func certificateFindings(tester *testing.T, source string) []uint32 {
+	tester.Helper()
+	report := scanJava(tester, map[string]string{"V.java": `import javax.net.ssl.SSLEngine;
+import javax.net.ssl.SSLSession;
+import java.security.cert.X509Certificate;
+import java.net.Socket;
+` + source}, scan.Options{})
+	return rulesOf(report, "java.ineffective-certificate-check")
+}
+
+func TestJavaCertificateChecksAllOverloads(tester *testing.T) {
+	got := certificateFindings(tester, `class EngineTrust {
+    public void checkClientTrusted(X509Certificate[] chain, String type, SSLEngine engine) { return; }
+    public void checkServerTrusted(X509Certificate[] chain, String type, SSLEngine engine) { return; }
+}
+class SocketTrust {
+    public void checkClientTrusted(X509Certificate[] chain, String type, Socket socket) { return; }
+    public void checkServerTrusted(X509Certificate[] chain, String type, Socket socket) { return; }
+}
+`)
+	if len(got) != 4 {
+		tester.Fatalf("findings on lines %v, want 4", got)
+	}
+}
+
+func TestJavaCertificateChecksHostnameVerifierReturningTrue(tester *testing.T) {
+	got := certificateFindings(tester, `class TrueVerifier {
+    public boolean verify(String hostname, SSLSession session) { return true; }
+}
+`)
+	if len(got) != 1 {
+		tester.Fatalf("a verifier that always returns true: findings on lines %v, want 1", got)
+	}
+}
+
+func TestJavaCertificateChecksIgnoreFalseAndConditional(tester *testing.T) {
+	got := certificateFindings(tester, `class FalseVerifier {
+    public boolean verify(String hostname, SSLSession session) { return false; }
+}
+class ConditionalTrust {
+    public void checkServerTrusted(X509Certificate[] chain, String type, SSLEngine engine) {
+        if (engine != null) { return; }
+        throw new IllegalArgumentException();
+    }
+}
+`)
+	if len(got) != 0 {
+		tester.Fatalf("findings on lines %v, want none", got)
+	}
+}
