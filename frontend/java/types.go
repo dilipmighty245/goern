@@ -42,6 +42,7 @@ type methodInfo struct {
 	fullName, signature, ret string
 	params                   int
 	static                   bool
+	variadic                 bool
 }
 
 // typeInfo is what the prepass knows of a type declared in the file.
@@ -198,7 +199,8 @@ func (creator *creator) buildInfo(node, body *ts.Node, name, full string) *typeI
 				name := creator.text(field(member, "name"))
 				static := hasModifier(creator, member, "static")
 				info.methods[name] = append(info.methods[name], methodInfo{
-					fullName: header.fullName, signature: header.signature, ret: header.ret, params: len(header.params), static: static})
+					fullName: header.fullName, signature: header.signature, ret: header.ret, params: len(header.params), static: static,
+					variadic: len(header.params) > 0 && header.params[len(header.params)-1].varargs})
 			case "constructor_declaration":
 				header := creator.constructorHeader(member, full)
 				info.methods["<init>"] = append(info.methods["<init>"], methodInfo{

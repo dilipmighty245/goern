@@ -37,7 +37,7 @@ need a test before they count as gaps. Each item gets a failing test first.
 | J1 | `FILENAME` on `<clinit>` (static initialiser method) | **no gap**: every goern node already carries `FILENAME`; regression test `TestStaticInitializerHasFilename` added 2026-12-25 |
 | J2 | `INHERITS_FROM` to library bases (`java.lang.Object`, `Enum`, `Exception`, `Runnable`) | **done 2026-12-25**: `passes/inherits.go` resolves a base to the external stub of exactly that full name when no analysed class matches; tests in `passes/inherits_test.go` |
 | J3 | `Type.member` after a static wildcard import must not become a field of an unresolved wildcard | **done 2026-12-25**: the qualifier case already held; an unknown name after a single static import or one static wildcard is now a static field access on the imported class (`name()` in `frontend/java/expressions.go`); a type-like qualifier is left alone |
-| J4 | Deterministic return type for unresolved overloaded calls | open (check) |
+| J4 | Deterministic return type for unresolved overloaded calls | **done 2026-12-25**: an unqualified call that matches several same-arity overloads (varargs included) takes the declared return type when every candidate in the innermost declaring type and its analysed supertypes agrees and the type is concrete, else `ANY` (`agreedReturnType` in `frontend/java/expressions.go`); the signature stays unresolved |
 | J5 | Java scan rules: `Runtime.exec` call match, certificate-check false results | open (check) |
 | J6 | `yield` is still `UNKNOWN`; verify Joern's behaviour before lowering it | open |
 | J7 | Implicit `Object` base for anonymous classes, lambdas and enum-constant bodies | open (check) |

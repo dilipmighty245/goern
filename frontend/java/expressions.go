@@ -471,6 +471,7 @@ func (creator *creator) methodInvocation(node *ts.Node, parent graph.Handle, cur
 	found := false
 	dispatch := "dynamic"
 	var receiver func(call graph.Handle) graph.Handle
+	imported := ""
 	switch {
 	case object == nil:
 		// Unqualified: a method of the enclosing types, called on this.
@@ -480,7 +481,6 @@ func (creator *creator) methodInvocation(node *ts.Node, parent graph.Handle, cur
 				resolved, found, namespace = method, true, info.fullName
 			}
 		}
-		imported := ""
 		if !found {
 			namespace = creator.thisType(current)
 			if imported = creator.staticallyImported(name); imported != "" {
@@ -539,10 +539,53 @@ func (creator *creator) methodInvocation(node *ts.Node, parent graph.Handle, cur
 	typeName := "ANY"
 	if found {
 		signature, typeName = resolved.signature, resolved.ret
+	} else if object == nil && imported == "" {
+		typeName = creator.agreedReturnType(name, count)
 	}
 	creator.finishCall(call, namespace+"."+name+":"+signature, signature, typeName, dispatch)
 	creator.arguments(arguments, call, current, 1)
 	return call
+}
+
+// agreedReturnType is the return type of an unqualified call that matches several overloads: the
+// declared return type when every overload that could take the arguments declares the same
+// resolvable one, else "ANY". Candidates come from the innermost enclosing type that declares a
+// method of that name and from its analysed supertypes, in a fixed order, because Java does not
+// look at outer types once an inner type has such a member.
+func (creator *creator) agreedReturnType(name string, count int) string {
+	for i := len(creator.typeStack) - 1; i >= 0; i-- {
+		var candidates []methodInfo
+		seen := make(map[*typeInfo]bool)
+		for info := creator.typeStack[i].info; info != nil && !seen[info]; info = creator.byName[info.super] {
+			seen[info] = true
+			candidates = append(candidates, info.methods[name]...)
+		}
+		if len(candidates) == 0 {
+			continue
+		}
+		agreed := ""
+		for _, method := range candidates {
+			if method.params != count && !(method.variadic && count >= method.params-1) {
+				continue
+			}
+			if !creator.resolvableType(method.ret) || (agreed != "" && agreed != method.ret) {
+				return "ANY"
+			}
+			agreed = method.ret
+		}
+		if agreed == "" {
+			return "ANY"
+		}
+		return agreed
+	}
+	return "ANY"
+}
+
+// resolvableType reports whether a declared return type names a concrete type: a primitive, an
+// array of one, a qualified name or a type declared in this file; not a type variable or "ANY".
+func (creator *creator) resolvableType(typeName string) bool {
+	typeName = strings.TrimSuffix(typeName, "[]")
+	return isPrimitive(typeName) || strings.Contains(typeName, ".") || creator.byName[typeName] != nil
 }
 
 // isTypeReference reports whether an identifier names a type rather than a

@@ -742,3 +742,62 @@ public class Sample {
 		tester.Fatal("a singly statically imported field should be a field of the imported class")
 	}
 }
+
+func callTypes(store *graph.Graph, name string) []string {
+	var types []string
+	for _, id := range named(store, schema.Call, name) {
+		types = append(types, store.String(id, schema.TypeFullName))
+	}
+	return types
+}
+
+func TestOverloadsOfOneArityAgreeOnReturnType(tester *testing.T) {
+	store := parse(tester, `class Sample {
+    String add(Object json, String path, Object data) { return null; }
+    String add(String json, String path, Object data) { return null; }
+    Integer add(Object json, String path, Object data, boolean flag) { return null; }
+    int run(Object json) {
+        return add(json, "p", json).length();
+    }
+}
+`)
+	got := callTypes(store, "add")
+	if len(got) != 1 || got[0] != "java.lang.String" {
+		tester.Fatalf("add(..) TYPE_FULL_NAME: got %v want [java.lang.String]", got)
+	}
+	for _, id := range named(store, schema.Call, "length") {
+		if full := store.String(id, schema.MethodFullName); full != "java.lang.String.length:<unresolvedSignature>(0)" {
+			tester.Errorf("length METHOD_FULL_NAME: got %q", full)
+		}
+	}
+}
+
+func TestOverloadsOfOneArityDisagreeOnReturnType(tester *testing.T) {
+	store := parse(tester, `class Sample {
+    String add(Object json, String path) { return null; }
+    Integer add(String json, String path) { return null; }
+    void run(Object json) {
+        add(json, "p");
+    }
+}
+`)
+	got := callTypes(store, "add")
+	if len(got) != 1 || got[0] != "ANY" {
+		tester.Fatalf("add(..) TYPE_FULL_NAME: got %v want [ANY]", got)
+	}
+}
+
+func TestOverloadReturnTypeIsStableAcrossParses(tester *testing.T) {
+	source := `class Sample {
+    String add(Object a, String b) { return null; }
+    String add(String a, String b) { return null; }
+    void run(Object a) { add(a, "x").trim(); }
+}
+`
+	first := callTypes(parse(tester, source), "trim")
+	for i := 0; i < 10; i++ {
+		if again := callTypes(parse(tester, source), "trim"); len(again) != len(first) || (len(first) > 0 && again[0] != first[0]) {
+			tester.Fatalf("parse %d: trim TYPE_FULL_NAME %v differs from %v", i, again, first)
+		}
+	}
+}
