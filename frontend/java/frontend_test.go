@@ -801,3 +801,51 @@ func TestOverloadReturnTypeIsStableAcrossParses(tester *testing.T) {
 		}
 	}
 }
+
+func inheritsFromTypeRefs(store *graph.Graph, declaration schema.NodeID) []string {
+	var bases []string
+	cursor := store.Out(declaration, schema.AST)
+	for cursor.Next() {
+		child := cursor.Node()
+		if store.NodeKind(child) == schema.TypeRef && store.String(child, schema.ParserTypeName) == "inherits_from" {
+			bases = append(bases, store.String(child, schema.TypeFullName))
+		}
+	}
+	return bases
+}
+
+func TestAnonymousAndConstantBodyBases(tester *testing.T) {
+	store := parse(tester, `class Sample {
+    Runnable first = new Runnable() { public void run() {} };
+    Object second = new Object() { };
+    enum Mode {
+        FAST { void go() {} },
+        SLOW;
+        void go() {}
+    }
+    Runnable third = () -> {};
+}
+`)
+	want := map[string]string{
+		"Runnable$0":    "java.lang.Runnable",
+		"Object$1":      "java.lang.Object",
+		"Mode":          "java.lang.Enum",
+		"Sample$Mode$0": "Sample$Mode",
+		"<lambda>0":     "java.lang.Object",
+	}
+	first, end := store.NodeRange(schema.TypeDecl)
+	seen := map[string][]string{}
+	for id := first; id < end; id++ {
+		seen[store.String(id, schema.Name)] = inheritsFromTypeRefs(store, id)
+	}
+	for name, base := range want {
+		got, ok := seen[name]
+		if !ok {
+			tester.Errorf("no TYPE_DECL named %s", name)
+			continue
+		}
+		if len(got) != 1 || got[0] != base {
+			tester.Errorf("%s inherits_from: got %v want [%s]", name, got, base)
+		}
+	}
+}
