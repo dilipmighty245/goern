@@ -640,3 +640,105 @@ func TestEnumWithManyConstantsIsParsed(tester *testing.T) {
 		tester.Fatalf("%d members for %d enum constants", end-first, constants)
 	}
 }
+
+func TestStaticInitializerHasFilename(tester *testing.T) {
+	store := parse(tester, "class Sample { static int counter = 1; static { counter++; } }\nenum Kind { A }\n")
+	initializers := named(store, schema.Method, "<clinit>")
+	if len(initializers) != 2 {
+		tester.Fatalf("<clinit> methods: got %d want 2", len(initializers))
+	}
+	for _, initializer := range initializers {
+		if got := store.String(initializer, schema.Filename); got != "Sample.java" {
+			tester.Errorf("<clinit> %s FILENAME: got %q want Sample.java", store.String(initializer, schema.FullName), got)
+		}
+	}
+}
+
+func typeRefNames(store *graph.Graph) []string {
+	var names []string
+	first, end := store.NodeRange(schema.TypeRef)
+	for id := first; id < end; id++ {
+		names = append(names, store.String(id, schema.TypeFullName))
+	}
+	return names
+}
+
+func TestStaticWildcardImportDoesNotCaptureTypeQualifier(tester *testing.T) {
+	store := parse(tester, `package repro;
+
+import static org.example.Helpers.*;
+
+public class Sample {
+    public void report(int value) {
+        int doubled = value * 2;
+        System.out.println(doubled);
+    }
+}
+`)
+	for _, name := range typeRefNames(store) {
+		if name == "org.example.Helpers" {
+			tester.Errorf("System was read as a field of the wildcard-imported class: TYPE_REF %s", name)
+		}
+	}
+	for _, id := range named(store, schema.Identifier, "System") {
+		if got := store.String(id, schema.TypeFullName); got != "java.lang.System" {
+			tester.Errorf("System TYPE_FULL_NAME: got %q want java.lang.System", got)
+		}
+	}
+	for _, id := range named(store, schema.FieldIdentifier, "System") {
+		tester.Errorf("System became a FIELD_IDENTIFIER %d", id)
+	}
+}
+
+func TestStaticWildcardImportStillGuessesUnknownName(tester *testing.T) {
+	store := parse(tester, `package repro;
+
+import static org.example.Helpers.*;
+
+public class Sample {
+    public int report() {
+        return FOO;
+    }
+}
+`)
+	if len(named(store, schema.FieldIdentifier, "FOO")) != 1 {
+		tester.Fatalf("an unknown name after a static wildcard import should be a field of the imported class; refs=%v", typeRefNames(store))
+	}
+}
+
+func TestStaticWildcardImportKeepsUnresolvedTypeQualifier(tester *testing.T) {
+	store := parse(tester, `package repro;
+
+import static org.example.Helpers.*;
+
+public class Sample {
+    public void report() {
+        Missing.run();
+        int before = Missing.count;
+        int size = LIMIT.size;
+    }
+}
+`)
+	if len(named(store, schema.FieldIdentifier, "Missing")) != 0 {
+		tester.Error("Missing in Missing.run() or Missing.count was guessed as a statically imported field")
+	}
+	if len(named(store, schema.FieldIdentifier, "LIMIT")) != 1 {
+		tester.Error("an all-upper-case name used as the object of a field access should still be a statically imported field")
+	}
+}
+
+func TestSingleStaticImportOfFieldIsFieldAccess(tester *testing.T) {
+	store := parse(tester, `package repro;
+
+import static org.example.Limits.MAX;
+
+public class Sample {
+    public int report() {
+        return MAX;
+    }
+}
+`)
+	if len(named(store, schema.FieldIdentifier, "MAX")) != 1 {
+		tester.Fatal("a singly statically imported field should be a field of the imported class")
+	}
+}

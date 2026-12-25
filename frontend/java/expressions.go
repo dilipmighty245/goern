@@ -266,7 +266,25 @@ func (creator *creator) name(node *ts.Node, parent graph.Handle, current *scope)
 	if full, ok := creator.isTypeName(name); ok {
 		return creator.identifier(node, parent, current, name, full)
 	}
+	if class := creator.staticallyImported(name); class != "" && class != "<unresolvedNamespace>" && !isTypeQualifier(node, name) {
+		return creator.fieldAccessOf(node, parent, current, class[strings.LastIndexByte(class, '.')+1:], class, name, "ANY")
+	}
 	return creator.identifier(node, parent, current, name, "ANY")
+}
+
+// isTypeQualifier reports whether the name is the object of a field access or method call and reads
+// like a type (not an all-upper-case constant), so that an unresolved `Helper` in `Helper.run()` is
+// not taken for a statically imported field.
+func isTypeQualifier(node *ts.Node, name string) bool {
+	parent := node.Parent()
+	if parent == nil || (parent.Kind() != "field_access" && parent.Kind() != "method_invocation") {
+		return false
+	}
+	object := field(parent, "object")
+	if object == nil || object.StartByte() != node.StartByte() || object.EndByte() != node.EndByte() {
+		return false
+	}
+	return name != strings.ToUpper(name)
 }
 
 // fieldAccessOf is object.field where the object is an identifier created here.
