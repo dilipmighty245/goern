@@ -1,0 +1,20 @@
+# Credentials
+token
+*.token
+.env
+
+# Build output
+bin/
+__pycache__/
+
+# Local scan outputs and corpora
+run-out/
+temp/
+results.json
+readvalues.json
+flows.json
+
+# Session notes and local-only reports
+plan.md
+prompt.md
+evaluation/log4shell-goern.md

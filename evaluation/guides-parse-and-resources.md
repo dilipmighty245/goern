@@ -19,7 +19,7 @@ comparable with `log4shell-goern.md`. Peak RSS comes from `/usr/bin/time -l`. CP
 | Source to sink flow (`reachableBy`) | Yes | `goern query flows` |
 | `dependencyFlowReport.sc` report | Yes | `goern report` |
 | Guide Case 1 (crud repo, `LOGGER.warn`) | Reproduced exactly | SOURCES 5, SINK_CALLS 1, SINK_ARGS 2, REACHABLE 1 |
-| Guide Case 2 (module-capacity transitive) | Not re-run | Existing coverage in `log4shell-goern.md` |
+| Guide Case 2 (a transitive module transitive) | Not re-run | Existing coverage in the Log4Shell evaluation |
 | OpenGrep taint-mode rules | Partly | `goern opengrep scan`, a fixed subset of the pattern language |
 | OpenGrep `search`-mode call-graph rules (5 of the 10 in the guide) | **No** | Rejected by `goern opengrep`; not needed for the Log4Shell workflow |
 | C# repo | **No** | No C# frontend (go, python, c, cpp, java, javascript, typescript only) |
@@ -93,10 +93,10 @@ Not used here. See `docs/opengrep.md` for the supported pattern subset.
 | query flows | crud | | <0.01 | <0.01 | 8.8 |
 | report | crud (with `--deps`) | | <0.01 | <0.01 | 9.0 |
 | parse | tia-plus (Python, 121 files) | 101,358 | 0.35 | 0.32 | 66.7 |
-| parse | ensemble-stitching (JavaScript, 107 files) | 140,511 | 0.34 | 0.31 | 77.0 |
-| parse | ensemble-assessment-service (Java, 3,476 files) | 2,494,484 | 14.09 | 13.55 | 1,270.5 |
+| parse | JavaScript project (JavaScript, 107 files) | 140,511 | 0.34 | 0.31 | 77.0 |
+| parse | medium Java project (Java, 3,476 files) | 2,494,484 | 14.09 | 13.55 | 1,270.5 |
 | report | same CPG (no `--deps`) | | 1.20 | 1.19 | 766.2 |
-| parse | ensemble-rest-provider (Java, 6,988 files) | 6,041,238 | 48.08 | 47.26 | 3,493.0 |
+| parse | large Java project (Java, 6,988 files) | 6,041,238 | 48.08 | 47.26 | 3,493.0 |
 | report | same CPG (no `--deps`) | | 2.38 | 2.37 | 1,554.3 |
 
 Compared with the guides' own tables (different machines, tools and rules, so read as an order of
