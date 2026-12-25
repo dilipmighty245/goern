@@ -537,7 +537,7 @@ func (creator *creator) switchLowering(node *ts.Node, parent graph.Handle, curre
 			var statements []*ts.Node
 			for _, part := range children(entry) {
 				if part.Kind() == "switch_label" {
-					creator.switchLabel(part, block, current, false)
+					creator.switchLabel(part, selector, block, current, false)
 				} else {
 					statements = append(statements, part)
 				}
@@ -547,7 +547,7 @@ func (creator *creator) switchLowering(node *ts.Node, parent graph.Handle, curre
 			var statements []*ts.Node
 			for _, part := range children(entry) {
 				if part.Kind() == "switch_label" {
-					creator.switchLabel(part, block, current, true)
+					creator.switchLabel(part, selector, block, current, true)
 				} else {
 					statements = append(statements, part)
 				}
@@ -563,7 +563,7 @@ func (creator *creator) switchLowering(node *ts.Node, parent graph.Handle, curre
 // switchLabel lowers one label. The last JUMP_TARGET of the label of an arrow rule
 // ("case 1, 2 -> ...") has the parser type switch_rule: the rule ends there, with no
 // fall-through into the next one.
-func (creator *creator) switchLabel(label *ts.Node, block graph.Handle, current *scope, rule bool) {
+func (creator *creator) switchLabel(label, selector *ts.Node, block graph.Handle, current *scope, rule bool) {
 	var values []*ts.Node
 	var guard *ts.Node
 	isDefault := true
@@ -595,7 +595,7 @@ func (creator *creator) switchLabel(label *ts.Node, block graph.Handle, current 
 		creator.string(target, schema.Name, "case")
 		creator.string(target, schema.ParserTypeName, kind)
 		if value.Kind() == "pattern" {
-			creator.patternLocal(value, block, current)
+			creator.casePattern(value, selector, target, block, current)
 			if guard != nil {
 				for _, expression := range children(guard) {
 					creator.expression(expression, target, current)
@@ -607,25 +607,46 @@ func (creator *creator) switchLabel(label *ts.Node, block graph.Handle, current 
 	}
 }
 
-// patternLocal declares the binding of a type pattern as a LOCAL of the block.
-func (creator *creator) patternLocal(pattern *ts.Node, parent graph.Handle, current *scope) {
+// casePattern lowers the pattern of a case label. A record pattern is matched under the label's
+// JUMP_TARGET, like the guard, against the selector (a name, or an expression evaluated into a
+// temporary); a type pattern declares its binding only.
+func (creator *creator) casePattern(pattern, selector *ts.Node, target, block graph.Handle, current *scope) {
+	subject := selector
+	if subject != nil && subject.Kind() == "parenthesized_expression" {
+		if inner := children(subject); len(inner) == 1 {
+			subject = inner[0]
+		}
+	}
 	for _, inner := range children(pattern) {
-		if inner.Kind() != "type_pattern" {
-			creator.unknown(inner, parent, current)
+		if inner.Kind() != "record_pattern" {
+			creator.patternLocal(inner, block, current)
 			continue
 		}
-		var typeNode *ts.Node
-		name := ""
-		for _, part := range children(inner) {
-			if part.Kind() == "identifier" {
-				name = creator.text(part)
-			} else {
-				typeNode = part
-			}
+		if subject != nil {
+			creator.recordMatch(inner, creator.recordSubjectOf(subject, block, current), creator.text(inner), target, block, current)
+		} else {
+			creator.recordLocals(inner, block, current)
 		}
-		if name != "" {
-			creator.local(inner, parent, current, name, creator.typeText(typeNode))
+	}
+}
+
+// patternLocal declares the binding of a type pattern as a LOCAL of the block.
+func (creator *creator) patternLocal(inner *ts.Node, parent graph.Handle, current *scope) {
+	if inner.Kind() != "type_pattern" {
+		creator.unknown(inner, parent, current)
+		return
+	}
+	var typeNode *ts.Node
+	name := ""
+	for _, part := range children(inner) {
+		if part.Kind() == "identifier" {
+			name = creator.text(part)
+		} else {
+			typeNode = part
 		}
+	}
+	if name != "" {
+		creator.local(inner, parent, current, name, creator.typeText(typeNode))
 	}
 }
 

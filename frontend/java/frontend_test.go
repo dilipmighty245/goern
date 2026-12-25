@@ -849,3 +849,231 @@ func TestAnonymousAndConstantBodyBases(tester *testing.T) {
 		}
 	}
 }
+
+func callsNamed(store *graph.Graph, name string) []schema.NodeID {
+	return named(store, schema.Call, name)
+}
+
+func localNames(store *graph.Graph) map[string]string {
+	locals := map[string]string{}
+	first, end := store.NodeRange(schema.Local)
+	for id := first; id < end; id++ {
+		locals[store.String(id, schema.Name)] = store.String(id, schema.TypeFullName)
+	}
+	return locals
+}
+
+func unknownKinds(store *graph.Graph) map[string]int {
+	kinds := map[string]int{}
+	first, end := store.NodeRange(schema.Unknown)
+	for id := first; id < end; id++ {
+		kinds[store.String(id, schema.ParserTypeName)]++
+	}
+	return kinds
+}
+
+func TestRecordPatternInstanceof(tester *testing.T) {
+	store := parse(tester, `record Point(int x, int y) {}
+class Sample {
+    int f(Object o) {
+        if (o instanceof Point(int a, int b)) { return a + b; }
+        return 0;
+    }
+}
+`)
+	if kinds := unknownKinds(store); kinds["record_pattern"] != 0 {
+		tester.Errorf("record pattern still UNKNOWN: %v", kinds)
+	}
+	locals := localNames(store)
+	if locals["a"] != "int" || locals["b"] != "int" {
+		tester.Errorf("binding LOCALs: %v", locals)
+	}
+	if len(callsNamed(store, "<operator>.logicalAnd")) != 1 || len(callsNamed(store, "<operator>.instanceOf")) != 1 {
+		tester.Errorf("want one logicalAnd and one instanceOf, got %d and %d",
+			len(callsNamed(store, "<operator>.logicalAnd")), len(callsNamed(store, "<operator>.instanceOf")))
+	}
+	for _, instanceOf := range callsNamed(store, "<operator>.instanceOf") {
+		args := arguments(store, instanceOf)
+		if store.NodeKind(args[2]) != schema.TypeRef || store.String(args[2], schema.TypeFullName) != "Point" {
+			tester.Errorf("instanceOf type argument: kind %v type %q", store.NodeKind(args[2]), store.String(args[2], schema.TypeFullName))
+		}
+	}
+	for _, accessor := range []string{"x", "y"} {
+		calls := callsNamed(store, accessor)
+		if len(calls) != 1 {
+			tester.Errorf("accessor %s: %d calls", accessor, len(calls))
+			continue
+		}
+		if full := store.String(calls[0], schema.MethodFullName); full != "Point."+accessor+":int()" {
+			tester.Errorf("accessor %s METHOD_FULL_NAME %q", accessor, full)
+		}
+	}
+	if len(callsNamed(store, "<operator>.cast")) != 2 {
+		tester.Errorf("want a cast of o to Point per accessor, got %d", len(callsNamed(store, "<operator>.cast")))
+	}
+	bound := map[string]bool{}
+	for _, assignment := range callsNamed(store, "<operator>.assignment") {
+		if target := arguments(store, assignment)[1]; store.NodeKind(target) == schema.Identifier {
+			bound[store.String(target, schema.Name)] = true
+		}
+	}
+	if !bound["a"] || !bound["b"] || len(bound) != 2 {
+		tester.Errorf("want one assignment to each binding a and b, got targets %v", bound)
+	}
+	checkInvariants(tester, store)
+}
+
+func TestRecordPatternNestedVarAndUnderscore(tester *testing.T) {
+	store := parse(tester, `record Point(int x, int y) {}
+record Line(Point from, int width) {}
+class Sample {
+    int f(Object o) {
+        if (o instanceof Line(Point(var a, _), int w)) { return a + w; }
+        return 0;
+    }
+}
+`)
+	if kinds := unknownKinds(store); kinds["record_pattern"] != 0 {
+		tester.Errorf("record pattern still UNKNOWN: %v", kinds)
+	}
+	locals := localNames(store)
+	if locals["a"] != "int" || locals["w"] != "int" {
+		tester.Errorf("binding LOCALs (var takes the declared type): %v", locals)
+	}
+	if locals["$obj0"] != "Point" {
+		tester.Errorf("nested pattern needs a temporary of the nested record type: %v", locals)
+	}
+	if len(locals) != 3 {
+		tester.Errorf("the underscore must bind nothing, LOCALs: %v", locals)
+	}
+	if len(callsNamed(store, "<operator>.instanceOf")) != 2 {
+		tester.Errorf("want an instanceOf for Line and one for the nested Point, got %d", len(callsNamed(store, "<operator>.instanceOf")))
+	}
+	if len(callsNamed(store, "from")) != 1 || len(callsNamed(store, "x")) != 1 || len(callsNamed(store, "width")) != 1 || len(callsNamed(store, "y")) != 0 {
+		tester.Error("accessors from, x, width expected once each and no accessor for the underscore")
+	}
+	checkInvariants(tester, store)
+}
+
+func TestRecordPatternOfUnknownRecordStillBinds(tester *testing.T) {
+	store := parse(tester, `class Sample {
+    String f(Object o) {
+        if (o instanceof Missing(String s)) { return s; }
+        return null;
+    }
+}
+`)
+	if kinds := unknownKinds(store); kinds["record_pattern"] != 0 {
+		tester.Errorf("record pattern still UNKNOWN: %v", kinds)
+	}
+	if localNames(store)["s"] != "java.lang.String" {
+		tester.Errorf("binding LOCALs: %v", localNames(store))
+	}
+	if len(callsNamed(store, "<operator>.instanceOf")) != 1 {
+		tester.Error("want the instanceOf check for the unknown record type")
+	}
+	checkInvariants(tester, store)
+}
+
+func TestRecordPatternInSwitch(tester *testing.T) {
+	store := parse(tester, `record Point(int x, int y) {}
+class Sample {
+    int f(Object o) {
+        return switch (o) {
+            case Point(int a, int b) when a > 0 -> a + b;
+            default -> 0;
+        };
+    }
+}
+`)
+	if kinds := unknownKinds(store); kinds["record_pattern"] != 0 {
+		tester.Errorf("record pattern still UNKNOWN: %v", kinds)
+	}
+	locals := localNames(store)
+	if locals["a"] != "int" || locals["b"] != "int" {
+		tester.Errorf("binding LOCALs: %v", locals)
+	}
+	if len(callsNamed(store, "x")) != 1 || len(callsNamed(store, "y")) != 1 {
+		tester.Error("want one accessor call per component in the case label")
+	}
+	checkInvariants(tester, store)
+}
+
+func TestRecordPatternSwitchOverExpression(tester *testing.T) {
+	store := parse(tester, `record R(int a, Object b) {}
+class Sample {
+    Object get() { return null; }
+    int f() {
+        switch (get()) {
+            case R(var a, var b): return a;
+            default: return 0;
+        }
+    }
+}
+`)
+	if len(callsNamed(store, "a")) != 1 || len(callsNamed(store, "b")) != 1 {
+		tester.Error("a switch over a call must still read the components through their accessors")
+	}
+	if localNames(store)["$obj0"] != "java.lang.Object" {
+		tester.Errorf("the selector expression is evaluated into a temporary: %v", localNames(store))
+	}
+	checkInvariants(tester, store)
+}
+
+func TestRecordPatternBindingDoesNotShadowTheSubject(tester *testing.T) {
+	store := parse(tester, `record P(int x, int y) {}
+class Sample {
+    Object x;
+    int k() {
+        if (x instanceof P(var x, var z)) { return 3; }
+        return 0;
+    }
+}
+`)
+	for _, instanceOf := range callsNamed(store, "<operator>.instanceOf") {
+		subject := arguments(store, instanceOf)[1]
+		if got := store.String(subject, schema.TypeFullName); got != "java.lang.Object" {
+			tester.Errorf("the matched value x is typed %q, a binding named x must not shadow it", got)
+		}
+	}
+}
+
+func TestRecordPatternGenericComponentUsesErasure(tester *testing.T) {
+	store := parse(tester, `record Box<T>(T v) {}
+class Sample {
+    boolean t(Object o) { return o instanceof Box<String>(var s); }
+}
+`)
+	if got := localNames(store)["s"]; got != "java.lang.Object" {
+		tester.Errorf("binding of a type-variable component: got %q want java.lang.Object", got)
+	}
+	for _, call := range callsNamed(store, "v") {
+		if full := store.String(call, schema.MethodFullName); strings.Contains(full, ":T(") {
+			tester.Errorf("accessor named after the type variable: %s", full)
+		}
+	}
+}
+
+func TestRecordPatternSameBindingInTwoCasesSharesLocal(tester *testing.T) {
+	store := parse(tester, `record Pt(int a, int b) {}
+class Sample {
+    void s(Object x) {
+        switch (x) {
+            case Pt(var a, var b) -> {}
+            case Pt(var a, var b) -> {}
+            default -> {}
+        }
+    }
+}
+`)
+	count := 0
+	first, end := store.NodeRange(schema.Local)
+	for id := first; id < end; id++ {
+		if store.String(id, schema.Name) == "a" {
+			count++
+		}
+	}
+	if count != 1 {
+		tester.Errorf("LOCAL a created %d times, want once", count)
+	}
+}

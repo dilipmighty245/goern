@@ -22,7 +22,7 @@ func lowerFile(ctx context.Context, filename string, source []byte, output front
 	return treesitter.WithJava(ctx, source, func(root *ts.Node) error {
 		creator := &creator{
 			ctx: ctx, output: output, filename: filename, source: source,
-			imports: make(map[string]string), declared: make(map[string]string), staticImports: make(map[string]string),
+			imports: make(map[string]string), declared: make(map[string]string), staticImports: make(map[string]string), patternLocals: make(map[patternKey]bool),
 			byNode: make(map[uintptr]*typeInfo), byName: make(map[string]*typeInfo), hoisted: make(map[uintptr]bool), reported: make(map[uintptr]bool), nodeTypes: make(map[graph.Handle]string),
 		}
 		creator.lower(root)
@@ -118,7 +118,9 @@ type creator struct {
 	nodeTypes map[graph.Handle]string
 	// Counters of javasrc2cpg's generated names, per file: <lambda>N, $objN,
 	// $iterLocalN, $idxN.
-	lambdas, objects, iterators, indexes int
+	lambdas, objects, iterators, indexes, patternTemps int
+	// patternLocals records the pattern-variable LOCALs already created, by parent, name and type.
+	patternLocals map[patternKey]bool
 }
 
 func (creator *creator) check(err error) {

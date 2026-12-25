@@ -370,11 +370,13 @@ func (creator *creator) update(node *ts.Node, parent graph.Handle, current *scop
 }
 
 func (creator *creator) instanceOf(node *ts.Node, parent graph.Handle, current *scope, code string) graph.Handle {
+	if pattern := field(node, "pattern"); pattern != nil && pattern.Kind() == "record_pattern" {
+		return creator.recordInstanceOf(node, pattern, parent, current, code)
+	}
 	call := creator.operator(node, parent, current, "<operator>.instanceOf", code, "boolean")
 	creator.argument(call, creator.expression(field(node, "left"), call, current), 1, "")
 	switch {
 	case field(node, "pattern") != nil:
-		// A record pattern: its components are not lowered; the pattern is kept.
 		creator.argument(call, creator.unknown(field(node, "pattern"), call, current), 2, "")
 	default:
 		right := field(node, "right")
@@ -386,6 +388,16 @@ func (creator *creator) instanceOf(node *ts.Node, parent graph.Handle, current *
 		}
 	}
 	return call
+}
+
+// recordInstanceOf lowers `value instanceof R(...)`; its bindings are LOCALs of the method's body block.
+func (creator *creator) recordInstanceOf(node, pattern *ts.Node, parent graph.Handle, current *scope, code string) graph.Handle {
+	var localParent graph.Handle
+	if current != nil {
+		localParent = current.block
+	}
+	subject := creator.recordSubjectOf(field(node, "left"), localParent, current)
+	return creator.recordMatch(pattern, subject, code, parent, localParent, current)
 }
 
 // arguments lowers an argument_list into call arguments from index start.
