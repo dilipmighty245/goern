@@ -25,6 +25,7 @@ func callPathsCommand() *cobra.Command {
 	var options query.CallPathOptions
 	var format string
 	var timeout time.Duration
+	var flowFlags callPathFlowFlags
 	command := &cobra.Command{
 		Use: "callpaths <graph.cpg>", Short: "Report representative entry-point-to-sink call paths with graph evidence",
 		Args: cobra.ExactArgs(1),
@@ -37,6 +38,9 @@ func callPathsCommand() *cobra.Command {
 			}
 			if timeout <= 0 {
 				return usage("--timeout must be positive")
+			}
+			if err := flowFlags.validate(command); err != nil {
+				return err
 			}
 			ctx, cancel := context.WithTimeout(command.Context(), timeout)
 			defer cancel()
@@ -58,8 +62,11 @@ func callPathsCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
+			if err := flowFlags.correlate(ctx, store, &result); err != nil {
+				return err
+			}
 			limitations := []string{
-				"Modeled call reachability only; input-to-argument flow, runtime execution and exploitability are not established.",
+				"Call paths alone do not establish input-to-argument flow; runtime execution and exploitability are not established.",
 				"CALL edges may use heuristic linking or include multiple dispatch targets; inferred-target denotes a terminal name without a CALL edge.",
 				"Default entry points cover method-level Spring mappings and DGS annotations; unresolved simple annotation names are candidates.",
 				"Inherited and composed annotations, framework callbacks, reflection, missing types and parse errors can leave gaps.",
@@ -79,9 +86,15 @@ func callPathsCommand() *cobra.Command {
 							return err
 						}
 					}
+					if err := renderCallPathFlow(command.OutOrStdout(), path.Flow); err != nil {
+						return err
+					}
 				}
 				if _, err := fmt.Fprintf(command.OutOrStdout(), "Summary: %d entry points, %d sink targets at call sites, %d representative paths; truncated=%t reasons=%v\n",
 					result.EntryPoints, result.SinkSites, len(result.Paths), result.Truncated, result.Reasons); err != nil {
+					return err
+				}
+				if err := renderCallPathFlowSummary(command.OutOrStdout(), result.Flow); err != nil {
 					return err
 				}
 				if _, err := fmt.Fprintf(command.OutOrStdout(), "Analysis: %s, %d syntax errors, %d unknown constructs, %d unresolved calls, %d candidate-cap hits\n",
@@ -108,19 +121,20 @@ func callPathsCommand() *cobra.Command {
 				}
 			}
 			return encoder.Encode(struct {
-				Type        string           `json:"type"`
-				EntryPoints int              `json:"entry_points"`
-				SinkSites   int              `json:"sink_sites"`
-				Paths       int              `json:"paths"`
-				Edges       int              `json:"edges"`
-				States      int              `json:"states"`
-				Truncated   bool             `json:"truncated"`
-				Reasons     []string         `json:"reasons,omitempty"`
-				Enumeration string           `json:"enumeration"`
-				Limitations []string         `json:"limitations"`
-				Analysis    callPathAnalysis `json:"analysis"`
+				Type        string                     `json:"type"`
+				EntryPoints int                        `json:"entry_points"`
+				SinkSites   int                        `json:"sink_sites"`
+				Paths       int                        `json:"paths"`
+				Edges       int                        `json:"edges"`
+				States      int                        `json:"states"`
+				Truncated   bool                       `json:"truncated"`
+				Reasons     []string                   `json:"reasons,omitempty"`
+				Enumeration string                     `json:"enumeration"`
+				Limitations []string                   `json:"limitations"`
+				Analysis    callPathAnalysis           `json:"analysis"`
+				Flow        *query.CallPathFlowSummary `json:"flow,omitempty"`
 			}{"summary", result.EntryPoints, result.SinkSites, len(result.Paths), result.Edges, result.States,
-				result.Truncated, result.Reasons, "shortest representative per entry method, sink call site and target", limitations, analysis})
+				result.Truncated, result.Reasons, "shortest representative per entry method, sink call site and target", limitations, analysis, result.Flow})
 		},
 	}
 	flags := command.Flags()
@@ -132,5 +146,6 @@ func callPathsCommand() *cobra.Command {
 	flags.IntVar(&options.MaxPaths, "max-paths", 1000, "Maximum representative paths (1..10000)")
 	flags.StringVar(&format, "format", "json", "Output format: json (JSONL) or text")
 	flags.DurationVar(&timeout, "timeout", 30*time.Second, "Query and rendering deadline")
+	flowFlags.register(command)
 	return command
 }

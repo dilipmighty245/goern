@@ -126,6 +126,15 @@ the library sink but do not bridge internal methods. Uncalled function reference
 summary's truncation reasons and limitations before interpreting empty or partial results. These paths do not
 establish input-to-argument flow; run the flow query below for that question. See [budgets and output](cli.md#entry-point-to-sink-call-paths).
 
+For any sink symbols, add `--with-flows` to correlate and rank the returned candidates by modeled input-to-argument
+flows. For example, `--sink-full-name-regex '.*[.]Parser[.]decode:.*|.*[.]Runner[.]execute:.*'` selects decoder and
+execution methods. Defaults use annotated request/DGS parameters; `--flow-source-name input` selects a named entry
+parameter, or `--flow-source-kind CALL --flow-source-name readExternal` selects a call result. All positive sink
+argument indexes are checked unless `--flow-sink-argument N` selects one. A separate `flow` result states found,
+absent within the completed model, incomplete, or missing selections. A flow matches the entry/sink endpoints;
+it does not verify the displayed call route or runtime execution. Structural limits apply before flow ranking.
+See [flow correlation](cli.md#correlate-call-paths-with-input-flows) for witnesses, assumptions and budgets.
+
 ## 6. Flows: does tainted input reach the sink argument?
 
 This is Joern's `reachableBy`. It searches backward from the sink arguments to the sources.

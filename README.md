@@ -47,10 +47,12 @@ go vet ./...
 go test ./... -bench=. -benchmem
 ```
 
-## Java call graphs and input-to-sink analysis
+## Call graphs, symbols and input-to-sink analysis
 
 Build the binary above after updating the checkout. Generate a CPG before querying it; the commands below use the
 same output path so they can be run from the module directory even when the source is elsewhere.
+Sink selectors accept arbitrary function or method full names; logging APIs below are one example. The parsing
+example uses Java. Other supported analysis languages can use explicit entry-method and source selectors.
 
 ```sh
 ./bin/goern parse /path/to/application --language java --with-dataflow --exclude-tests \
@@ -67,6 +69,10 @@ same output path so they can be run from the module directory even when the sour
 # Present representative Spring/DGS handler-to-sink paths with evidence for each hop.
 ./bin/goern query callpaths /tmp/application.cpg --format text --max-depth 6 \
   --sink-full-name-regex 'org[.]slf4j[.]Logger[.](trace|debug|info|warn|error):.*'
+
+# Correlate input flow for any selected symbols, such as decoder or execution APIs.
+./bin/goern query callpaths /tmp/application.cpg --with-flows --format text \
+  --sink-full-name-regex 'com[.]vendor[.]Parser[.]decode:.*|com[.]vendor[.]Runner[.]execute:.*'
 
 # Separately check whether annotated request parameters reach a logging argument.
 ./bin/goern query flows /tmp/application.cpg --source-kind METHOD_PARAMETER_IN \
@@ -104,12 +110,23 @@ The report requires `--with-dataflow`. Its summary states `entry_points`, `sink_
 once per target; a call with several targets can count more than once. Bounds can make counts partial. An empty report is not a safety
 verdict. The report is available through the CLI; RPC integration is not implemented.
 
-A saved Java application graph queried on 2026-12-29 contains 4,245 parsed files and 1,705,750 nodes. The caller query
-returned 19,299 call graph records: 10,351 direct SLF4J logging calls and 8,948 upstream application call edges,
-reaching its six-hop depth limit. On that graph, `callpaths` selected 685 entry-point candidates and returned 1,000
-representative paths across 262 entry methods before the depth/path limits. The graph's stored diagnostics report
-2 syntax errors and 2,314 candidate-cap hits. These are application call graph results, not a Joern comparison or a
-complete coverage claim; the application source, graph and raw local reports are not distributed with this repository.
+`--with-flows` checks selected input sources against the positional arguments of the returned candidates' terminal
+symbols. It keeps every candidate and ranks paths with modeled flows first. Defaults select annotated request or
+DGS input parameters in the returned entry methods; `--flow-source-name input` selects a named parameter instead,
+or `--flow-source-kind CALL --flow-source-name readExternal` selects a call result. `--flow-sink-argument N` limits
+the check to one argument; the default checks every positive argument index, excluding receivers. There is no
+logging-specific sink or argument logic.
+
+Each path gains a separate `flow` result: `flow_found`, `no_flow_found`, `not_established`, `no_selected_sources` or
+`no_selected_arguments`. Witnesses retain source/argument locations, node IDs, call sites and reported assumptions.
+Correlation matches the same entry method and sink argument; the displayed representative call route is not
+verified by that match (`route_verified: false`). A truncated zero stays `not_established`. Structural path limits
+apply before correlation, so ranking covers only the returned candidates. See [flow correlation options](docs/cli.md#correlate-call-paths-with-input-flows)
+for independent budgets and interpretation.
+
+The regression tests use original synthetic programs to cover helper calls, constants, overwritten inputs, shared
+sinks across entry methods, arbitrary function/method/constructor symbols, assumptions and traversal bounds.
+Run the compiled-binary end-to-end checks with `python3 evaluation/callpaths_e2e.py --goern bin/goern`.
 
 For Log4Shell, a chain ending at `Logger.warn` or another logging API does not establish a path through the library
 implementation to `JndiLookup.lookup`. The [CVE report](docs/cve.md) combines application flow with supplied

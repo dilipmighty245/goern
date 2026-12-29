@@ -46,6 +46,7 @@ type CallPath struct {
 	Status     string         `json:"status"`
 	EntryPoint EntryPoint     `json:"entry_point"`
 	Steps      []CallPathStep `json:"steps"`
+	Flow       *CallPathFlow  `json:"flow,omitempty"`
 }
 
 type CallPathResult struct {
@@ -56,6 +57,7 @@ type CallPathResult struct {
 	States      int
 	Truncated   bool
 	Reasons     []string
+	Flow        *CallPathFlowSummary
 }
 
 // ValidateCallPathOptions rejects invalid selectors and budgets before graph IO.

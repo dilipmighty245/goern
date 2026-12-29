@@ -227,6 +227,69 @@ the command; budget exhaustion produces a truncated summary. Counts can be parti
 no matching entry points or sinks returns an empty report. An empty report does not establish safety or absence
 of runtime reachability; a reported path does not establish input flow or exploitability. This command is CLI-only.
 
+### Correlate call paths with input flows
+
+`--with-flows` adds bounded source-to-sink-argument correlation and stable ranking to `callpaths`. Sink symbols
+remain selected by `--sink-full-name-regex`; any matched function or method can be checked. There are no special
+logging sink names, argument positions or flow rules in this feature.
+
+```sh
+./bin/goern query callpaths app.cpg --with-flows --format text \
+  --sink-full-name-regex 'com[.]vendor[.]Parser[.]decode:.*|com[.]vendor[.]Runner[.]execute:.*'
+# Explicit entry/source symbols, including on other supported analysis languages:
+./bin/goern query callpaths app.cpg --with-flows --entry-full-name-regex '.*[.]Entry.*' \
+  --sink-full-name-regex '.*[.]Dangerous.*' --flow-source-name input --flow-sink-argument 1
+# A call-result source within the selected entry methods:
+./bin/goern query callpaths app.cpg --with-flows --entry-full-name-regex '.*[.]handle:.*' \
+  --sink-full-name-regex '.*[.]execute:.*' --flow-source-kind CALL --flow-source-name readExternal
+```
+
+Sources are selected only inside entry methods represented by the already returned candidates. Defaults:
+`--flow-source-kind METHOD_PARAMETER_IN` and `--flow-source-code '@(RequestParam|RequestBody|PathVariable|RequestHeader|CookieValue|InputArgument)\b'`.
+`--flow-source-name` replaces that code selector; explicitly setting both flags is an error. Kind may be
+`METHOD_PARAMETER_IN` or `CALL`. Names match exactly, code regexes match substrings. Selecting an expression as a
+source is a modeling assumption. Sources in helper methods are not selected automatically. Call-result matching
+uses the call name, not receiver type; select carefully where names are shared by unrelated APIs.
+
+`--flow-sink-argument` defaults to 0 (all positive positional argument indexes, excluding the receiver); a positive
+value selects one index. This also handles a constant first argument and an input-bearing later argument without
+knowing the API's purpose. Witnesses state the actual argument index.
+
+Every candidate keeps `status: CANDIDATE` and gains a `flow` object:
+
+| Flow status | Meaning within the selected sources, arguments and flow model |
+| --- | --- |
+| `flow_found` | At least one modeled witness connects a source in this entry method to this terminal call's argument. Witnesses can include assumptions. |
+| `no_flow_found` | The bounded search completed without a witness for this entry/sink pair. This does not establish safety. |
+| `not_established` | A limit, deadline or scratch refusal left the answer incomplete. A truncated zero is never reported as `no_flow_found`. |
+| `no_selected_sources` | Source selection completed but matched no source in this entry method. |
+| `no_selected_arguments` | There are sources, but this sink call has no argument matching the chosen index. |
+
+The flow object includes source/argument counts, truncation/reasons, `route_verified: false`, and any `witnesses`.
+Each witness has source and sink-argument code/locations, `argument_index`, actual value-flow `nodes`, `call_sites`,
+`uncertain_calls`, `argument_flows` and `unknown_constructs`. A witness from one handler is not credited to a
+different handler that happens to call the same sink. The displayed shortest call route may differ from the flow
+route: correlation verifies the entry/sink endpoints, not that particular call-site sequence. Field sharing and
+the existing taint model can still over-approximate; an empty assumption list is not a proof of exact execution.
+
+Ranking is stable: flows without reported uncertain calls, argument assumptions or unknown constructs first,
+then flows with such assumptions, then incomplete checks, completed checks without witnesses, and missing
+source/argument selections. No candidates are automatically dropped. Structural `--max-paths`, depth and edge
+limits apply before correlation; this does not prioritize candidates omitted by those limits.
+
+The summary gains `flow`, including scope/selectors, `selection_complete`, source/argument/witness counts, counts
+per path status, visited states and flow truncation/reasons. Flow truncation is separate from structural call-path
+truncation. Counts from truncated flow searches are partial; if selection itself timed out, zero selection counts
+are not complete counts. One shared taint query indexes the graph once for all selected sources and sink arguments.
+
+Independent budgets: `--flow-max-states` 100000, `--flow-max-paths` 1000 witnesses, `--flow-max-depth` 256,
+`--flow-max-call-depth` 8, `--flow-scratch-bytes` 536870912 (512 MiB reservation estimate, not process RSS),
+`--flow-timeout` 10s. Zero numeric traversal budgets use the taint engine's defaults; depth is capped at 65536,
+call depth at 256, states at 5000000 and witnesses at 10000. Reasons include `states`, `paths`, `path_depth`,
+`call_depth`, `scratch_bytes` and `deadline`. A flow subquery deadline preserves candidates as incomplete; the outer
+`--timeout` still bounds the entire command and can fail it. Flow flags require `--with-flows`. Without that flag,
+the report omits flow fields and keeps its original ordering.
+
 ## Query value flows
 
 ```sh

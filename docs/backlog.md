@@ -6,6 +6,67 @@ counts and the project's own gap notes. Sizes are rough. Effort is in person-wee
 End goal: work like Joern with less resource use, and find sinks. Focus order: **Java, Python and Node (npm) projects
 first**, then C/C++, then the rest.
 
+## Resume checkpoint (2026-12-29)
+
+The call-path reporting slice is implemented. `561e570` added `query callpaths`; the follow-up adds optional
+`--with-flows` correlation for arbitrary function, method and constructor symbols, not one particular API family.
+The parser and taint semantics are unchanged. No complete Joern parity or runtime-execution claim follows.
+
+- Implementation: `query/callpaths.go`, `query/callpathflows.go`, `internal/cli/callpaths.go`,
+  `internal/cli/callpathflows.go`. Unit/CLI tests are alongside them; the standalone compiled-binary E2E driver is
+  `evaluation/callpaths_e2e.py`. Usage, budgets and result meanings are in `docs/cli.md` and `docs/workflow.md`.
+- Sources are selected in the returned entry methods; sinks are selected by full-name regex, with all positive
+  argument indexes checked unless one is chosen. Sources can be parameters or call results. The annotation
+  defaults are Java-specific; explicit entry/source selectors work on other supported analysis languages.
+- Correlation is by source-owning entry method and exact sink argument. It does **not** verify the displayed
+  representative call route (`route_verified: false`). Actual flow nodes/call sites and reported assumptions stay
+  in the witnesses. All candidates remain visible and are ranked by the modeled flow evidence.
+- Structural limits precede correlation. Flow limits are separate and shared across the selected arguments;
+  unmatched candidates remain `not_established` if the search is incomplete. Neither an empty source selection
+  nor a completed zero establishes safety. RPC integration, inherited/composed annotations and callback wiring
+  are still outside this slice.
+
+Resume from the repository root:
+
+```sh
+git checkout dev
+git pull --ff-only origin dev
+CGO_ENABLED=1 go build -trimpath -o bin/goern ./cmd/goern
+python3 evaluation/callpaths_e2e.py --goern bin/goern --output /tmp/goern-callpaths-e2e.json
+go test ./...
+go test -race ./...
+go vet ./...
+# Optional Go-only build and E2E check without CGo:
+CGO_ENABLED=0 go test ./...
+CGO_ENABLED=0 go build -o /tmp/goern-no-cgo ./cmd/goern
+python3 evaluation/callpaths_e2e.py --goern /tmp/goern-no-cgo --languages go
+```
+
+Validation on macOS arm64: full tests, full race-detector tests and vet passed. The compiled-binary E2E driver
+passed all seven language modes (Go, Python, C, C++, Java, JavaScript, TypeScript), with one helper-mediated input
+flow, two constant/overwritten-input negatives, text/JSONL output, deterministic ordering, missing arguments,
+state limits and deadlines checked per language. The full non-CGo suite and the Go-only compiled-binary E2E
+check also passed. All fixtures are original synthetic code. Generated binaries,
+graphs, raw reports and private review inputs are not part of the change.
+
+Next work for this slice, before claiming broader coverage:
+
+1. **Budget fairness and completion accounting.** A heavy sink can consume the shared flow budget and leave later
+   checks incomplete. Reuse the existing taint batching/indexing design, but retain explicit total bounds and
+   per-sink completion evidence. Add a synthetic high-fanout regression before changing scheduling; do not just
+   increase defaults or turn a truncated zero into a negative result.
+2. **Displayed route alignment.** Compare actual value-flow call-site witnesses with the representative structural
+   route, or render the flow-derived route separately. Keep `route_verified: false` until this is tested across
+   shared helpers, recursion, multiple targets and context-free heap edges.
+3. **Source coverage and resolution provenance.** Broaden configurable source models and preserve how callees were
+   resolved. Sources inside helpers, name-only call-result matches, callback wiring and Java classpath/type
+   resolution remain accuracy gaps. Avoid adding API-specific names to the generic query engine.
+4. **Fresh Joern comparison.** Use the same public source revision, entry/source/sink selectors and explicit bounds
+   in both tools, and inspect differing links and assumptions. Older differential counts are historical evidence.
+
+The broader language/dependency roadmap below is unchanged. Continue from the relevant checkpoint and focused
+tests rather than repeating a whole-repository analysis.
+
 ## Status snapshot (2026-12-25) and where to resume
 
 Work since 2026-12-18 went into Java, in the order J1 to J18 below. Each item was written test first, checked with the
@@ -54,6 +115,12 @@ checkout for new gaps on a regular basis and append to the Review log below.
   and DGS annotation candidates or explicit method selectors, source locations, graph evidence per hop and bounded
   traversal. It does not establish value flow. Inherited/composed annotations, callback wiring, richer linker
   provenance and RPC integration remain follow-ups; see `docs/cli.md`.
+- 2026-12-29 follow-up: `callpaths --with-flows` correlates arbitrary sink symbols/arguments with selected input
+  parameters or call results in returned entry methods. It reuses one bounded taint query, preserves per-witness
+  assumptions and incomplete checks, and ranks modeled-flow candidates first. Correlation is by entry and sink
+  argument; the displayed call route is not verified. Candidate limits still precede ranking. Tests cover generic
+  decoder/execution APIs, constants, overwrites, shared sinks across handlers, call-result sources, Go symbols and
+  limits. This does not add a new frontend, flow semantics, framework callback model or Joern parity evidence.
 
 ## Tier 1: Java, Python, Node/npm (about 12-16 weeks)
 
