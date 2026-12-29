@@ -191,6 +191,42 @@ the roots may be library targets that have no method node, such as `org.slf4j.Lo
 Calls through interfaces or dynamic dispatch that the frontend cannot resolve are not edges
 between project methods, so a caller chain can stop at such a call.
 
+## Entry-point-to-sink call paths
+
+`query callpaths` presents one shortest representative per entry method, sink call site and target, using a graph
+parsed with `--with-dataflow`. It reports modeled call reachability, independently of `query flows`.
+
+```sh
+./bin/goern query callpaths app.cpg --format text \
+  --sink-full-name-regex 'org[.]slf4j[.]Logger[.](trace|debug|info|warn|error):.*'
+./bin/goern query callpaths app.cpg --entry-full-name-regex 'app[.]Web[.]handle:.*' \
+  --sink-full-name-regex 'org[.]slf4j[.]Logger[.]warn:.*' --max-depth 8 --max-paths 2000
+```
+
+Defaults select methods with Spring `RequestMapping`, `GetMapping`, `PostMapping`, `PutMapping`, `PatchMapping`,
+`DeleteMapping` or DGS `DgsQuery`, `DgsMutation`, `DgsData` annotations. Fully qualified framework names are labeled
+`framework-annotation`; matching unresolved simple names are labeled `annotation-name-only`. Other qualified
+annotations with those simple names are excluded. An explicit `--entry-full-name-regex` replaces annotation
+selection and has `selector` evidence. All regexes must match the whole method full name, including its signature.
+Inherited and composed annotations, runtime bean selection, reflection and callback scheduling are not modeled
+by this report. The annotation model is Java-specific; explicit entry selectors can query other enriched graphs.
+
+Output defaults to JSONL: `path` records with `status: CANDIDATE`, `entry_point` and ordered `steps`; then a `summary`
+with `entry_points`, `sink_sites`, `paths`, `edges`, `states`, `truncated`, `reasons`, `enumeration`, `limitations`
+and `analysis` diagnostics (language, syntax errors, unknown constructs, resolved/unresolved calls, candidate-cap hits).
+Steps include caller/callee full names, call ID, file, line, clipped code, `resolved` and `evidence`. `call-edge`
+means an existing CALL edge (possibly heuristic or one of several dispatch targets); `inferred-target` means a
+terminal sink name without a CALL edge. Inferred internal names and function references do not bridge methods.
+`sink_sites` counts matched call-site/target pairs, so one call can count more than once.
+
+Budgets: `--max-depth` defaults to 6 (1..256), `--max-edges` to 100000 (1..1000000), `--max-states` to 100000
+(1..5000000, shared across sink sites), `--max-paths` to 1000 (1..10000), `--timeout` to 30s. Reasons are `depth`,
+`edges`, `states`, `paths`. Depth/edge limits apply to the reverse call graph; states/paths bound reconstruction.
+Indexing the call graph still examines the graph's methods and calls, as `query callgraph` does. A timeout fails
+the command; budget exhaustion produces a truncated summary. Counts can be partial when truncated. A graph with
+no matching entry points or sinks returns an empty report. An empty report does not establish safety or absence
+of runtime reachability; a reported path does not establish input flow or exploitability. This command is CLI-only.
+
 ## Query value flows
 
 ```sh

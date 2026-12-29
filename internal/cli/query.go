@@ -149,7 +149,7 @@ func queryCommand() *cobra.Command {
 	command.Flags().IntVar(&maxStringBytes, "max-string-bytes", 1024, "Maximum bytes per string field in node output")
 	command.Flags().DurationVar(&timeout, "timeout", 5*time.Second, "Node traversal time budget")
 	command.MarkFlagsMutuallyExclusive("name", "name-regex")
-	command.AddCommand(flowsCommand(), callGraphCommand())
+	command.AddCommand(flowsCommand(), callGraphCommand(), callPathsCommand())
 	return command
 }
 

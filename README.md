@@ -47,6 +47,110 @@ go vet ./...
 go test ./... -bench=. -benchmem
 ```
 
+## Java call graphs and input-to-sink analysis
+
+Build the binary above after updating the checkout. Generate a CPG before querying it; the commands below use the
+same output path so they can be run from the module directory even when the source is elsewhere.
+
+```sh
+./bin/goern parse /path/to/application --language java --with-dataflow --exclude-tests \
+  --workers 1 --timeout 60m -o /tmp/application.cpg
+
+# Find calls into logging APIs and follow their callers toward application entry points.
+./bin/goern query callgraph /tmp/application.cpg --direction callers --max-depth 6 --limit 100000 \
+  --full-name-regex 'org[.]apache[.]logging[.]log4j.*[.](trace|debug|info|warn|error|fatal):.*|org[.]slf4j[.]Logger[.](trace|debug|info|warn|error):.*'
+
+# Follow the methods called by a selected application method instead.
+./bin/goern query callgraph /tmp/application.cpg --direction callees --max-depth 3 \
+  --full-name-regex 'com[.]example[.]Service[.]handle:.*'
+
+# Present representative Spring/DGS handler-to-sink paths with evidence for each hop.
+./bin/goern query callpaths /tmp/application.cpg --format text --max-depth 6 \
+  --sink-full-name-regex 'org[.]slf4j[.]Logger[.](trace|debug|info|warn|error):.*'
+
+# Separately check whether annotated request parameters reach a logging argument.
+./bin/goern query flows /tmp/application.cpg --source-kind METHOD_PARAMETER_IN \
+  --source-code '@(RequestParam|RequestBody|PathVariable|RequestHeader|CookieValue|InputArgument)\b' \
+  --sink-full-name-regex 'org[.]slf4j[.]Logger[.](trace|debug|info|warn|error):.*' --sink-argument 2
+```
+
+The method selector is a regular expression over the whole method full name. Replace `com.example.Service.handle`
+with a method in the analyzed project. The flow example selects argument 2, the first substitution value in a call
+such as `log.warn("User: {}", user)`; use argument 1 to check the message expression itself. Its sources cover the
+listed annotations, not every way external input enters an application.
+
+`callgraph` emits JSONL: one record per call site with caller, callee, depth, resolution status and source location,
+then a summary with matched roots, edge count and truncation reasons. These are call sites, not a count of complete
+execution paths. Recursion terminates because each method is expanded once. `resolved: false` means no CALL edge
+links the call to a method node; an external logging target can still be listed under its inferred name. A resolved
+edge records a linker result and does not establish which target is selected at runtime.
+
+Always check the summary. `truncated: true` with `depth` or `edges` means a requested bound stopped traversal.
+Unresolved dispatch, missing types and parse diagnostics can leave gaps even when traversal is not truncated.
+The query walks modeled calls; it does not classify framework entry points or prove that an input value reaches an
+argument. `query flows` performs that separate data-flow search, with its own bounds and assumptions.
+
+`query callpaths` adds a readable entry-point-to-sink report (JSONL by default, or `--format text`). It selects
+method-level Spring request mappings and DGS query, mutation and data annotations; `--entry-full-name-regex`
+replaces these defaults with explicitly selected methods. Each result is a `CANDIDATE`, with one shortest
+representative per entry method, sink call site and target. Internal hops require CALL edges (`call-edge` evidence);
+an external sink without one is labeled `inferred-target`. A CALL edge can itself come from heuristic linking.
+Qualified framework annotations have `framework-annotation` evidence; unresolved simple annotation names have
+`annotation-name-only` evidence. The report does not add invocation edges for function references or bare name
+matches. Inherited/composed route annotations and framework callback wiring remain gaps.
+
+The report requires `--with-dataflow`. Its summary states `entry_points`, `sink_sites`, `paths`, `edges`, `states`,
+`truncated`, stored analysis diagnostics and any reasons (`depth`, `edges`, `states`, `paths`). A sink site is counted
+once per target; a call with several targets can count more than once. Bounds can make counts partial. An empty report is not a safety
+verdict. The report is available through the CLI; RPC integration is not implemented.
+
+A saved Java application graph queried on 2026-12-29 contains 4,245 parsed files and 1,705,750 nodes. The caller query
+returned 19,299 call graph records: 10,351 direct SLF4J logging calls and 8,948 upstream application call edges,
+reaching its six-hop depth limit. On that graph, `callpaths` selected 685 entry-point candidates and returned 1,000
+representative paths across 262 entry methods before the depth/path limits. The graph's stored diagnostics report
+2 syntax errors and 2,314 candidate-cap hits. These are application call graph results, not a Joern comparison or a
+complete coverage claim; the application source, graph and raw local reports are not distributed with this repository.
+
+For Log4Shell, a chain ending at `Logger.warn` or another logging API does not establish a path through the library
+implementation to `JndiLookup.lookup`. The [CVE report](docs/cve.md) combines application flow with supplied
+Gradle/Maven dependency evidence, advisory inputs, local JAR method presence and SLF4J binding evidence. JAR method
+presence does not supply implementation call edges. Configuration and exploitability still require review.
+
+See the [complete workflow](docs/workflow.md), [call graph CLI reference](docs/cli.md#query-the-call-graph) and
+[Java analysis boundaries](docs/java-analysis.md).
+
+## How close is Goern to Joern?
+
+Goern has a working foundation for application call graphs and bounded input-to-sink investigation. Full Joern
+parity remains unverified and incomplete. Traversing a graph is implemented; finding the correct callees and
+recovering types across files and dependencies remain the larger accuracy challenges.
+
+| Area | Current evidence and remaining limits |
+| --- | --- |
+| Call graphs | Caller/callee traversal, source locations, recursion handling and bounds are implemented. Target accuracy depends on each language's linker. |
+| Java analysis | CFG, REF, CALL, CDG, reaching definitions, annotations, Lombok logger fields and selected type/signature repairs are implemented. Full symbol/classpath solving, generic substitution, method references and library callback modeling remain incomplete. |
+| Input-to-sink flows | Interprocedural queries and reports are implemented. Shared fields and unresolved-call assumptions can add candidate paths; budgets and missing links can hide paths. |
+| Dependencies | Reports read supplied dependency evidence and index local JAR method presence. They do not build a call graph through dependency bytecode. |
+| Language and query coverage | Goern implements a subset of Joern's frontends and query catalog. Python and JavaScript/TypeScript still have import and type recovery gaps. |
+| Resource use | Saved comparisons show lower time and memory on the measured workloads. Different analysis coverage and older measurements prevent a general performance or parity claim. |
+
+The saved [Java differential run](evaluation/compare/results/differential-java-2026-11-25.md) agreed with Joern on
+111 of 123 small programs on 2026-11-25. Those programs come from Goern's own test tables, which favors Goern; the
+counts are historical evidence, not a current accuracy score. The broader [measured comparison](docs/comparison.md)
+also records query-level differences on Joern's own C/Python tests. The December Java fixes have not been followed
+by a fresh full comparison in these saved results.
+
+When comparing tools, keep matched sink calls, modeled call paths and input-to-argument flows separate. Agreement
+with grep checks sink discovery, not path correctness. Name-only matches and function references without proven
+invocation should remain candidates; an uncalled reference alone does not establish a call. Compare performance
+only with the analyzed files, tool versions, rules, analysis modes and resource accounting recorded together.
+
+Next validation: compare both tools on the same Java application revision and entry-point/sink selectors, inspect
+the differing links, and test constant and overwritten inputs as well as expected flows. The first `callpaths`
+report provides representative paths and graph evidence per edge; richer resolution provenance, inherited route
+annotations and framework callbacks remain follow-ups. Track implementation work in the [backlog](docs/backlog.md)
+and [gap register](docs/gaps.md).
+
 The [tested API example](cpg/graph/example_test.go) shows ingestion handles, freezing,
 ID translation and a cursor traversal. Use `store.Save(path)` to persist a frozen graph
 and `graph.Open(path)` to map it read-only. Always close an opened graph after its readers finish.

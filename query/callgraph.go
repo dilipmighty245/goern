@@ -124,8 +124,20 @@ func BuildCallGraph(ctx context.Context, store *graph.Graph, options CallGraphOp
 	}
 	for depth := 1; len(frontier) > 0; depth++ {
 		if depth > options.MaxDepth {
-			result.Truncated = true
-			result.Reasons = append(result.Reasons, "depth")
+			for _, name := range frontier {
+				if err := ctx.Err(); err != nil {
+					return CallGraph{}, err
+				}
+				entries, err := expand(ctx, name)
+				if err != nil {
+					return CallGraph{}, err
+				}
+				if len(entries) > 0 {
+					result.Truncated = true
+					result.Reasons = append(result.Reasons, "depth")
+					break
+				}
+			}
 			break
 		}
 		var next []string

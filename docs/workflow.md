@@ -112,6 +112,20 @@ bin/goern query callgraph app.cpg --direction callers --max-depth 4 --limit 1000
   python3 -c 'import sys,json,collections; c=collections.Counter(json.loads(l).get("depth") for l in sys.stdin); print(sorted(c.items(), key=str))'
 ```
 
+### Readable entry-point-to-sink paths
+
+```bash
+bin/goern query callpaths app.cpg --format text --max-depth 6 --max-paths 1000 \
+  --sink-full-name-regex 'org[.]slf4j[.]Logger[.](trace|debug|info|warn|error):.*'
+```
+
+This selects method-level Spring mapping and DGS annotations and prints representative call paths. To choose
+methods yourself, add `--entry-full-name-regex 'com[.]acme[.]Web[.]handle:.*'`. Omit `--format text` for JSONL.
+Each path is a candidate; each hop states `call-edge` or `inferred-target`. Inferred names can terminate a path at
+the library sink but do not bridge internal methods. Uncalled function references do not create paths. Read the
+summary's truncation reasons and limitations before interpreting empty or partial results. These paths do not
+establish input-to-argument flow; run the flow query below for that question. See [budgets and output](cli.md#entry-point-to-sink-call-paths).
+
 ## 6. Flows: does tainted input reach the sink argument?
 
 This is Joern's `reachableBy`. It searches backward from the sink arguments to the sources.

@@ -50,6 +50,10 @@ checkout for new gaps on a regular basis and append to the Review log below.
 - Not started: Kotlin, PHP, Ruby, Swift, C#, Rust, ABAP, Jimple, Ghidra (about 52k lines of Scala).
 - Call graph: Joern's is four small linker passes plus traversal steps. Goern's `query callgraph` already matches that
   traversal, so Joern's call graph is good enough as the target.
+- 2026-12-29: `query callpaths` adds representative entry-point-to-sink reports in JSONL/text, with method-level Spring
+  and DGS annotation candidates or explicit method selectors, source locations, graph evidence per hop and bounded
+  traversal. It does not establish value flow. Inherited/composed annotations, callback wiring, richer linker
+  provenance and RPC integration remain follow-ups; see `docs/cli.md`.
 
 ## Tier 1: Java, Python, Node/npm (about 12-16 weeks)
 
